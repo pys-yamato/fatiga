@@ -59,6 +59,9 @@ input[type=date],input[type=text]{border:1px solid var(--line);background:var(--
 .chip{display:inline-block;min-width:22px;text-align:center;border-radius:5px;padding:1px 6px;font-weight:700;color:#fff}
 .gA{background:#1F3E9C}.gB{background:#0F8B8D}.gC{background:#8E44AD}
 .hidden{display:none!important}
+.chkl{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:13px}
+.chkl label{display:flex;align-items:center;gap:6px;cursor:pointer;line-height:1.2}
+.chkl input{width:16px;height:16px;accent-color:#1F3E9C;flex:none}
 .exports{display:flex;flex-direction:column;gap:8px}
 .exports .row .btn{flex:1}
 .out{min-width:0;display:flex;flex-direction:column;gap:20px;overflow-x:auto}
@@ -331,6 +334,13 @@ table.t tr.crit td{background:#FCE8E8}
         <button type="button" data-t="guardia14" aria-pressed="false">Por guardia<small>14 días (día + noche)</small></button>
         <button type="button" data-t="operador" aria-pressed="false">Por operador<small>historial en un rango</small></button>
       </div>
+    </div>
+
+    <div class="step">
+      <span class="lbl">Alertas que se cuentan</span>
+      <div class="chkl" id="tiposFiltro"></div>
+      <div class="row" style="margin-top:6px"><button type="button" class="btn" id="fTodas">Todas</button><button type="button" class="btn" id="fSinCtrl">Sin celular, cinturón y fumar</button></div>
+      <div class="hint" id="fHint"></div>
     </div>
 
     <div class="step">
@@ -1029,8 +1039,29 @@ function setTipo(t){
   $('lblFecha').textContent = t==='semanal' ? '3 · Semana (cualquier día)' : t==='mensual' ? '3 · Mes (cualquier día)' : t==='guardia14' ? '3 · Guardia y un día de su periodo' : '3 · Fecha de guardia';
   render();
 }
+/* filtro de tipos de alerta (control interno): las alertas desmarcadas no se cuentan en ningún reporte */
+const CTRL_INTERNO = ['Uso de celular','Sin uso de cinturón de seguridad','Fumar en cabina'];
+S.excl = new Set((()=>{ try { return JSON.parse(localStorage.getItem('fatigaExcl')||'[]'); } catch(e){ return []; } })());
+function aplicarFiltro(){
+  const F = S.full; if (!F) return;
+  S.data = Object.assign({}, F, { recs: F.recs.filter(r=>!S.excl.has(r.tipo)), tipos: F.tipos });
+  pintarFiltro();
+}
+function pintarFiltro(){
+  const tipos = MATRIZ_DIF.map(x=>x[0]).concat((S.full?.tipos||[]).filter(t=>!MATRIZ_DIF.some(x=>x[0]===t)));
+  $('tiposFiltro').innerHTML = tipos.map(t=>`<label><input type="checkbox" value="${esc(t)}" ${S.excl.has(t)?'':'checked'}>${esc(t)}</label>`).join('');
+  $('fHint').textContent = S.excl.size ? `No se cuentan: ${[...S.excl].join(', ')} (su tarjeta queda en 0).` : 'Se cuentan todos los tipos de alerta.';
+}
+function filtroTexto(){ return S.excl.size ? ` · Excluye: ${[...S.excl].join(', ')}` : ''; }
+function cambiarFiltro(nuevo){
+  S.excl = new Set(nuevo); try { localStorage.setItem('fatigaExcl', JSON.stringify([...S.excl])); } catch(e){}
+  aplicarFiltro(); render();
+}
+$('tiposFiltro').addEventListener('change', ()=>cambiarFiltro([...document.querySelectorAll('#tiposFiltro input')].filter(i=>!i.checked).map(i=>i.value)));
+$('fTodas').addEventListener('click', ()=>cambiarFiltro([]));
+$('fSinCtrl').addEventListener('click', ()=>cambiarFiltro(CTRL_INTERNO));
 function cargarDatos(raw, fuente, nombre){
-  const D = procesar(raw); S.data = D; S.fuente=fuente;
+  const D = procesar(raw); S.full = D; aplicarFiltro(); S.fuente=fuente;
   S.fecha = D.max; S.desde = D.min; S.hasta = D.max;
   $('fecha').value = toISO(S.fecha); $('desde').value=toISO(S.desde); $('hasta').value=toISO(S.hasta);
   const rk = ranking(D.recs);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,23 +12,14 @@
 <style>
 /* Layout: panel de control fijo a la izquierda + hojas de reporte (A4 apaisado) a la derecha */
 :root{
-  --bg:#EEF1F7; --panel:#FFFFFF; --ink:#18202E; --muted:#5E6779; --line:#D9DEE8;
+  --bg:#EEF1F7; --panel:#FFFFFF; --ink:#111827; --muted:#4B5563; --line:#D9DEE8;
   --accent:#1F3E9C; --accent-2:#2D55C8; --accent-soft:#E3E9F8;
   --ok:#2E7D32; --warn:#B26A00; --crit:#C62828;
   --font-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
   --font-body:"Barlow",Arial,Helvetica,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#11151E; --panel:#1A202C; --ink:#E7EBF3; --muted:#9AA3B5; --line:#2C3445;
-    --accent:#6E8EF0; --accent-2:#8EA7F4; --accent-soft:#232C44; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#11151E; --panel:#1A202C; --ink:#E7EBF3; --muted:#9AA3B5; --line:#2C3445;
-  --accent:#6E8EF0; --accent-2:#8EA7F4; --accent-soft:#232C44; color-scheme:dark;
-}
+/* tema claro fijo: las hojas, la matriz y el registro están diseñados sobre blanco */
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px}
 button,input,select{font:inherit}
@@ -80,18 +71,18 @@ input[type=date],input[type=text]{border:1px solid var(--line);background:var(--
 .sh-head .t{flex:1;background:#1F3E9C;color:#fff;padding:8px 16px 8px 10px;display:flex;align-items:center;justify-content:flex-start;gap:18px}
 .sh-head .t h2{font-family:var(--font-display);font-size:23px;margin:0;letter-spacing:.01em}
 .sh-head .t p{margin:2px 0 0;color:#D5DEF7;font-size:13px}
-.sh-head .meta{background:#fff;padding:8px 14px;font-size:11.5px;color:#5E6779;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:170px;border-left:1.5px solid #1F3E9C}
+.sh-head .meta{background:#fff;padding:8px 14px;font-size:11.5px;color:#374151;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:170px;border-left:1.5px solid #1F3E9C}
 .sh-head .meta b{color:#18202E}
 .kpis{display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:10px}
 .kpi{border:1px solid #D9DEE8;border-left:4px solid var(--k,#1F3E9C);border-radius:8px;padding:10px 12px}
-.kpi span{display:block;font-size:11.5px;color:#5E6779;font-weight:600;text-transform:uppercase;line-height:1.25}
+.kpi span{display:block;font-size:11.5px;color:#374151;font-weight:600;text-transform:uppercase;line-height:1.25}
 .kpi b{display:block;font-family:var(--font-display);font-size:30px;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
-.kpi i{font-style:normal;font-size:11.5px;color:#5E6779}
+.kpi i{font-style:normal;font-size:11.5px;color:#374151}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid3{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
 .box{border:1px solid #E1E5EE;border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .box h3{margin:0;font-family:var(--font-display);font-size:16px;color:#1F3E9C}
-.box .sub{font-size:11.5px;color:#5E6779;margin-top:-4px}
+.box .sub{font-size:11.5px;color:#374151;margin-top:-4px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:#3B4456}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 svg text{font-family:var(--font-body)}
@@ -103,19 +94,19 @@ table.t tr:nth-child(even) td{background:#F7F9FC}
 table.t tr.warn td{background:#FFF6DD}
 table.t tr.crit td{background:#FCE8E8}
 .pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
-.nota{font-size:11.5px;color:#5E6779}
-.empty{padding:40px;text-align:center;color:#5E6779;border:1px dashed #D9DEE8;border-radius:8px}
+.nota{font-size:11.5px;color:#374151}
+.empty{padding:40px;text-align:center;color:#374151;border:1px dashed #D9DEE8;border-radius:8px}
 .tcards{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .tcard{border:1px solid #D9DEE8;border-left:5px solid var(--k);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;min-height:74px}
 .tcard span{font-size:11.5px;font-weight:600;color:#3B4456;line-height:1.2}
 .tcard b{font-family:var(--font-display);font-size:30px;line-height:1.05;margin-top:auto;font-variant-numeric:tabular-nums}
-.tcard i{font-style:normal;font-size:10.5px;color:#7A8396}
-.tcard.zero{opacity:.45}
+.tcard i{font-style:normal;font-size:10.5px;color:#4B5563}
+.tcard.zero{opacity:.7}
 .tcards.compact .tcard{min-height:58px;padding:6px 9px}.tcards.compact .tcard b{font-size:24px}
 .resumen{font-size:12.5px;color:#3B4456;background:#F3F5FB;border-radius:6px;padding:7px 12px;line-height:1.6}
 .resumen .sep{color:#B5BCCB;margin:0 8px}
 .sh-head .fcard{background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 18px;min-width:160px;text-align:center;flex:none}
-.sh-head .fcard span{font-size:11px;font-weight:700;letter-spacing:.08em;color:#5E6779}
+.sh-head .fcard span{font-size:11px;font-weight:700;letter-spacing:.08em;color:#374151}
 .sh-head .fcard b{font-family:var(--font-display);font-size:34px;line-height:1;color:#1F3E9C;white-space:nowrap}
 .sh-head .fcard i{font-style:normal;font-size:11.5px;font-weight:700;color:#D64545;letter-spacing:.04em}
 .sh-head .meta .tot{margin-top:2px;color:#18202E}
@@ -132,7 +123,7 @@ table.t tr.crit td{background:#FCE8E8}
 .sheet.pres .box{padding:10px 12px}
 .acc-cols{display:grid;gap:12px;align-items:start}
 .acc-g{font-weight:700;color:#1F3E9C;font-size:12.5px;background:#EEF2FB;border-radius:5px;padding:4px 8px;margin-bottom:4px}.prot b.al{font-weight:600;color:#18202E}
-.acc-g .cnt{color:#7A8396;font-weight:400}
+.acc-g .cnt{color:#4B5563;font-weight:400}
 .prot table.t{font-size:10.5px}.prot table.t td{padding:3px 5px}.prot table.t tr.op td{background:#F5F7FC;padding-top:5px;border-top:1px solid #D5DCEC}
 .sheet.pres .acc-cols{align-items:start}
 .sheet.pres table.t{font-size:11px}.sheet.pres table.t td{padding:4px 6px}
@@ -140,9 +131,9 @@ table.t tr.crit td{background:#FCE8E8}
 .acc-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
 .acc{border:1px solid #E1E5EE;border-top:4px solid var(--k);border-radius:6px;padding:7px 8px;display:flex;flex-direction:column;gap:1px}
 .acc b{font-family:var(--font-display);font-size:24px;line-height:1.05;color:#18202E;font-variant-numeric:tabular-nums}
-.acc b small{font-size:14px;color:#7A8396}
+.acc b small{font-size:14px;color:#4B5563}
 .acc span{font-size:11px;font-weight:700;color:#3B4456;line-height:1.2}
-.acc i{font-style:normal;font-size:10px;color:#7A8396;line-height:1.2}
+.acc i{font-style:normal;font-size:10px;color:#4B5563;line-height:1.2}
 .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:10.5px;color:#8A92A3;border-top:1px solid #E6E9F0;padding-top:6px}
 .bar-cell{display:flex;align-items:center;gap:6px}
 .bar-cell span{display:inline-block;height:9px;background:#1F3E9C;border-radius:2px}
@@ -159,16 +150,16 @@ table.t tr.crit td{background:#FCE8E8}
 .reg-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:1000px){.reg-grid{grid-template-columns:1fr}}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
-.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:#5E6779}
+.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#374151}
 .fgrid label.w2{grid-column:span 2}.fgrid label.w4{grid-column:1/-1}
-.fgrid input,.fgrid select,.reg-cfg input{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
+.fgrid input,.fgrid select,.reg-cfg input{border:1px solid #C5CCD9;background:#fff;color:#111827;border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
 .fgrid .req{color:#C62828;font-style:normal}
 .reg-actions{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
 .btn.pri{background:#1F3E9C;color:#fff;border-color:#1F3E9C}
 .btn.dan{color:#C62828}
-.reg-msg{font-size:13px;color:#5E6779}.reg-msg.ok{color:#2E8B57;font-weight:600}.reg-msg.err{color:#C62828;font-weight:600}
+.reg-msg{font-size:13px;color:#4B5563}.reg-msg.ok{color:#2E8B57;font-weight:600}.reg-msg.err{color:#C62828;font-weight:600}
 .calc{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px}
-.calc span{color:#5E6779}.calc b{color:#18202E}
+.calc span{color:#4B5563}.calc b{color:#18202E}
 .aviso{margin-top:12px;border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.4}
 .aviso.r{background:#FDECEC;color:#9C0006;border-left:4px solid #C62828}
 .aviso.a{background:#FFF3E3;color:#8A4B00;border-left:4px solid #E07B00}
@@ -176,9 +167,9 @@ table.t tr.crit td{background:#FCE8E8}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(16,24,48,.45);display:flex;align-items:center;justify-content:center;padding:20px}
 .modal.hidden{display:none!important}
 .modal .mbox{position:relative;width:min(900px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
-.mclose{position:absolute;top:8px;right:12px;border:none;background:none;font-size:26px;line-height:1;color:#5E6779;cursor:pointer}
+.mclose{position:absolute;top:8px;right:12px;border:none;background:none;font-size:26px;line-height:1;color:#374151;cursor:pointer}
 .reg-cfg{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end}
-.reg-cfg label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:#5E6779}
+.reg-cfg label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#374151}
 .reg table.t{font-size:13px}.reg table.t td,.reg table.t th{padding:6px 8px}
 .reg .lnk{background:none;border:none;color:#1F3E9C;font-weight:600;cursor:pointer;padding:2px 4px}
 .reg .lnk.dan{color:#C62828}
@@ -197,14 +188,14 @@ table.t tr.crit td{background:#FCE8E8}
 .sec{display:none}.sec.on{display:block}
 #home{max-width:1100px;margin:0 auto;padding:40px 20px}
 #home h2{font-family:var(--font-display);font-size:32px;color:#1F3E9C;margin:0 0 4px}
-#home > p{color:#5E6779;margin:0 0 28px;font-size:16px}
+#home > p{color:#374151;margin:0 0 28px;font-size:16px}
 .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .menu-card{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 2px 6px rgba(20,30,60,.06);transition:transform .15s, box-shadow .15s, border-color .15s}
 .menu-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(20,30,60,.12);border-color:#1F3E9C}
 .menu-card .ic{flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:#EEF2FB}
 .menu-card .ic svg{width:32px;height:32px;stroke:#1F3E9C;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .menu-card h3{margin:0 0 6px;font-family:var(--font-display);font-size:22px;color:#1F3E9C}
-.menu-card p{margin:0;color:#5E6779;font-size:14.5px;line-height:1.45}
+.menu-card p{margin:0;color:#374151;font-size:14.5px;line-height:1.45}
 .menu-card .go{display:inline-block;margin-top:12px;font-weight:700;color:#D64545;font-size:14px}
 #secMatriz{padding:20px}
 .mx-bar{max-width:1600px;margin:0 auto 12px;display:flex;gap:10px;justify-content:flex-end}
@@ -218,7 +209,7 @@ table.t tr.crit td{background:#FCE8E8}
 #mx .h .t{flex:1;background:#1F3E9C;color:#fff;padding:14px 24px;display:flex;flex-direction:column;justify-content:center}
 #mx .h .t h1{margin:0;font-size:31px;letter-spacing:.01em}
 #mx .h .t p{margin:4px 0 0;color:#D5DEF7;font-size:15px}
-#mx .h .v{background:#fff;padding:10px 22px;display:flex;flex-direction:column;justify-content:center;font-size:14px;color:#5E6779;border-left:2px solid #1F3E9C;text-align:right}
+#mx .h .v{background:#fff;padding:10px 22px;display:flex;flex-direction:column;justify-content:center;font-size:14px;color:#374151;border-left:2px solid #1F3E9C;text-align:right}
 #mx .h .v b{color:#1F3E9C;font-size:16px}
 #mx table{width:100%;border-collapse:separate;border-spacing:0 5px;margin-top:14px;font-size:15.5px}
 #mx th{background:#18202E;color:#fff;padding:10px 12px;text-align:left;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
@@ -229,7 +220,7 @@ table.t tr.crit td{background:#FCE8E8}
 #mx td.a{border-left:8px solid var(--b);border-radius:6px 0 0 6px;width:23%}
 #mx td:last-child{border-radius:0 6px 6px 0}
 #mx td.a b{display:block;font-size:17.5px;color:var(--b)}
-#mx td.a span{display:block;font-size:13px;color:#5E6779;margin-top:3px}
+#mx td.a span{display:block;font-size:13px;color:#374151;margin-top:3px}
 #mx .f{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-top:12px;border:2px solid #1F3E9C;border-radius:10px;padding:14px 22px;background:#F5F7FC;font-size:15px}
 #mx .f h3{grid-column:1/-1;margin:0 0 2px;color:#1F3E9C;font-size:16px;letter-spacing:.06em}
 #mx .f div::before{content:"▸ ";color:#1F3E9C;font-weight:700}
@@ -544,16 +535,16 @@ function hBars(items, {W=520, rowH=22, labelW=null, empty='Sin datos'}={}){
   const PW = W - LW - (items.some(i=>i.note)?92:34); const H = items.length*rowH + 26;
   const x = v => LW + v/max*PW;
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
-  tk.forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="4" y2="${H-20}" stroke="#E8EBF2"/><text x="${x(t)}" y="${H-6}" font-size="10" fill="#7A8396" text-anchor="middle">${t}</text>`; });
+  tk.forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="4" y2="${H-20}" stroke="#E8EBF2"/><text x="${x(t)}" y="${H-6}" font-size="10" fill="#4B5563" text-anchor="middle">${t}</text>`; });
   items.forEach((it,i)=>{
     const y = 6 + i*rowH, bh = rowH-8; let acc=0;
-    s += dos ? `<text x="${LW-8}" y="${y+bh/2-1}" font-size="11" font-weight="700" fill="#18202E" text-anchor="end">${esc(it.label)}</text><text x="${LW-8}" y="${y+bh/2+10}" font-size="10" fill="#5E6779" text-anchor="end">${esc(it.label2||'')}</text>`
+    s += dos ? `<text x="${LW-8}" y="${y+bh/2-1}" font-size="11" font-weight="700" fill="#18202E" text-anchor="end">${esc(it.label)}</text><text x="${LW-8}" y="${y+bh/2+10}" font-size="10" fill="#374151" text-anchor="end">${esc(it.label2||'')}</text>`
              : `<text x="${LW-8}" y="${y+bh/2+4}" font-size="11.5" fill="#18202E" text-anchor="end">${esc(it.label)}</text>`;
     it.segs.forEach(sg=>{ if(!sg.v) return; const w = sg.v/max*PW;
       s += `<rect x="${x(acc)}" y="${y}" width="${Math.max(w,0.5)}" height="${bh}" fill="${sg.c}"><title>${esc(sg.n)}: ${sg.v}</title></rect>`;
       if (w>16 && it.segs.length>1) s += `<text x="${x(acc)+w/2}" y="${y+bh/2+4}" font-size="10" fill="#fff" text-anchor="middle" font-weight="600">${sg.v}</text>`;
       acc += sg.v; });
-    s += `<text x="${x(tot[i])+5}" y="${y+bh/2+4}" font-size="11.5" font-weight="700" fill="#18202E">${tot[i]}${it.note?`<tspan font-weight="400" font-size="10" fill="#7A8396"> ${esc(it.note)}</tspan>`:''}</text>`;
+    s += `<text x="${x(tot[i])+5}" y="${y+bh/2+4}" font-size="11.5" font-weight="700" fill="#18202E">${tot[i]}${it.note?`<tspan font-weight="400" font-size="10" fill="#4B5563"> ${esc(it.note)}</tspan>`:''}</text>`;
   });
   return s + '</svg>';
 }
@@ -566,7 +557,7 @@ function vCols(cols, {W=1040, H=210, empty='Sin datos', rotate=false, highlight=
   const hasG = cols.some(c=>c.group); const L=30, B = rotate?44:(hasG?40:(cols.some(c=>c.sub)?34:22)), T=16, PW=W-L-6, PH=H-B-T;
   const bw = PW/cols.length; const y = v => T + PH - v/max*PH;
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
-  tk.forEach(t=>{ s+=`<line x1="${L}" x2="${W-6}" y1="${y(t)}" y2="${y(t)}" stroke="#E8EBF2"/><text x="${L-6}" y="${y(t)+3.5}" font-size="10" fill="#7A8396" text-anchor="end">${t}</text>`; });
+  tk.forEach(t=>{ s+=`<line x1="${L}" x2="${W-6}" y1="${y(t)}" y2="${y(t)}" stroke="#E8EBF2"/><text x="${L-6}" y="${y(t)+3.5}" font-size="10" fill="#4B5563" text-anchor="end">${t}</text>`; });
   cols.forEach((c,i)=>{
     const x0 = L + i*bw + bw*0.16, w = bw*0.68; let acc=0;
     if (highlight && highlight(c,i)) s += `<rect x="${L+i*bw}" y="${T}" width="${bw}" height="${PH}" fill="#F3F5FB"/>`;
@@ -575,8 +566,8 @@ function vCols(cols, {W=1040, H=210, empty='Sin datos', rotate=false, highlight=
     const lx = x0+w/2, ly = T+PH+14;
     s += rotate ? `<text x="${lx}" y="${ly}" font-size="10" fill="#3B4456" text-anchor="end" transform="rotate(-45 ${lx} ${ly})">${esc(c.label)}</text>`
                 : `<text x="${lx}" y="${ly}" font-size="10.5" fill="#3B4456" text-anchor="middle">${esc(c.label)}</text>`;
-    if (c.sub && !rotate) s += hasG ? `<text x="${lx}" y="${ly-1}" font-size="10.5" font-weight="700" fill="${G_COL[c.sub]||'#7A8396'}" text-anchor="middle">${esc(c.sub)}</text>`
-                                    : `<text x="${lx}" y="${ly+13}" font-size="9.5" fill="#7A8396" text-anchor="middle">${esc(c.sub)}</text>`;
+    if (c.sub && !rotate) s += hasG ? `<text x="${lx}" y="${ly-1}" font-size="10.5" font-weight="700" fill="${G_COL[c.sub]||'#4B5563'}" text-anchor="middle">${esc(c.sub)}</text>`
+                                    : `<text x="${lx}" y="${ly+13}" font-size="9.5" fill="#4B5563" text-anchor="middle">${esc(c.sub)}</text>`;
     if (c.group) s += `<text x="${L + (i+1)*bw}" y="${ly+16}" font-size="11.5" font-weight="600" fill="#18202E" text-anchor="middle">${esc(c.group)}</text><line x1="${L+i*bw+bw*0.2}" x2="${L+(i+2)*bw-bw*0.2}" y1="${ly+4}" y2="${ly+4}" stroke="#C9CFDA"/>`;
   });
   s += `<line x1="${L}" x2="${W-6}" y1="${T+PH}" y2="${T+PH}" stroke="#9AA3B5"/>`;
@@ -589,7 +580,7 @@ function heat(rows, {W=1040}={}){
   const max = Math.max(1, ...rows.flatMap(r=>r.vals));
   const LW = 92, cw = (W-LW-6)/24, ch = 22, H = rows.length*ch + 30;
   let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
-  hours.forEach((h,j)=>{ s+=`<text x="${LW+j*cw+cw/2}" y="11" font-size="9.5" fill="#7A8396" text-anchor="middle">${String(h).padStart(2,'0')}</text>`; });
+  hours.forEach((h,j)=>{ s+=`<text x="${LW+j*cw+cw/2}" y="11" font-size="9.5" fill="#4B5563" text-anchor="middle">${String(h).padStart(2,'0')}</text>`; });
   s += `<line x1="${LW+12*cw}" x2="${LW+12*cw}" y1="14" y2="${H-4}" stroke="#18202E" stroke-dasharray="3 3"/>`;
   rows.forEach((r,i)=>{
     const y = 16 + i*ch;
@@ -603,7 +594,7 @@ function heat(rows, {W=1040}={}){
 
 const nivelSegs = rs => NIVELES.map(n=>({n, c:NIV_COL[n], v:count(rs,r=>r.nivel===n)}));
 const LEG_NIV = legendHTML(NIVELES.map(n=>[n,NIV_COL[n]]));
-const TIPO_COL = {'Bostezo':'#8FCB7E','Bostezo frecuente':'#F0A04B','Conducción con fatiga':'#D64545','Conducción con fatiga reiterada':'#8B1E1E','Uso de celular':'#E377C2','Sin uso de cinturón de seguridad':'#9467BD','Distracción':'#4C8BD6','Fumar en cabina':'#2BB3C0','Cámara obstruida':'#A5ADBA','Conductor no detectado':'#5E6779'};
+const TIPO_COL = {'Bostezo':'#8FCB7E','Bostezo frecuente':'#F0A04B','Conducción con fatiga':'#D64545','Conducción con fatiga reiterada':'#8B1E1E','Uso de celular':'#E377C2','Sin uso de cinturón de seguridad':'#9467BD','Distracción':'#4C8BD6','Fumar en cabina':'#2BB3C0','Cámara obstruida':'#A5ADBA','Conductor no detectado':'#374151'};
 const EXTRA_COL = ['#BCBD22','#17BECF','#FF9896','#C49C94','#7F7F7F'];
 const tipoCol = t => TIPO_COL[t] || EXTRA_COL[Math.abs([...t].reduce((a,c)=>a+c.charCodeAt(0),0)) % EXTRA_COL.length];
 const tipoSegs = rs => S.data.tipos.map(t=>({n:t, c:tipoCol(t), v:count(rs,r=>r.tipo===t)}));
@@ -659,7 +650,7 @@ function kpiRow(k, extra=[]){
     ['Operadores con alerta', k.ops, '#0F8B8D'], ['Comunicadas ≤ 2 min', k.ok2==null?'-':Math.round(k.ok2*100)+'%', k.ok2!=null&&k.ok2<0.8?'#D64545':'#2E7D32', k.prom==null?'':'prom. '+k.prom.toFixed(1)+' min'], ...extra];
   return `<div class="kpis" style="--n:${items.length}">`+items.map(([l,v,c,i])=>`<div class="kpi" style="--k:${c}"><span>${l}</span><b>${v}</b>${i?`<i>${i}</i>`:''}</div>`).join('')+'</div>';
 }
-function nivPill(n){ return `<span class="pill" style="background:${NIV_COL[n]}22;color:${n==='Leve'?'#2E7D32':n==='Condición del sistema'?'#5E6779':NIV_COL[n]}">${esc(n)}</span>`; }
+function nivPill(n){ return `<span class="pill" style="background:${NIV_COL[n]}22;color:${n==='Leve'?'#2E7D32':n==='Condición del sistema'?'#374151':NIV_COL[n]}">${esc(n)}</span>`; }
 function gChip(g){ return g?`<span class="chip g${g}">${g}</span>`:''; }
 function tablaRanking(d, n=15){
   const r = rankingCM(d).slice(0,n); if(!r.length) return '<div class="empty">Sin alertas críticas ni moderadas</div>';
@@ -671,7 +662,7 @@ function tablaRanking(d, n=15){
 function tablaAlertas(d, {max=60, conOper=true}={}){
   if(!d.length) return '<div class="empty">Sin alertas</div>';
   const rows = d.slice(0,max);
-  const sino = v => v ? `<span style="color:${norm(v)==='si'?'#2E7D32':norm(v)==='no'?'#C62828':'#5E6779'};font-weight:600">${esc(v)}</span>` : '<span class="nota">-</span>';
+  const sino = v => v ? `<span style="color:${norm(v)==='si'?'#2E7D32':norm(v)==='no'?'#C62828':'#374151'};font-weight:600">${esc(v)}</span>` : '<span class="nota">-</span>';
   return `<table class="t"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th>${conOper?'<th class="l">Operador</th>':''}<th class="l">Tipo de alerta</th><th>Nivel</th><th>Comunicado a</th><th>Min. a comunicar</th><th>Pausa activa</th><th>Capturas</th><th class="l">Acción adoptada</th></tr></thead><tbody>`+
     rows.map(r=>`<tr class="${r.nivel==='Crítico'?'crit':''}"><td style="white-space:nowrap">${fmtS(r.f)}</td><td>${hhmm(r.m)}</td><td>${r.turno}</td><td>${gChip(r.g)}</td><td>${esc(r.eq)}</td>${conOper?`<td class="l">${esc(r.oper)}</td>`:''}<td class="l">${esc(r.tipo)}</td><td>${nivPill(r.nivel)}</td><td>${esc(r.com)}</td><td style="color:${r.minCom>2?'#C62828':'inherit'};font-weight:${r.minCom>2?700:400}">${r.minCom==null?'-':r.minCom}</td><td>${esc(r.pausa)||'<span class="nota">-</span>'}</td><td>${sino(r.seg)}</td><td class="l" style="font-size:10px">${esc(r.acc)}${r.obs?`<br><i class="nota">${esc(r.obs)}</i>`:''}</td></tr>`).join('')+
     '</tbody></table>'+(d.length>max?`<div class="nota">Se muestran ${max} de ${d.length} alertas. El detalle completo está en «Datos (CSV)».</div>`:'');
@@ -802,7 +793,7 @@ const MATRIZ_DIF = [ // alerta, radio al operador, comunicar a, pausa / medida (
 function matrizBox(d){
   const filas = MATRIZ_DIF.map(([t,ra,co,me])=>{
     const nv = S.data.matriz[t] || '', n = count(d,r=>r.tipo===t);
-    return `<tr${n?'':' style="color:#9AA2B1"'}><td class="l"><span class="dot" style="background:${tipoCol(t)}"></span><b>${esc(t)}</b></td><td>${nv?nivPill(nv):''}</td><td><b>${n}</b></td><td class="l">${esc(ra)}</td><td class="l">${esc(co)}</td><td class="l">${esc(me)}</td></tr>`;
+    return `<tr${n?'':' style="color:#6B7280"'}><td class="l"><span class="dot" style="background:${tipoCol(t)}"></span><b>${esc(t)}</b></td><td>${nv?nivPill(nv):''}</td><td><b>${n}</b></td><td class="l">${esc(ra)}</td><td class="l">${esc(co)}</td><td class="l">${esc(me)}</td></tr>`;
   }).join('');
   return `<div class="box prot"><h3>Matriz de respuesta ante alertas E-Mine</h3><div class="sub">Protocolo por tipo de alerta · Cant. = alertas del mes · 2.º evento confirmado: relevo o descanso mín. 30 min · reincidencia: 3 días con eventos en la guardia</div><table class="t"><thead><tr><th class="l">Alerta</th><th>Nivel</th><th>Cant.</th><th class="l">Radio al operador</th><th class="l">Comunicar a</th><th class="l">Pausa / medida</th></tr></thead><tbody>${filas}</tbody></table></div>`;
 }
@@ -1295,7 +1286,7 @@ function regTabla(){
     .sort((a,b)=> a.fg-b.fg || ((a.m-420+1440)%1440)-((b.m-420+1440)%1440));
   $('fCuenta').textContent = `${items.length} alertas`;
   if (!items.length){ $('regTabla').innerHTML='<div class="reg-msg">No hay alertas registradas para este filtro.</div>'; return; }
-  $('regTabla').innerHTML = `<table class="t"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th><th class="l">Operador</th><th class="l">Tipo</th><th>Nivel</th><th>Res.</th><th class="l">Acción adoptada</th><th></th></tr></thead><tbody>${items.map(x=>`<tr${x.res==='FP'?' style="color:#9AA2B1;text-decoration:line-through"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${MATRIZ_DEF[x.tipo]?nivPill(MATRIZ_DEF[x.tipo]):''}</td><td>${esc(x.res)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('')}</tbody></table>`;
+  $('regTabla').innerHTML = `<table class="t"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th><th class="l">Operador</th><th class="l">Tipo</th><th>Nivel</th><th>Res.</th><th class="l">Acción adoptada</th><th></th></tr></thead><tbody>${items.map(x=>`<tr${x.res==='FP'?' style="color:#6B7280;text-decoration:line-through"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${MATRIZ_DEF[x.tipo]?nivPill(MATRIZ_DEF[x.tipo]):''}</td><td>${esc(x.res)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('')}</tbody></table>`;
 }
 function regEditar(id){
   const H = REG.bd[0], r = REG.bd.find((x,i)=>i>0 && x[0]===id); if (!r) return;

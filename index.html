@@ -1098,8 +1098,8 @@ function render(){
   } else { const f = S.tipo==='dia'?'Día':S.tipo==='noche'?'Noche':null; html = P ? presTurnos(S.fecha, f) : repTurnos(S.fecha, f); }
   $('out').innerHTML = html;
   ajustarPres();
-  $('pdfBtn').textContent = P ? 'Descargar imagen (PNG)' : 'Descargar PDF detallado';
-  $('expMsg').textContent = P ? 'Imagen con tarjetas, gráficos y todos los protocolos del periodo.' : 'Reporte completo en A4 horizontal, para enviar por correo.';
+  $('pdfBtn').textContent = P ? 'Descargar PDF' : 'Descargar PDF detallado';
+  $('expMsg').textContent = P ? 'PDF con tarjetas, gráficos y todos los protocolos del periodo, sin cortes.' : 'Reporte completo en A4 horizontal, para enviar por correo.';
   infoFecha();
 }
 function ajustarPres(){
@@ -1213,22 +1213,22 @@ async function guardar(filename, data){
 $('pdfBtn').addEventListener('click', async ()=>{
   const b=$('pdfBtn');
   if (S.vista==='pres'){
-    b.disabled=true; b.textContent='Generando imagen…';
+    // presentación: cada hoja en una sola página del PDF, del alto que necesite (nada se corta ni se achica)
+    b.disabled=true; b.textContent='Generando PDF…';
     try {
       await document.fonts.ready; window.scrollTo(0,0);
-      const cs=[];
+      const { jsPDF } = window.jspdf; let pdf = null;
       for (const sh of document.querySelectorAll('#out .sheet')){
         const tf = sh.style.transform; sh.style.transform='';
-        cs.push(await html2canvas(sh, {scale:2, backgroundColor:'#ffffff', useCORS:true, scrollX:0, scrollY:-window.scrollY, windowWidth:Math.max(1950,document.documentElement.scrollWidth)}));
+        const c = await html2canvas(sh, {scale:2, backgroundColor:'#ffffff', useCORS:true, scrollX:0, scrollY:-window.scrollY, windowWidth:Math.max(1950,document.documentElement.scrollWidth)});
         sh.style.transform = tf;
+        const W = 297, H = Math.max(120, W*c.height/c.width), fmtP = [W, H], ori = H > W ? 'portrait' : 'landscape';
+        if (!pdf) pdf = new jsPDF({orientation:ori, unit:'mm', format:fmtP}); else pdf.addPage(fmtP, ori);
+        pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,W,W*c.height/c.width);
       }
-      const W=Math.max(...cs.map(c=>c.width)), H=cs.reduce((a,c)=>a+c.height,0);
-      const out=document.createElement('canvas'); out.width=W; out.height=H; const g=out.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,W,H);
-      let y=0; cs.forEach(c=>{ g.drawImage(c,0,y); y+=c.height; });
-      const blob = await new Promise(r=>out.toBlob(r,'image/png'));
-      await guardar(nombreArchivo('png'), blob);
-    } catch(e){ $('expMsg').textContent='Error al generar la imagen: '+e.message; }
-    finally { b.disabled=false; b.textContent='Descargar imagen (PNG)'; }
+      await guardar(nombreArchivo('pdf'), pdf.output('blob'));
+    } catch(e){ $('expMsg').textContent='Error al generar el PDF: '+e.message; }
+    finally { b.disabled=false; b.textContent='Descargar PDF'; }
     return;
   }
   b.disabled=true; b.textContent='Generando PDF…';
@@ -1260,7 +1260,7 @@ $('pdfBtn').addEventListener('click', async ()=>{
     }
     await guardar(nombreArchivo('pdf'), pdf.output('blob'));
   } catch(e){ $('expMsg').textContent='Error al generar el PDF: '+e.message; }
-  finally { b.disabled=false; b.textContent = S.vista==='pres' ? 'Descargar imagen (PNG)' : 'Descargar PDF detallado'; }
+  finally { b.disabled=false; b.textContent = S.vista==='pres' ? 'Descargar PDF' : 'Descargar PDF detallado'; }
 });
 $('htmlBtn').addEventListener('click', ()=>{
   const css=document.querySelector('style').textContent;

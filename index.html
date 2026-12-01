@@ -292,6 +292,7 @@ table.t tr.crit td{background:#FCE8E8}
    <div class="reg-actions" style="margin-top:0">
     <label class="btn" for="regImport">Subir mi Excel a la base…</label><input type="file" id="regImport" accept=".xlsx,.xlsm,.xls" class="hidden">
     <button type="button" class="btn" id="regExport">Descargar la base en Excel</button>
+    <button type="button" class="btn" id="regExportSin">Descargar sin celular, cinturón y fumar</button>
     <button type="button" class="btn" id="regAReportes">Ver reportes con la base</button>
     <span class="reg-msg" id="regToolMsg"></span>
    </div>
@@ -1406,14 +1407,21 @@ function regInit(){
       await regCargar(true); msg.className='reg-msg ok'; msg.textContent=`Listo: ${recs.length} alertas y ${ops.length} operadores subidos a la base.`;
     } catch(err){ msg.className='reg-msg err'; msg.textContent='No se pudo subir: '+err.message; }
   });
-  $('regExport').addEventListener('click', async ()=>{
+  const regExportar = async (sinCtrl) => {
+    const msg = $('regToolMsg');
+    if (REG.bd.length <= 1){ msg.className='reg-msg err'; msg.textContent='La base está vacía o no está conectada.'; return; }
+    const cT = findCol(REG.bd[0], 'Tipo de alerta');
+    const filas = sinCtrl ? [REG.bd[0], ...REG.bd.slice(1).filter(r => !CTRL_INTERNO.includes(String(r[cT]||'').trim()))] : REG.bd;
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(REG.bd), 'BD_Alertas');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(filas), 'BD_Alertas');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(REG.ops), 'Operadores');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(SAMPLE.listas), 'Listas');
     const out = XLSX.write(wb, {bookType:'xlsx', type:'array'});
-    await guardar('BD_Alertas_base_'+toISO(Math.round((Date.now()-EPOCH)/MS))+'.xlsx', new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
-  });
+    await guardar('BD_Alertas_base_'+(sinCtrl?'sin_celular_cinturon_fumar_':'')+(()=>{const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})()+'.xlsx', new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    msg.className='reg-msg ok'; msg.textContent = sinCtrl ? `Descargadas ${filas.length-1} de ${REG.bd.length-1} alertas (sin celular, cinturón y fumar).` : `Descargadas ${filas.length-1} alertas.`;
+  };
+  $('regExport').addEventListener('click', ()=>regExportar(false));
+  $('regExportSin').addEventListener('click', ()=>regExportar(true));
   $('regAReportes').addEventListener('click', ()=>{ if (REG.bd.length>1){ try { cargarDatos(regRaw(),'nube','Base en línea (Google Sheets)'); } catch(e){} } irA('reportes'); });
   $('cloudBtn').addEventListener('click', async ()=>{ if (!regListo()){ irA('registro'); $('regCfg').classList.remove('hidden'); return; } await regCargar(true); render(); });
   if (REG.nuevoAcceso){ $('regEstado').className='reg-msg ok'; $('regEstado').textContent='Acceso guardado en esta computadora. Conectando…'; }

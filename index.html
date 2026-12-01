@@ -730,8 +730,8 @@ function tablaAlertas(d, {max=60, conOper=true}={}){
 }
 /* reincidencia (numeral 7.2.3): eventos de fatiga confirmados en 3 o más días distintos de una misma guardia de 14 días */
 const UMBRAL_DIAS = 3;
-function reincidentes(d){
-  const D = S.data, out = [];
+function reincidentes(d, D){
+  D = D || S.data; const out = [];
   groupBy(d.filter(r=>r.fat), 'oper').forEach((rs, op)=>{
     const bloques = new Map();
     rs.forEach(r=>{ const b = D.bloque(r.fg, r.g); if (!bloques.has(b)) bloques.set(b, r.g); });
@@ -1456,7 +1456,7 @@ function regPendientes(){
     .filter(x=>(x.tipo==='Conducción con fatiga reiterada' || String(x.acta).trim()) && x.res!=='FP');
   const pend = reits.filter(x=>x.acta!=='Recibida' || x.rev!=='Sí' || !x.resp);
   const alertas = reits.filter(x=>x.obs.trim());
-  const reinc = reincidentes(D.recs).filter(o=>o.dias>=UMBRAL_DIAS);
+  const reinc = reincidentes(D.recs, D).filter(o=>o.dias>=UMBRAL_DIAS);
   let h = `<h3>Actas y seguimiento</h3>`;
   h += `<div class="aviso ${pend.length?'r':'v'}" style="margin-top:0"><b>Actas de fatiga reiterada pendientes: ${pend.length}</b>${pend.length?' · falta acta recibida, revisión o responsable.':' · todas las reiteradas tienen acta recibida y revisada.'}</div>`;
   if (pend.length) h += `<ul class="pend">${pend.map(x=>`<li><b>${x.f!=null?fmtS(x.f):''} ${esc(x.h)} · ${esc(x.eq)}</b> — ${[!x.resp?'sin responsable':'', x.acta!=='Recibida'?'acta '+(x.acta||'pendiente').toLowerCase():'', x.rev!=='Sí'?'acta sin revisar':''].filter(Boolean).join(' · ')} <button type="button" class="lnk" data-ed="${esc(x.id)}">Completar</button></li>`).join('')}</ul>`;

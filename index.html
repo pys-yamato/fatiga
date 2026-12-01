@@ -147,6 +147,19 @@ table.t tr.crit td{background:#FCE8E8}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 
+
+/* ===== avisos emergentes (toasts) ===== */
+#toasts{position:fixed;top:64px;right:16px;z-index:80;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #D9DEE8;border-left:5px solid #1F3E9C;border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(16,24,48,.18);font-size:14px;color:#111827;line-height:1.35;animation:tIn .18s ease-out}
+.toast.ok{border-left-color:#2E8B57}.toast.err{border-left-color:#C62828}.toast.warn{border-left-color:#E07B00}
+.toast .ti{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#1F3E9C;margin-top:1px}
+.toast.ok .ti{background:#2E8B57}.toast.err .ti{background:#C62828}.toast.warn .ti{background:#E07B00}
+.toast.info .ti{background:none;border:2.5px solid #C9D3EE;border-top-color:#1F3E9C;animation:tSpin .8s linear infinite}
+.toast .tx{flex:1}.toast .tx b{display:block;font-size:14px}.toast .tx span{color:#374151;font-size:13px}
+.toast .tc{flex:none;border:none;background:none;font-size:20px;line-height:1;color:#6B7280;cursor:pointer;padding:0 2px}
+.toast.out{opacity:0;transform:translateX(20px);transition:all .2s}
+@keyframes tIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:none}}
+@keyframes tSpin{to{transform:rotate(360deg)}}
 /* ===== registro ===== */
 #secRegistro{padding:20px}
 .reg{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
@@ -1216,6 +1229,28 @@ function ajustarMatriz(){
 }
 window.addEventListener('resize', ()=>{ if (document.getElementById('secMatriz').classList.contains('on')) ajustarMatriz(); });
 
+
+/* ===== avisos emergentes: aviso(título, detalle, tipo) → {set, cerrar}; tipo: info (en curso) | ok | warn | err ===== */
+const aviso = (()=>{
+  let box = null;
+  const ICO = {ok:'✓', err:'!', warn:'!', info:''};
+  const DUR = {ok:4500, warn:7000, err:0, info:0}; // err e info quedan hasta cerrarlos o actualizarlos
+  return (titulo, detalle='', tipo='info') => {
+    if (!box){ box = document.createElement('div'); box.id='toasts'; box.setAttribute('aria-live','polite'); document.body.appendChild(box); }
+    const el = document.createElement('div'); let timer = null;
+    const cerrar = () => { clearTimeout(timer); el.classList.add('out'); setTimeout(()=>el.remove(), 220); };
+    const set = (t, d='', k='info') => {
+      el.className = 'toast ' + k; el.setAttribute('role', k==='err' ? 'alert' : 'status');
+      el.innerHTML = `<span class="ti">${ICO[k]}</span><div class="tx"><b>${esc(t)}</b>${d?`<span>${esc(d)}</span>`:''}</div><button type="button" class="tc" aria-label="Cerrar">×</button>`;
+      el.querySelector('.tc').onclick = cerrar;
+      clearTimeout(timer); if (DUR[k]) timer = setTimeout(cerrar, DUR[k]);
+    };
+    set(titulo, detalle, tipo); box.prepend(el);
+    while (box.children.length > 5) box.lastChild.remove();
+    return {set, cerrar};
+  };
+})();
+const descAlerta = r => [r['Equipo'], r['Hora de alerta'], r['Tipo de alerta (E-Mine)']].filter(Boolean).join(' · ');
 /* ===== Registro de alertas: base en Google Sheets (Apps Script) ===== */
 const REG_COLS = ['ID','Fecha (calendario)','Hora de alerta','Equipo','Operador reemplazo','Tipo de alerta (E-Mine)','Hora de comunicación','Hora de respuesta','Acción adoptada','Asistente','Observaciones','Capturas E-Mine (Sí/No)','Pausa activa (Voluntaria/Obligatoria)','Tiempo detenido (min)','Resultado (C / FP / NV)','Registrado','En reporte (Sí/No)'];
 const REG_ACC = (SAMPLE.listas||[]).slice(1).map(r=>r[14]).filter(Boolean);
@@ -1355,14 +1390,21 @@ function regInit(){
   $('cfgCerrar').addEventListener('click', cerrarCfg);
   $('regCfg').addEventListener('click', e=>{ if (e.target.id==='regCfg') cerrarCfg(); });
   document.addEventListener('keydown', e=>{ if (e.key==='Escape') cerrarCfg(); });
-  $('cfgGuardar').addEventListener('click', async ()=>{ REG.url=$('cfgUrl').value.trim(); REG.key=$('cfgKey').value.trim(); REG.asis=$('cfgAsis').value.trim(); regGuardarCfg(); $('rAsis').value=REG.asis; if (await regCargar()) $('regCfg').classList.add('hidden'); });
-  $('regRecargar').addEventListener('click', ()=>regCargar());
+  const conectarConAviso = async (titulo) => {
+    const t = aviso(titulo, 'Leyendo la base de datos…', 'info');
+    const ok = await regCargar();
+    if (ok) t.set('Conectado a la base', `${REG.bd.length-1} alertas · ${REG.ops.length-1} operadores`, 'ok');
+    else t.set('No se pudo conectar', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err');
+    return ok;
+  };
+  $('cfgGuardar').addEventListener('click', async ()=>{ REG.url=$('cfgUrl').value.trim(); REG.key=$('cfgKey').value.trim(); REG.asis=$('cfgAsis').value.trim(); regGuardarCfg(); $('rAsis').value=REG.asis; if (await conectarConAviso('Conectando con la base')) $('regCfg').classList.add('hidden'); });
+  $('regRecargar').addEventListener('click', ()=>conectarConAviso('Actualizando datos'));
   $('cfgLink').addEventListener('click', async ()=>{
     const u=$('cfgUrl').value.trim()||REG.url, k=$('cfgKey').value.trim()||REG.key, msg=$('cfgLinkMsg');
     if (!u || !k){ msg.className='reg-msg err'; msg.textContent='Primero escribe la URL y la clave.'; return; }
     const code = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u, k})))));
     const link = location.origin + location.pathname + '#registro&acceso=' + code;
-    try { await navigator.clipboard.writeText(link); msg.className='reg-msg ok'; msg.textContent='Enlace copiado. Envíaselo solo a tu relevo por mensaje privado: al abrirlo, su computadora queda conectada.'; }
+    try { await navigator.clipboard.writeText(link); msg.className='reg-msg ok'; msg.textContent='Enlace copiado. Envíaselo solo a tu relevo por mensaje privado: al abrirlo, su computadora queda conectada.'; aviso('Enlace de acceso copiado', 'Envíalo solo por mensaje privado.', 'ok'); }
     catch(e){ msg.className='reg-msg'; msg.innerHTML='Copia este enlace y envíaselo por privado: <input type="text" readonly style="width:100%" value="'+esc(link)+'">'; }
   });
   $('regNuevo').addEventListener('click', regLimpiar);
@@ -1372,36 +1414,46 @@ function regInit(){
     const H = REG.bd[0], row = REG.bd.find((x,i)=>i>0 && x[findCol(H,'ID')]===id); if (!row) return;
     const rec = {}; REG_COLS.forEach(c=>{ const k = findCol(H, c.split(' (')[0]); rec[c] = k>=0 ? (row[k]??'') : ''; });
     rec['En reporte (Sí/No)'] = e.target.checked ? 'Sí' : 'No';
-    e.target.disabled = true; const msg=$('regMsg');
-    try { await regApiPost({action:'update', id, record:rec}); await regCargar(true); msg.className='reg-msg ok'; msg.textContent = e.target.checked ? 'La alerta vuelve a contar en los reportes.' : 'La alerta ya no cuenta en los reportes (sigue guardada en la base).'; }
-    catch(err){ e.target.checked = !e.target.checked; e.target.disabled=false; msg.className='reg-msg err'; msg.textContent='No se pudo cambiar: '+err.message; }
+    e.target.disabled = true; const msg=$('regMsg'), si = e.target.checked;
+    const t = aviso(si ? 'Incluyendo en el reporte…' : 'Quitando del reporte…', descAlerta(rec), 'info');
+    try { await regApiPost({action:'update', id, record:rec}); await regCargar(true); msg.className='reg-msg ok'; msg.textContent = si ? 'La alerta vuelve a contar en los reportes.' : 'La alerta ya no cuenta en los reportes (sigue guardada en la base).';
+      t.set(si ? 'La alerta vuelve a contar en los reportes' : 'La alerta ya no cuenta en los reportes', descAlerta(rec) + (si ? '' : ' · sigue guardada en la base'), 'ok'); }
+    catch(err){ e.target.checked = !si; e.target.disabled=false; msg.className='reg-msg err'; msg.textContent='No se pudo cambiar: '+err.message; t.set('No se pudo cambiar', err.message + ' · la alerta quedó como estaba', 'err'); }
   });
   $('regTabla').addEventListener('click', async e=>{
     const ed = e.target.dataset.ed, del = e.target.dataset.del;
     if (ed) regEditar(ed);
     if (del){
       if (e.target.dataset.conf !== '1'){ e.target.dataset.conf='1'; e.target.textContent='¿Seguro? Eliminar'; setTimeout(()=>{ e.target.dataset.conf=''; e.target.textContent='Eliminar'; }, 4000); return; }
-      try { await regApiPost({action:'delete', id:del}); await regCargar(true); } catch(err){ $('regMsg').className='reg-msg err'; $('regMsg').textContent='No se eliminó: '+err.message; }
+      const H = REG.bd[0], row = REG.bd.find((x,i)=>i>0 && x[findCol(H,'ID')]===del) || [];
+      const d = [row[findCol(H,'Equipo')], row[findCol(H,'Hora de alerta')], row[findCol(H,'Tipo de alerta')]].filter(Boolean).join(' · ');
+      const t = aviso('Eliminando alerta…', d, 'info');
+      try { await regApiPost({action:'delete', id:del}); await regCargar(true); t.set('Alerta eliminada', d, 'ok'); if (REG.editId===del) regLimpiar(); }
+      catch(err){ $('regMsg').className='reg-msg err'; $('regMsg').textContent='No se eliminó: '+err.message; t.set('No se eliminó la alerta', err.message, 'err'); }
     }
   });
   $('regForm').addEventListener('submit', async e=>{
     e.preventDefault(); const msg=$('regMsg');
-    if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero configura la conexión.'; $('regCfg').classList.remove('hidden'); return; }
+    if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero configura la conexión.'; $('regCfg').classList.remove('hidden'); aviso('Falta la conexión a la base', 'Configúrala para poder guardar.', 'warn'); return; }
     const R = regLeerForm();
-    if (!R['Tipo de alerta (E-Mine)']){ msg.className='reg-msg err'; msg.textContent='Elige el tipo de alerta.'; return; }
-    if (!/^DT-\d{3}$/.test(R['Equipo'])){ msg.className='reg-msg err'; msg.textContent='El equipo debe tener la forma DT-0XX.'; return; }
+    if (!R['Tipo de alerta (E-Mine)']){ msg.className='reg-msg err'; msg.textContent='Elige el tipo de alerta.'; aviso('Falta el tipo de alerta', 'La alerta no se guardó.', 'warn'); return; }
+    if (!/^DT-\d{3}$/.test(R['Equipo'])){ msg.className='reg-msg err'; msg.textContent='El equipo debe tener la forma DT-0XX.'; aviso('Equipo no válido', 'Escríbelo como DT-0XX. La alerta no se guardó.', 'warn'); return; }
     const b=$('regGuardar'); b.disabled=true; msg.className='reg-msg'; msg.textContent='Guardando…';
+    if (REG.tErr){ REG.tErr.cerrar(); REG.tErr = null; }
+    const editando = !!REG.editId, t = aviso(editando ? 'Guardando cambios…' : 'Guardando alerta…', descAlerta(R), 'info');
     try {
       if (REG.editId) await regApiPost({action:'update', id:REG.editId, record:R}); else await regApiPost({action:'add', record:R});
+      t.set(editando ? 'Cambios guardados' : 'Alerta guardada en la base', descAlerta(R) + (R['En reporte (Sí/No)']==='No' ? ' · no cuenta en el reporte' : ''), 'ok');
       REG.asis = R['Asistente'] || REG.asis; regGuardarCfg();
       const c = regCalc(); if (c){ $('fFecha').value = toISO(c.fg); $('fTurno').value = c.turno; }
       await regCargar(true); regLimpiar(); msg.className='reg-msg ok'; msg.textContent='Alerta guardada.';
-    } catch(err){ msg.className='reg-msg err'; msg.textContent='No se guardó: '+err.message; }
+    } catch(err){ msg.className='reg-msg err'; msg.textContent='No se guardó: '+err.message; t.set(editando ? 'No se guardaron los cambios' : 'No se guardó la alerta', descAlerta(R) + ' · ' + err.message + '. Tus datos siguen en el formulario: intenta de nuevo.', 'err'); REG.tErr = t; }
     finally { b.disabled=false; }
   });
   $('regImport').addEventListener('change', async e=>{
     const file = e.target.files[0]; e.target.value=''; if (!file) return; const msg=$('regToolMsg');
-    if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero configura la conexión.'; return; }
+    if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero configura la conexión.'; aviso('Falta la conexión a la base', 'Configúrala para poder subir el Excel.', 'warn'); return; }
+    const t = aviso('Subiendo Excel a la base…', 'Leyendo '+file.name, 'info');
     try {
       msg.className='reg-msg'; msg.textContent='Leyendo '+file.name+'…';
       const raw = leerLibro(new Uint8Array(await file.arrayBuffer())); const H = raw.bd[0]||[];
@@ -1424,14 +1476,16 @@ function regInit(){
       const nuevas = [];
       recs.forEach(r=>{ const k = clave(r['Fecha (calendario)'], r['Hora de alerta'], r['Equipo'], r['Tipo de alerta (E-Mine)']); if (!ya.has(k)){ ya.add(k); nuevas.push(r); } });
       const repetidas = recs.length - nuevas.length;
-      for (let i=0;i<nuevas.length;i+=200){ msg.textContent=`Subiendo alertas nuevas ${i+1}–${Math.min(i+200,nuevas.length)} de ${nuevas.length}…`; await regApiPost({action:'bulk', records:nuevas.slice(i,i+200)}); }
-      if (ops.length){ msg.textContent='Subiendo operadores…'; await regApiPost({action:'ops', ops}); }
+      for (let i=0;i<nuevas.length;i+=200){ msg.textContent=`Subiendo alertas nuevas ${i+1}–${Math.min(i+200,nuevas.length)} de ${nuevas.length}…`; t.set('Subiendo Excel a la base…', msg.textContent, 'info'); await regApiPost({action:'bulk', records:nuevas.slice(i,i+200)}); }
+      if (ops.length){ msg.textContent='Subiendo operadores…'; t.set('Subiendo Excel a la base…', 'Actualizando la lista de operadores', 'info'); await regApiPost({action:'ops', ops}); }
       await regCargar(true); msg.className='reg-msg ok'; msg.textContent=`Listo: ${nuevas.length} alertas nuevas subidas${repetidas?` (${repetidas} ya estaban en la base y no se duplicaron)`:''}; lista de ${ops.length} operadores actualizada.`;
-    } catch(err){ msg.className='reg-msg err'; msg.textContent='No se pudo subir: '+err.message; }
+      t.set(nuevas.length ? `${nuevas.length} alertas nuevas subidas` : 'No había alertas nuevas', (repetidas?`${repetidas} ya estaban en la base y no se duplicaron · `:'') + `${ops.length} operadores actualizados`, 'ok');
+    } catch(err){ msg.className='reg-msg err'; msg.textContent='No se pudo subir: '+err.message; t.set('No se pudo subir el Excel', err.message + ' · revisa si alguna parte ya se subió con «Actualizar» antes de reintentar', 'err'); }
   });
   const regExportar = async (sinCtrl) => {
     const msg = $('regToolMsg');
-    if (REG.bd.length <= 1){ msg.className='reg-msg err'; msg.textContent='La base está vacía o no está conectada.'; return; }
+    if (REG.bd.length <= 1){ msg.className='reg-msg err'; msg.textContent='La base está vacía o no está conectada.'; aviso('No hay nada que descargar', 'La base está vacía o no está conectada.', 'warn'); return; }
+    try {
     const cT = findCol(REG.bd[0], 'Tipo de alerta');
     const filas = sinCtrl ? [REG.bd[0], ...REG.bd.slice(1).filter(r => !CTRL_INTERNO.includes(String(r[cT]||'').trim()))] : REG.bd;
     const wb = XLSX.utils.book_new();
@@ -1441,13 +1495,17 @@ function regInit(){
     const out = XLSX.write(wb, {bookType:'xlsx', type:'array'});
     await guardar('BD_Alertas_base_'+(sinCtrl?'sin_celular_cinturon_fumar_':'')+(()=>{const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})()+'.xlsx', new Blob([out], {type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
     msg.className='reg-msg ok'; msg.textContent = sinCtrl ? `Descargadas ${filas.length-1} de ${REG.bd.length-1} alertas (sin celular, cinturón y fumar).` : `Descargadas ${filas.length-1} alertas.`;
+    aviso('Excel descargado', msg.textContent, 'ok');
+    } catch(err){ msg.className='reg-msg err'; msg.textContent='No se pudo descargar: '+err.message; aviso('No se pudo descargar el Excel', err.message, 'err'); }
   };
   $('regExport').addEventListener('click', ()=>regExportar(false));
   $('regExportSin').addEventListener('click', ()=>regExportar(true));
   $('regAReportes').addEventListener('click', ()=>{ if (REG.bd.length>1){ try { cargarDatos(regRaw(),'nube','Base en línea (Google Sheets)'); } catch(e){} } irA('reportes'); });
-  $('cloudBtn').addEventListener('click', async ()=>{ if (!regListo()){ irA('registro'); $('regCfg').classList.remove('hidden'); return; } await regCargar(true); render(); });
+  $('cloudBtn').addEventListener('click', async ()=>{ if (!regListo()){ irA('registro'); $('regCfg').classList.remove('hidden'); return; }
+    const t = aviso('Cargando la base en línea…', '', 'info'); const ok = await regCargar(true); render();
+    if (ok) t.set('Reportes con la base en línea', `${REG.bd.length-1} alertas cargadas`, 'ok'); else t.set('No se pudo cargar la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err'); });
   if (REG.nuevoAcceso){ $('regEstado').className='reg-msg ok'; $('regEstado').textContent='Acceso guardado en esta computadora. Conectando…'; }
-  if (regListo()) regCargar(true); else { $('regCfg').classList.remove('hidden'); $('regEstado').textContent='Configura la conexión a la base para empezar.'; }
+  if (regListo()) regCargar(true).then(ok=>{ if (!ok) aviso('No se pudo conectar a la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err'); else if (REG.nuevoAcceso) aviso('Computadora conectada a la base', `${REG.bd.length-1} alertas disponibles`, 'ok'); }); else { $('regCfg').classList.remove('hidden'); $('regEstado').textContent='Configura la conexión a la base para empezar.'; }
 }
 try { regInit(); } catch(e){ console.error(e); }
 

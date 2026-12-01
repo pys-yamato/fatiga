@@ -379,7 +379,7 @@ table.t tr.crit td{background:#FCE8E8}
         <button type="button" data-t="semanal" aria-pressed="false">Semanal<small>mié 07:00 a mié</small></button>
         <button type="button" data-t="mensual" aria-pressed="false">Mensual<small>mes calendario</small></button>
         <button type="button" data-t="guardia14" aria-pressed="false">Por guardia<small>14 días (día + noche)</small></button>
-        <button type="button" data-t="semanalbj" aria-pressed="false">Semanal Beijing<small>bilingüe · 中文</small></button>
+        <button type="button" data-t="semanalbj" aria-pressed="false">Semanal bilingüe<small>español · 中文</small></button>
         <button type="button" data-t="operador" aria-pressed="false">Por operador<small>historial en un rango</small></button>
       </div>
     </div>
@@ -880,7 +880,7 @@ function presSemanal(fecha){
     `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470,D.rol(ini,'Día'),D.rol(ini,'Noche'))}</div>`, NOTA_DATA, rolDe(ini));
 }
 
-/* ===== Reporte semanal para la jefatura de Beijing (bilingüe español / 中文) ===== */
+/* ===== Reporte semanal bilingüe (español / 中文) ===== */
 const ZH_TIPO = {'Bostezo':'打哈欠','Bostezo frecuente':'频繁打哈欠','Conducción con fatiga':'疲劳驾驶','Conducción con fatiga reiterada':'重复疲劳驾驶','Uso de celular':'使用手机','Sin uso de cinturón de seguridad':'未系安全带','Distracción':'分心驾驶','Fumar en cabina':'驾驶室内吸烟','Cámara obstruida':'摄像头被遮挡','Conductor no detectado':'未检测到驾驶员'};
 const ZH_NIV = {'Leve':'轻度','Moderado':'中度','Crítico':'严重','Conducta insegura':'不安全行为','Condición del sistema':'系统状况'};
 const ZH_ACTA = {'Recibida':'已收到','Pendiente':'待提交','No se tomó':'未录取','':'待提交'};
@@ -1196,7 +1196,7 @@ let downloads = null;
 (async()=>{ try { downloads = await window.claude?.use?.('downloads'); } catch(e){}  })();
 function nombreArchivo(ext){
   const t = S.tipo; const f = toISO(S.fecha);
-  const base = t==='semanalbj' ? `Reporte_Semanal_Beijing_${toISO(weekStart(S.fecha))}` : t==='guardia14' ? `Reporte_Guardia${S.g14}_${toISO(S.data.bloque(S.fecha,S.g14))}` : t==='mensual' ? `Reporte_Mensual_${toISO(rangoMes(S.fecha).ini).slice(0,7)}` : t==='semanal' ? `Reporte_Semanal_${toISO(weekStart(S.fecha))}` : t==='operador' ? `Reporte_Operador_${(resolverOper(S.oper)||'').replace(/\s+/g,'_')}` : `Reporte_${t==='dia'?'TurnoDia':t==='noche'?'TurnoNoche':'Diario'}_${f}`;
+  const base = t==='semanalbj' ? `Reporte_Semanal_Bilingue_${toISO(weekStart(S.fecha))}` : t==='guardia14' ? `Reporte_Guardia${S.g14}_${toISO(S.data.bloque(S.fecha,S.g14))}` : t==='mensual' ? `Reporte_Mensual_${toISO(rangoMes(S.fecha).ini).slice(0,7)}` : t==='semanal' ? `Reporte_Semanal_${toISO(weekStart(S.fecha))}` : t==='operador' ? `Reporte_Operador_${(resolverOper(S.oper)||'').replace(/\s+/g,'_')}` : `Reporte_${t==='dia'?'TurnoDia':t==='noche'?'TurnoNoche':'Diario'}_${f}`;
   return base+(S.vista==='pres'?'_Presentacion':'_Detallado')+'.'+ext;
 }
 async function guardar(filename, data){

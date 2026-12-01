@@ -191,6 +191,7 @@ table.t tr.crit td{background:#FCE8E8}
 .reit{border:2px solid #C62828;border-radius:10px;padding:10px 12px 12px;margin:4px 0;background:#FFF8F8}
 .reit legend{color:#9C0006;font-weight:700;font-size:13.5px;padding:0 6px}
 .pend li{margin:4px 0}
+.evid{display:flex;gap:6px;align-items:center}.evid input{flex:1;min-width:0}.evid .btn{white-space:nowrap;padding:7px 10px}.evid a{font-weight:600;color:#1F3E9C}
 .reg-actions{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
 .btn.pri{background:#1F3E9C;color:#fff;border-color:#1F3E9C}
 .btn.dan{color:#C62828}
@@ -316,7 +317,7 @@ table.t tr.crit td{background:#FCE8E8}
        <label class="w2">Responsable de la acción (quién dispuso)<input type="text" id="rResp" placeholder="Nombre del O1 / supervisor"></label>
        <label class="w2">Seguimiento realizado<input type="text" id="rSegR" placeholder="Ej.: reevaluado 04:30, se reincorporó / derivado a SSOMA"></label>
        <label>Acta de declaración (Anexo 2)<select id="rActa"><option value="Pendiente">Pendiente</option><option value="Recibida">Recibida</option><option value="No se tomó">No se tomó</option></select></label>
-       <label class="w2">Evidencia del acta (enlace a foto o PDF)<input type="url" id="rEvid" placeholder="https://drive.google.com/…"></label>
+       <label class="w2">Evidencia del acta (PDF o foto)<span class="evid"><input type="url" id="rEvid" placeholder="Sube el archivo o pega un enlace"><button type="button" class="btn" id="rEvidSubir">Subir PDF / foto</button><a id="rEvidVer" target="_blank" rel="noopener" class="hidden">Ver</a></span><input type="file" id="rEvidFile" accept="application/pdf,image/*" hidden></label>
        <label>Acta revisada<select id="rActaRev"><option value="No">No</option><option value="Sí">Sí</option></select></label>
        <label class="w4">Observación del acta (lo que hay que alertar al leerla)<input type="text" id="rActaObs"></label>
       </div>
@@ -1425,7 +1426,7 @@ function regCalc(){
 function regLimpiar(){
   REG.editId=null; $('regTitulo').textContent='Nueva alerta'; $('regGuardar').textContent='Guardar alerta';
   ['rHora','rEquipo','rReem','rHcom','rHres','rAcc','rObs','rDet'].forEach(id=>$(id).value='');
-  ['rPausa','rCapt','rTipo'].forEach(id=>$(id).value=''); $('rRes').value='C'; $('rRep').value='Sí'; ['rResp','rSegR','rEvid','rActaObs'].forEach(id=>$(id).value=''); $('rActa').value='Pendiente'; $('rActaRev').value='No';
+  ['rPausa','rCapt','rTipo'].forEach(id=>$(id).value=''); $('rRes').value='C'; $('rRep').value='Sí'; ['rResp','rSegR','rEvid','rActaObs'].forEach(id=>$(id).value=''); $('rEvid').dispatchEvent(new Event('input')); $('rActa').value='Pendiente'; $('rActaRev').value='No';
   if (!$('rFecha').value) $('rFecha').value = new Date(Date.now()-5*3600e3).toISOString().slice(0,10);
   $('rAsis').value = REG.asis||''; regCalc();
 }
@@ -1474,7 +1475,7 @@ function regEditar(id){
   $('rTipo').value = g('Tipo de alerta'); $('rHcom').value = hm(g('Hora de comunicación')); $('rHres').value = hm(g('Hora de respuesta'));
   $('rAcc').value = g('Acción adoptada'); $('rAsis').value = g('Asistente'); $('rObs').value = g('Observaciones');
   $('rCapt').value = g('Capturas'); $('rPausa').value = g('Pausa activa'); $('rDet').value = g('Tiempo detenido'); $('rRes').value = (g('Resultado')||'C').toUpperCase(); $('rRep').value = /^no$/i.test(String(g('En reporte')).trim()) ? 'No' : 'Sí';
-  $('rResp').value = g('Responsable de la acción'); $('rSegR').value = g('Seguimiento realizado'); $('rActa').value = g('Acta de declaración') || 'Pendiente'; $('rEvid').value = g('Evidencia del acta'); $('rActaRev').value = g('Acta revisada') || 'No'; $('rActaObs').value = g('Observación del acta');
+  $('rResp').value = g('Responsable de la acción'); $('rSegR').value = g('Seguimiento realizado'); $('rActa').value = g('Acta de declaración') || 'Pendiente'; $('rEvid').value = g('Evidencia del acta'); $('rEvid').dispatchEvent(new Event('input')); $('rActaRev').value = g('Acta revisada') || 'No'; $('rActaObs').value = g('Observación del acta');
   REG.editId = id; $('regTitulo').textContent = 'Editar alerta'; $('regGuardar').textContent = 'Guardar cambios';
   regCalc(); $('regForm').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -1523,6 +1524,25 @@ function regInit(){
     try { await regApiPost({action:'update', id, record:rec}); await regCargar(true); msg.className='reg-msg ok'; msg.textContent = si ? 'La alerta vuelve a contar en los reportes.' : 'La alerta ya no cuenta en los reportes (sigue guardada en la base).';
       t.set(si ? 'La alerta vuelve a contar en los reportes' : 'La alerta ya no cuenta en los reportes', descAlerta(rec) + (si ? '' : ' · sigue guardada en la base'), 'ok'); }
     catch(err){ e.target.checked = !si; e.target.disabled=false; msg.className='reg-msg err'; msg.textContent='No se pudo cambiar: '+err.message; t.set('No se pudo cambiar', err.message + ' · la alerta quedó como estaba', 'err'); }
+  });
+  const verEvid = ()=>{ const u = $('rEvid').value.trim(); $('rEvidVer').classList.toggle('hidden', !/^https?:\/\//.test(u)); $('rEvidVer').href = u || '#'; };
+  $('rEvid').addEventListener('input', verEvid);
+  $('rEvidSubir').addEventListener('click', ()=>{ if (!REG.url){ aviso('Primero conecta la base', 'El archivo se guarda en el Drive de la base en línea.', 'err'); return; } $('rEvidFile').click(); });
+  $('rEvidFile').addEventListener('change', async ()=>{
+    const f = $('rEvidFile').files[0]; $('rEvidFile').value = ''; if (!f) return;
+    if (!/^(application\/pdf|image\/)/.test(f.type)){ aviso('Archivo no válido', 'Solo PDF o imagen (foto del acta).', 'err'); return; }
+    if (f.size > 10*1024*1024){ aviso('Archivo muy pesado', 'Máximo 10 MB. Toma la foto con menos resolución o comprime el PDF.', 'err'); return; }
+    const ext = (f.name.match(/\.[a-z0-9]+$/i)||[''])[0] || (f.type==='application/pdf'?'.pdf':'.jpg');
+    const nombre = `Acta_${$('rFecha').value||'sin-fecha'}_${($('rHora').value||'').replace(':','')}_${($('rEquipo').value||'').trim().toUpperCase()}${ext}`;
+    const t = aviso('Subiendo acta…', nombre, 'info'); $('rEvidSubir').disabled = true;
+    try {
+      const data = await new Promise((ok, ko)=>{ const r = new FileReader(); r.onload = ()=>ok(String(r.result).split(',')[1]); r.onerror = ko; r.readAsDataURL(f); });
+      const j = await regApiPost({action:'subir', nombre, mime:f.type, data});
+      $('rEvid').value = j.url; verEvid();
+      if ($('rActa').value === 'Pendiente') $('rActa').value = 'Recibida';
+      t.set('Acta subida a Drive', 'Ahora guarda la alerta para que quede el enlace.', 'ok');
+    } catch(err){ t.set('No se subió el acta', err.message + (/Drive|permis|autoriz/i.test(err.message) ? ' · Ejecuta «autorizarDrive» en Apps Script.' : ''), 'err'); }
+    finally { $('rEvidSubir').disabled = false; }
   });
   $('regPend').addEventListener('click', async e=>{
     if (e.target.dataset.ed){ regEditar(e.target.dataset.ed); return; }

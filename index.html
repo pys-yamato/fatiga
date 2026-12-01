@@ -296,7 +296,7 @@ table.t tr.crit td{background:#FCE8E8}
     <button type="button" class="btn" id="regAReportes">Ver reportes con la base</button>
     <span class="reg-msg" id="regToolMsg"></span>
    </div>
-   <p class="reg-msg">«Subir mi Excel» copia a la base las alertas de la hoja BD_Alertas y la lista de la hoja Operadores de tu Excel actual. Hazlo una sola vez para no duplicar alertas.</p>
+   <p class="reg-msg">«Subir mi Excel» copia a la base las alertas de la hoja BD_Alertas y la lista de la hoja Operadores de tu Excel actual. Puedes subirlo las veces que quieras: solo se agregan las alertas que no están en la base (misma fecha, hora, equipo y tipo = misma alerta), y la lista de operadores se reemplaza por la del Excel.</p>
   </div>
  </div>
  <datalist id="eqList"></datalist><datalist id="regOpList"></datalist><datalist id="accList"></datalist>
@@ -1401,10 +1401,16 @@ function regInit(){
       }).filter(Boolean);
       const op = raw.op||[]; const h = op.findIndex(r => norm(r[0]).startsWith('operador') && r.some(v => norm(v).startsWith('guardia')));
       const ops = h<0 ? [] : op.slice(h+1).filter(r=>String(r[0]??'').trim()).map(r=>[String(r[0]).trim(), String(r[findCol(op[h],'Guardia')]??'').trim().toUpperCase(), String(r[findCol(op[h],'Equipo')]??'').trim().toUpperCase()]);
-      if (REG.bd.length>1 && e.target.dataset.conf!=='1'){ msg.className='reg-msg err'; msg.textContent=`La base ya tiene ${REG.bd.length-1} alertas: si subes el Excel se duplicarán. Si estás seguro, vuelve a elegir el archivo en los próximos 30 segundos.`; e.target.dataset.conf='1'; setTimeout(()=>e.target.dataset.conf='', 30000); return; }
-      for (let i=0;i<recs.length;i+=200){ msg.textContent=`Subiendo alertas ${i+1}–${Math.min(i+200,recs.length)} de ${recs.length}…`; await regApiPost({action:'bulk', records:recs.slice(i,i+200)}); }
+      // evita duplicados: una alerta es la misma si coinciden fecha, hora, equipo y tipo
+      const H0 = REG.bd[0], k0 = {f:findCol(H0,'Fecha'), h:findCol(H0,'Hora de alerta'), e:findCol(H0,'Equipo'), t:findCol(H0,'Tipo de alerta')};
+      const clave = (f,h,e,t) => [toSerial(f), toMinutes(h), String(e||'').trim().toUpperCase(), norm(t)].join('|');
+      const ya = new Set(REG.bd.slice(1).map(r=>clave(r[k0.f], r[k0.h], r[k0.e], r[k0.t])));
+      const nuevas = [];
+      recs.forEach(r=>{ const k = clave(r['Fecha (calendario)'], r['Hora de alerta'], r['Equipo'], r['Tipo de alerta (E-Mine)']); if (!ya.has(k)){ ya.add(k); nuevas.push(r); } });
+      const repetidas = recs.length - nuevas.length;
+      for (let i=0;i<nuevas.length;i+=200){ msg.textContent=`Subiendo alertas nuevas ${i+1}–${Math.min(i+200,nuevas.length)} de ${nuevas.length}…`; await regApiPost({action:'bulk', records:nuevas.slice(i,i+200)}); }
       if (ops.length){ msg.textContent='Subiendo operadores…'; await regApiPost({action:'ops', ops}); }
-      await regCargar(true); msg.className='reg-msg ok'; msg.textContent=`Listo: ${recs.length} alertas y ${ops.length} operadores subidos a la base.`;
+      await regCargar(true); msg.className='reg-msg ok'; msg.textContent=`Listo: ${nuevas.length} alertas nuevas subidas${repetidas?` (${repetidas} ya estaban en la base y no se duplicaron)`:''}; lista de ${ops.length} operadores actualizada.`;
     } catch(err){ msg.className='reg-msg err'; msg.textContent='No se pudo subir: '+err.message; }
   });
   const regExportar = async (sinCtrl) => {

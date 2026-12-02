@@ -196,6 +196,28 @@ table.t tr.crit td{background:#FCE8E8}
 .cam-svg{width:100%;height:auto}
 .cam-leg{display:flex;gap:14px;font-size:12.5px;align-items:center}.cam-leg span[style]{display:inline-flex;align-items:center;gap:5px}.cam-leg span[style]::before{content:"";width:14px;height:3px;background:var(--c);display:inline-block}
 @media (max-width:700px){.cam-tabla{grid-template-columns:1fr}.cam-row{grid-template-columns:56px 1fr;grid-template-areas:"q a" "r r" "f f" "n s"}.cam-k,.cam-2{grid-template-columns:1fr 1fr}.cam-row .cam-ss{grid-column:1/-1}}
+
+/* ===== Correo diario ===== */
+.dia-t{font-size:13.5px;max-width:1100px}.dia-t td,.dia-t th{padding:6px 8px}
+.dia-t input{width:80px;border:1px solid #C5CCD9;border-radius:6px;padding:5px 7px;text-align:center;font-size:14px}
+.dia-t input.edit{border-color:#E07B00;background:#FFF6E5}
+.dia-t tr.tot td{background:#EEF2FB}
+.dia-fr{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;margin-top:10px;max-width:1100px}
+.dia-fr input,.dia-dest textarea,.dia-dest input{border:1px solid #C5CCD9;border-radius:8px;padding:7px 9px;font:inherit;font-weight:400}
+.dia-dest{margin:0 0 10px;border:1px solid #E1E5EE;border-radius:8px;padding:8px 12px}.dia-dest summary{cursor:pointer;font-weight:600;color:#1F3E9C}
+.dia-dest label{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:600;margin:8px 0}
+.dia-prev{border:1px solid #D9DEE8;border-radius:8px;padding:16px 20px;background:#fff;overflow:auto;max-width:1000px}
+.dia-asunto{border-bottom:1px solid #E1E5EE;padding-bottom:8px;margin-bottom:10px;font-size:14px}
+.dia-protw{max-width:900px;margin:12px 0}.dia-grafw svg{max-width:100%;height:auto}
+.dia-oculto{position:absolute;left:-10000px;top:0;width:900px;background:#fff}
+.dia-fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:8px}
+.dia-foto{display:grid;grid-template-columns:110px 1fr;gap:10px;border:1px solid #E1E5EE;border-radius:8px;padding:8px;background:#fff}
+.dia-foto img{width:110px;height:140px;object-fit:cover;border-radius:6px}
+.dia-foto > div{display:grid;grid-template-columns:1fr 100px;gap:6px;align-content:start}
+.dia-foto label{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:2px}.dia-foto label.w{grid-column:1/-1}
+.dia-foto input,.dia-foto select{border:1px solid #C5CCD9;border-radius:6px;padding:5px 7px;font-size:13.5px}
+.dia-fb{grid-column:1/-1;display:flex;gap:12px}
+@media (max-width:700px){.dia-fotos{grid-template-columns:1fr}.dia-t td.nota,.dia-t th:last-child{display:none}}
 /* ===== avisos emergentes (toasts) ===== */
 #toasts{position:fixed;top:64px;right:16px;z-index:80;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #D9DEE8;border-left:5px solid #1F3E9C;border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(16,24,48,.18);font-size:14px;color:#111827;line-height:1.35;animation:tIn .18s ease-out}
@@ -302,7 +324,7 @@ table.t tr.crit td{background:#FCE8E8}
 <body>
 <header class="topbar">
   <div class="tb-brand" onclick="irA('')"><img class="mxlogo" alt="CHEC"><b>Control de Fatiga · CHEC</b></div>
-  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#camaras" data-sec="camaras">Cámaras</a></nav>
+  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#camaras" data-sec="camaras">Cámaras</a><a href="#diario" data-sec="diario">Correo diario</a></nav>
 </header>
 <section class="sec" id="home">
   <h2>Control de Fatiga y Somnolencia</h2>
@@ -312,6 +334,7 @@ table.t tr.crit td{background:#FCE8E8}
     <a class="menu-card" href="#reportes"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h3>Reportes</h3><p>Toma la base en línea (o un Excel) y genera los reportes por día, turno, semana, mes u operador, en vista de presentación o detallado, con descarga en PDF.</p><span class="go">Abrir →</span></div></a>
     <a class="menu-card" href="#matriz"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><div><h3>Matriz de respuesta</h3><p>Qué hacer ante cada alerta de E-Mine: a quién comunicar, la pausa o medida y cómo se reporta. Se puede descargar como imagen.</p><span class="go">Abrir →</span></div></a>
     <a class="menu-card" href="#camaras"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><div><h3>Cámaras</h3><p>Marca turno por turno qué camiones tienen la cámara de rostro y la de vía frontal disponibles. Calcula porcentajes, mejoras y caídas, y genera el reporte en PDF o texto para WhatsApp.</p><span class="go">Abrir →</span></div></a>
+    <a class="menu-card" href="#diario"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div><div><h3>Correo diario</h3><p>Arma el correo del día anterior: fatigas y pausas por turno, protocolo, check list y gráfico del mes. También genera los 2 PDF adjuntos (reporte del día y evidencias de pausas activas).</p><span class="go">Abrir →</span></div></a>
   </div>
 </section>
 <section class="sec" id="secRegistro">
@@ -419,6 +442,52 @@ table.t tr.crit td{background:#FCE8E8}
   </div>
   <div class="box"><h3>Historial</h3><p class="reg-msg">¿Ya tienes el Excel «Historial cámaras»? Súbelo una vez para pasar todos los turnos registrados a la base. Lo de la columna Novedades se guarda en el último turno.</p>
    <div><label class="btn" for="camImport">Subir historial de Excel…</label><input type="file" id="camImport" accept=".xlsx,.xlsm,.xls" class="hidden"></div></div>
+  </div>
+ </div>
+</section>
+<section class="sec" id="secDiario">
+ <div class="reg">
+  <div class="reg-top"><h2>Correo diario</h2><span class="reg-msg">Reporte de fatiga, pausas activas y paradas por neblina del día anterior (turno día + turno noche)</span></div>
+  <div class="box hidden" id="diaSinCon"><h3>Conecta la base primero</h3><p class="reg-msg">Abre el enlace de acceso o ve a <a href="#registro">Registro → ⚙ Conexión</a>.</p></div>
+  <div id="diaMain" class="hidden" style="display:contents">
+  <div class="box">
+   <div class="cam-bar"><label>Día del reporte<input type="date" id="diaFecha"></label><button type="button" class="btn" id="diaAyer">Ayer</button><span id="diaEst" class="cam-est"></span><button type="button" class="btn pri" id="diaGuardar">Guardar datos del día</button></div>
+   <div class="dia-in">
+    <table class="t dia-t"><thead><tr><th class="l">Dato</th><th>Turno día <span id="diaGD"></span></th><th>Turno noche <span id="diaGN"></span></th><th class="l">De dónde sale</th></tr></thead><tbody>
+     <tr><td class="l">Reportes de fatiga</td><td><input type="number" min="0" id="diaFatD"></td><td><input type="number" min="0" id="diaFatN"></td><td class="l nota">Del registro: eventos de fatiga que van en reporte (sin FP ni NV). Puedes corregirlo.</td></tr>
+     <tr><td class="l">Pausas activas de las alertas</td><td><input type="number" min="0" id="diaPauAD"></td><td><input type="number" min="0" id="diaPauAN"></td><td class="l nota">Del registro: alertas con pausa voluntaria u obligatoria.</td></tr>
+     <tr><td class="l">Pausas activas según Seguridad</td><td><input type="number" min="0" id="diaPauSD"></td><td><input type="number" min="0" id="diaPauSN"></td><td class="l nota">Manual: las que reporta Seguridad (sin repetir las de alertas).</td></tr>
+     <tr class="tot"><td class="l"><b>Total pausas activas</b></td><td><b id="diaPauTD">0</b></td><td><b id="diaPauTN">0</b></td><td class="l nota">Alertas + Seguridad.</td></tr>
+     <tr><td class="l">Paradas por neblina</td><td><input type="number" min="0" id="diaNebD"></td><td><input type="number" min="0" id="diaNebN"></td><td class="l nota">Manual.</td></tr>
+     <tr><td class="l">Check list realizados</td><td><input type="number" min="0" id="diaChkD"></td><td><input type="number" min="0" id="diaChkN"></td><td class="l nota">Manual.</td></tr>
+     <tr><td class="l">Cantidad de operadores</td><td><input type="number" min="0" id="diaOpeD"></td><td><input type="number" min="0" id="diaOpeN"></td><td class="l nota">Se repite el último valor del turno.</td></tr>
+    </tbody></table>
+    <label class="dia-fr">Frase de la hora segura (frase del turno)<input type="text" id="diaFrase"></label>
+   </div>
+  </div>
+  <div class="box">
+   <div class="cam-bar"><h3 style="margin:0;flex:1">Correo</h3><button type="button" class="btn pri" id="diaCopiar">1 · Copiar correo</button><button type="button" class="btn" id="diaGmail">2 · Abrir Gmail</button></div>
+   <p class="reg-msg" style="margin:0 0 8px">«Copiar correo» guarda los datos del día y copia el cuerpo con tablas e imágenes. «Abrir Gmail» abre un correo nuevo con asunto, Para y CC llenos: pega con Ctrl+V y adjunta los 2 PDF.</p>
+   <details class="dia-dest"><summary>Destinatarios (se guardan en la base, no en la página)</summary>
+    <label>Para<textarea id="diaPara" rows="2" placeholder="correo1@…, correo2@…"></textarea></label>
+    <label>CC<textarea id="diaCc" rows="2"></textarea></label>
+    <label>Cuenta de Gmail que envía (opcional)<input type="text" id="diaCuenta" placeholder="dispatchchec@gmail.com"></label>
+    <button type="button" class="btn" id="diaCorreoG">Guardar destinatarios</button></details>
+   <div class="dia-prev" id="diaPrev"></div>
+   <div class="dia-oculto" aria-hidden="true"><div id="diaProt"></div><div id="diaGraf"></div></div>
+  </div>
+  <div class="box">
+   <h3>Adjuntos</h3>
+   <div class="cam-bar"><button type="button" class="btn" id="diaRepPdf">PDF 1 · Reporte del día (presentación)</button><span class="reg-msg">Abre Reportes en «Día completo» de esa fecha y descarga el PDF.</span></div>
+   <h3 style="margin-top:10px">PDF 2 · Evidencias de pausas activas</h3>
+   <div class="cam-bar"><label class="btn" for="diaFotoIn">Agregar fotos…</label><input type="file" id="diaFotoIn" accept="image/*" multiple class="hidden">
+    <button type="button" class="btn pri" id="diaEvidPdf">Descargar PDF de evidencias</button><button type="button" class="btn" id="diaFotosLimpiar">Quitar todas</button><span class="reg-msg" id="diaFotosN"></span></div>
+   <p class="reg-msg" style="margin:0 0 8px">Para cada foto elige o escribe el equipo y el operador (al poner el equipo se llena el operador de la guardia de ese turno). Se arman 4 fotos por hoja. Las fotos no se suben a ningún lado: solo se usan para armar el PDF en esta computadora.</p>
+   <datalist id="diaEqList"></datalist>
+   <div id="diaFotos" class="dia-fotos"></div>
+  </div>
+  <div class="box"><h3>Histórico</h3><p class="reg-msg">Sube una vez el Excel «01 Fatiga 2026» (hoja BD) para pasar el histórico de fatiga, pausas, neblina y check list a la base. Así el gráfico del mes sale completo.</p>
+   <div><label class="btn" for="diaImport">Subir Excel 01 Fatiga…</label><input type="file" id="diaImport" accept=".xlsx,.xlsm,.xls" class="hidden"></div></div>
   </div>
  </div>
 </section>
@@ -1555,16 +1624,295 @@ function camMostrar(){
   else if (!CAM.tocado) camAbrir(CAM.cur.f, CAM.cur.t); else camPintar();
 }
 
+
+/* ===================== Reporte diario por correo (día anterior: turno día + turno noche) ===================== */
+const DIA = { filas:new Map(), correo:{para:'', cc:'', cuenta:''}, cargado:false, f:null, fotos:[] };
+const DIA_T = ['Día','Noche'];
+const diaKey = (f,t) => f+'|'+t;
+function diaDesdeBase(rows, correo){
+  DIA.filas = new Map(); DIA.cargado = true; DIA.correo = Object.assign({para:'', cc:'', cuenta:''}, correo||{});
+  const H = (rows&&rows[0]) || [];
+  (rows||[]).slice(1).forEach(r=>{ const o = {}; H.forEach((h,i)=>o[h]=r[i]); const f = toSerial(o['Fecha']); if (f==null) return;
+    const t = /noche/i.test(o['Turno']) ? 'Noche' : 'Día'; DIA.filas.set(diaKey(f,t), Object.assign(o, {f, t})); });
+}
+const diaNum = v => { const n = parseFloat(String(v??'').replace(',','.')); return isNaN(n) ? null : n; };
+/* lo que sale solo del registro de alertas (solo las que van en reporte; sin FP) */
+function diaAuto(f, t){
+  const D = REG.base || S.data; const rs = D ? D.recs.filter(r=>r.fg===f && r.turno===t) : [];
+  const pausa = r => /voluntaria|obligatoria/i.test(r.pausa||'') || /pausa activa/i.test(r.acc||'');
+  return { fat: rs.filter(r=>r.fat).length, pau: rs.filter(pausa).length, recs: rs, g: D ? D.rol(f,t) : '' };
+}
+function diaUltimo(campo, f){ let v = ''; [...DIA.filas.values()].sort((a,b)=>a.f-b.f||(a.t==='Noche')-(b.t==='Noche')).forEach(x=>{ if (x.f < f && x[campo]) v = x[campo]; }); return v; }
+function diaAbrir(f){
+  DIA.f = f; $('diaFecha').value = toISO(f);
+  DIA_T.forEach(t=>{
+    const a = diaAuto(f,t), s = DIA.filas.get(diaKey(f,t)), id = t==='Día' ? 'D' : 'N';
+    $('diaG'+id).innerHTML = a.g ? `Guardia ${gChip(a.g)}` : '';
+    $('diaFat'+id).value = s && s['Fatiga']!=='' ? s['Fatiga'] : a.fat; $('diaFat'+id).dataset.auto = a.fat;
+    $('diaPauA'+id).value = s && s['Pausas (alertas)']!=='' && s['Pausas (alertas)']!=null ? s['Pausas (alertas)'] : a.pau; $('diaPauA'+id).dataset.auto = a.pau;
+    $('diaPauS'+id).value = s ? (s['Pausas (Seguridad)'] || 0) : 0;
+    $('diaNeb'+id).value = s ? (s['Neblina'] || 0) : 0;
+    $('diaChk'+id).value = s ? s['Check list realizados'] : '';
+    $('diaOpe'+id).value = s ? s['Check list operadores'] : (diaUltimoTurno('Check list operadores', f, t) || 80);
+  });
+  const sd = DIA.filas.get(diaKey(f,'Día')) || DIA.filas.get(diaKey(f,'Noche'));
+  $('diaFrase').value = sd && sd['Frase'] ? sd['Frase'] : (diaUltimo('Frase', f) || 'Se lanzaron tips de seguridad hora a hora escogiendo al azar a los operadores.');
+  $('diaPara').value = DIA.correo.para || ''; $('diaCc').value = DIA.correo.cc || ''; $('diaCuenta').value = DIA.correo.cuenta || '';
+  $('diaEst').innerHTML = DIA.filas.has(diaKey(f,'Día')) && DIA.filas.has(diaKey(f,'Noche')) ? '<span class="cam-st ok">Día guardado</span>' : '<span class="cam-st warn">Sin guardar</span>';
+  diaPintar();
+}
+function diaUltimoTurno(campo, f, t){ let v = ''; [...DIA.filas.values()].filter(x=>x.t===t && x.f<f).sort((a,b)=>a.f-b.f).forEach(x=>{ if (x[campo]) v = x[campo]; }); return v; }
+function diaLeer(){
+  const o = {};
+  DIA_T.forEach(t=>{ const id = t==='Día' ? 'D' : 'N', n = x => diaNum($(x+id).value) ?? 0;
+    const pa = n('diaPauA'), ps = n('diaPauS');
+    o[t] = {g: diaAuto(DIA.f,t).g, fat: n('diaFat'), pauA: pa, pauS: ps, pau: pa+ps, neb: n('diaNeb'), chk: diaNum($('diaChk'+id).value), ope: diaNum($('diaOpe'+id).value)};
+    $('diaPauT'+id).textContent = pa + ps;
+    ['diaFat','diaPauA'].forEach(k=>{ const el = $(k+id); el.classList.toggle('edit', String(n(k)) !== el.dataset.auto); el.title = 'Del registro: ' + el.dataset.auto; });
+  });
+  return o;
+}
+/* serie del mes: % de cumplimiento del check list por día (realizados / operadores de ambos turnos) */
+function diaSerieMes(f, o){
+  const d0 = dDate(f), ini = f - (d0.getUTCDate()-1), out = [];
+  for (let x = ini; x <= f; x++){
+    let r = 0, p = 0;
+    DIA_T.forEach(t=>{ const v = x===f ? o[t] : null, s = DIA.filas.get(diaKey(x,t));
+      const rr = v ? v.chk : s ? diaNum(s['Check list realizados']) : null, pp = v ? v.ope : s ? diaNum(s['Check list operadores']) : null;
+      if (rr!=null && pp) { r += rr; p += pp; } });
+    if (p) out.push({f:x, v:r/p});
+  }
+  return out;
+}
+function diaGrafico(serie){
+  const n = serie.length + 1, W = Math.max(640, 40 + n*30), H = 300, L = 40, R = 10, T = 36, B = 66, bw = (W-L-R)/n;
+  const y = v => T + (1.2 - Math.min(v,1.2)) * (H-T-B) / 1.2, prom = serie.length ? serie.reduce((a,b)=>a+b.v,0)/serie.length : 0;
+  const pct = v => Math.round(v*100)+'%';
+  const bars = serie.concat([{lab:'PROMEDIO', v:prom}]).map((p,i)=>{ const x = L + i*bw + bw*0.16, w = bw*0.68, yy = y(p.v);
+    return `<rect x="${x}" y="${yy}" width="${w}" height="${H-B-yy}" fill="${p.lab?'#4B5563':'#1F3EF0'}"/><text x="${x+w/2}" y="${yy-4}" text-anchor="middle" font-size="9.5" fill="#111">${pct(p.v)}</text>
+      <text transform="translate(${x+w/2+3},${H-B+6}) rotate(-90)" text-anchor="end" font-size="9.5" fill="#111">${p.lab || fmt(p.f)}</text>`; }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="font-family:Arial,sans-serif;background:#fff">
+    <text x="${W/2}" y="16" text-anchor="middle" font-size="13" font-weight="700">CUMPLIMIENTO DE AUTOEVALUACIÓN DE FATIGA</text>
+    ${[0,.2,.4,.6,.8,1,1.2].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E5E7EB"/><text x="${L-5}" y="${y(v)+3}" text-anchor="end" font-size="9.5" fill="#333">${pct(v)}</text>`).join('')}
+    ${bars}<line x1="${L}" x2="${W-R}" y1="${y(.9)}" y2="${y(.9)}" stroke="#E00000" stroke-width="2"/>
+    <line x1="${W/2-40}" x2="${W/2-20}" y1="25" y2="25" stroke="#E00000" stroke-width="2"/><text x="${W/2-16}" y="28" font-size="9.5" fill="#333">Meta 90%</text></svg>`;
+}
+const TD = 'style="border:1px solid #000;padding:4px 10px;text-align:center;font-family:Arial,sans-serif;font-size:14px"';
+const TH = 'style="border:1px solid #000;padding:4px 10px;text-align:center;font-family:Arial,sans-serif;font-size:14px;font-weight:bold;background:#BDD7EE"';
+function diaCuerpo(o, imgs){
+  const f = DIA.f, D = o['Día'], N = o['Noche'], dd = n => String(n).padStart(2,'0');
+  const pc = (r,p) => p ? Math.round(r*100/p)+'%' : '—';
+  const chkR = (D.chk||0)+(N.chk||0), chkP = (D.ope||0)+(N.ope||0);
+  return `<div style="font-family:Arial,sans-serif;font-size:14px;color:#000">
+<p>Reporte de fatiga, pausas activas y paradas por neblina.</p>
+<table style="border-collapse:collapse"><tr><th ${TH} rowspan="2">Tipo de reporte</th><th ${TH} colspan="2">Cantidad</th></tr><tr><th ${TH}>Turno día</th><th ${TH}>Turno noche</th></tr>
+<tr><td ${TD}>Reportes de fatiga</td><td ${TD}>${D.fat}</td><td ${TD}>${N.fat}</td></tr>
+<tr><td ${TD}>Reportes de pausas activas</td><td ${TD}>${D.pau}</td><td ${TD}>${N.pau}</td></tr>
+<tr><td ${TD}>Reportes de parada por neblina</td><td ${TD}>${D.neb}</td><td ${TD}>${N.neb}</td></tr></table>
+<p style="margin:16px 0 0"><b style="color:#1F3EF0"><u>PAUSAS ACTIVAS</u></b><br><b>TURNO DIA: ${dd(D.pau)}</b><br><b>TURNO NOCHE: ${dd(N.pau)}</b></p>
+<p style="margin:12px 0 0"><b style="color:#1F3EF0"><u>FATIGA</u></b><br><b>TURNO DIA: ${dd(D.fat)}</b><br><b>TURNO NOCHE: ${dd(N.fat)}</b></p>
+${imgs.prot ? `<p><img src="${imgs.prot}" alt="Protocolo de seguimiento por guardia y operador" width="${imgs.protW}" style="max-width:100%"></p>` : ''}
+<p style="margin:14px 0 0"><b style="color:#1F3EF0"><u>FRASE DE LA HORA SEGURA</u></b><br>- Frase del turno:<br>"${esc($('diaFrase').value.trim().replace(/[."”]+$/,''))}".</p>
+<table style="border-collapse:collapse;margin-top:6px"><tr><th ${TH}>Check list de autoevaluación de fatiga y somnolencia</th><th ${TH}>Realizados</th><th ${TH}>Cantidad de operadores</th><th ${TH}>Cumplimiento</th></tr>
+<tr><td ${TD}>Turno día</td><td ${TD}>${D.chk??''}</td><td ${TD}>${D.ope??''}</td><td ${TD}><b>${pc(D.chk,D.ope)}</b></td></tr>
+<tr><td ${TD}>Turno noche</td><td ${TD}>${N.chk??''}</td><td ${TD}>${N.ope??''}</td><td ${TD}><b>${pc(N.chk,N.ope)}</b></td></tr>
+<tr><td ${TH}>TOTAL</td><td ${TH}>${chkR}</td><td ${TH}>${chkP}</td><td ${TH}>${pc(chkR,chkP)}</td></tr></table>
+<p style="margin:14px 0 4px">Gráfico de registros acumulado del mes</p>
+${imgs.graf ? `<p><img src="${imgs.graf}" alt="Cumplimiento de autoevaluación de fatiga" width="${imgs.grafW}" style="max-width:100%"></p>` : ''}
+<p><i>Saludos cordiales,<br>${esc(REG.asis||'')}</i></p></div>`;
+}
+const diaAsunto = () => { const d = dDate(DIA.f); return `Reporte diario de fatiga, pausas activas y paradas por neblina ${String(d.getUTCDate()).padStart(2,'0')}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCFullYear()).slice(2)}`; };
+function diaProtHTML(){
+  const D = REG.base || S.data; if (!D) return '';
+  const d = D.recs.filter(r=>r.fg===DIA.f);
+  return accionesBox(d, {rol: rolDe(DIA.f)});
+}
+function diaPintar(){
+  if (DIA.f==null) return;
+  const o = diaLeer();
+  $('diaProt').innerHTML = diaProtHTML();
+  const svg = diaGrafico(diaSerieMes(DIA.f, o));
+  $('diaGraf').innerHTML = svg;
+  $('diaPrev').innerHTML = `<div class="dia-asunto"><b>Asunto:</b> ${esc(diaAsunto())}</div>` + diaCuerpo(o, {prot:'#prot', graf:'#graf'})
+    .replace(/<p><img src="#prot"[^>]*><\/p>/, `<div class="dia-protw">${$('diaProt').innerHTML}</div>`)
+    .replace(/<p><img src="#graf"[^>]*><\/p>/, `<div class="dia-grafw">${svg}</div>`);
+  diaFotosPintar();
+}
+async function diaImagenes(){
+  // protocolo y gráfico como imágenes PNG para pegarlas en Gmail
+  const prot = $('diaProt'), out = {};
+  if (prot.textContent.trim()){
+    const c = await html2canvas(prot, {scale:2, backgroundColor:'#ffffff'}); out.prot = c.toDataURL('image/png'); out.protW = Math.round(c.width/2);
+  }
+  const svg = $('diaGraf').querySelector('svg');
+  if (svg){
+    const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+    const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.outerHTML);
+    await new Promise((ok, ko)=>{ img.onload = ok; img.onerror = ko; });
+    const c = document.createElement('canvas'); c.width = W*2; c.height = H*2; const x = c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height);
+    out.graf = c.toDataURL('image/png'); out.grafW = W;
+  }
+  return out;
+}
+async function diaGuardar(silencioso){
+  if (!regListo()){ aviso('Falta la conexión a la base', 'Ve a Registro → ⚙ Conexión.', 'err'); return false; }
+  const o = diaLeer(), fe = fmt(DIA.f), frase = $('diaFrase').value.trim();
+  const filas = DIA_T.map(t=>({'Fecha':fe, 'Turno':t, 'Guardia':o[t].g, 'Fatiga':o[t].fat, 'Pausas (alertas)':o[t].pauA, 'Pausas (Seguridad)':o[t].pauS, 'Pausas activas':o[t].pau, 'Neblina':o[t].neb, 'Check list realizados':o[t].chk??'', 'Check list operadores':o[t].ope??'', 'Frase':frase}));
+  const t = silencioso ? null : aviso('Guardando el día…', fe, 'info');
+  try {
+    await regApiPost({action:'diario', asis:REG.asis||'', filas});
+    filas.forEach(x=>{ const f = DIA.f; DIA.filas.set(diaKey(f,x['Turno']), Object.assign({}, x, {f, t:x['Turno']})); });
+    $('diaEst').innerHTML = '<span class="cam-st ok">Día guardado</span>';
+    if (t) t.set('Día guardado', fe, 'ok'); return true;
+  } catch(e){ (t || aviso('', '', 'info')).set('No se guardó el día', e.message, 'err'); return false; }
+}
+async function diaCopiar(){
+  const o = diaLeer();
+  if (o['Día'].chk==null || o['Noche'].chk==null) aviso('Falta el check list', 'Completa los realizados de ambos turnos.', 'warn');
+  const t = aviso('Preparando el correo…', '', 'info');
+  try {
+    await diaGuardar(true);
+    const imgs = await diaImagenes(), html = diaCuerpo(o, imgs);
+    const tmp = document.createElement('div'); tmp.innerHTML = html;
+    await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type:'text/html'}), 'text/plain': new Blob([tmp.innerText], {type:'text/plain'})})]);
+    t.set('Correo copiado', 'Ábrelo en Gmail y pega con Ctrl+V. Luego adjunta los 2 PDF.', 'ok');
+  } catch(e){ t.set('No se pudo copiar', e.message + ' · Selecciona la vista previa y copia con Ctrl+C.', 'err'); }
+}
+function diaGmail(){
+  const p = new URLSearchParams({view:'cm', fs:'1', to:$('diaPara').value.trim(), cc:$('diaCc').value.trim(), su:diaAsunto()});
+  const cu = $('diaCuenta').value.trim(); if (cu) p.set('authuser', cu);
+  window.open('https://mail.google.com/mail/?' + p.toString(), '_blank', 'noopener');
+}
+async function diaGuardarCorreo(){
+  const t = aviso('Guardando destinatarios…', '', 'info');
+  try { DIA.correo = {para:$('diaPara').value.trim(), cc:$('diaCc').value.trim(), cuenta:$('diaCuenta').value.trim()};
+    await regApiPost(Object.assign({action:'correo'}, DIA.correo)); t.set('Destinatarios guardados', 'Tu relevo también los verá.', 'ok'); }
+  catch(e){ t.set('No se guardaron los destinatarios', e.message, 'err'); }
+}
+/* reporte diario adjunto: el reporte «Día completo» en vista presentación */
+function diaReportePdf(){
+  S.tipo = 'guardia'; S.vista = 'pres'; S.fecha = DIA.f;
+  document.querySelectorAll('#tipos [data-t]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t==='guardia'));
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v==='pres'));
+  irA('reportes');
+  setTimeout(()=>{ try { render(); } catch(e){} setTimeout(()=>$('pdfBtn').click(), 400); }, 250);
+}
+/* ---- evidencias de pausas activas: fotos con equipo y operador, 4 por hoja ---- */
+function diaOperDe(eq, t){
+  const D = REG.base || S.data; if (!D || !eq) return '';
+  const g = D.rol(DIA.f, t); const r = (REG.ops||[]).slice(1).find(x=>String(x[2]).toUpperCase()===eq && String(x[1]).toUpperCase()===g);
+  return r ? String(r[0]) : '';
+}
+function diaFotosPintar(){
+  const L = DIA.fotos;
+  $('diaFotos').innerHTML = L.length ? L.map((x,i)=>`<div class="dia-foto"><img src="${x.thumb}" alt=""><div>
+    <label>Equipo<input list="diaEqList" data-i="${i}" data-c="eq" value="${esc(x.eq)}" placeholder="DT-0xx"></label>
+    <label>Turno<select data-i="${i}" data-c="t"><option ${x.t==='Día'?'selected':''}>Día</option><option ${x.t==='Noche'?'selected':''}>Noche</option></select></label>
+    <label class="w">Operador<input list="regOpList" data-i="${i}" data-c="op" value="${esc(x.op)}" placeholder="Elige o escribe"></label>
+    <div class="dia-fb"><button type="button" class="lnk" data-mv="${i}" data-d="-1" ${i?'':'disabled'}>▲</button><button type="button" class="lnk" data-mv="${i}" data-d="1" ${i<L.length-1?'':'disabled'}>▼</button><button type="button" class="lnk" data-del="${i}" style="color:#C62828">Quitar</button></div></div></div>`).join('')
+    : `<div class="reg-msg">Sin fotos. Pulsa «Agregar fotos» (puedes elegir varias a la vez).</div>`;
+  $('diaFotosN').textContent = L.length ? `${L.length} foto${L.length>1?'s':''} · ${Math.ceil(L.length/4)} hoja${L.length>4?'s':''}` : '';
+}
+async function diaFotoCargar(file){
+  const url = URL.createObjectURL(file); const img = new Image(); img.src = url;
+  await new Promise((ok,ko)=>{ img.onload = ok; img.onerror = ()=>ko(new Error('No pude leer '+file.name)); });
+  const esc2 = (mx) => { const k = Math.min(1, mx/Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); return c; };
+  const big = esc2(1400), th = esc2(240); URL.revokeObjectURL(url);
+  const m = file.name.match(/DT-?\s?(\d{1,3})/i);
+  const eq = m ? 'DT-'+m[1].padStart(3,'0') : '';
+  const h = new Date(file.lastModified).getHours(), t = (h>=7 && h<19) ? 'Día' : 'Noche';
+  return {data: big.toDataURL('image/jpeg', 0.85), w: big.width, h: big.height, thumb: th.toDataURL('image/jpeg', 0.7), eq, t, op: eq ? diaOperDe(eq, t) : ''};
+}
+async function diaEvidPdf(){
+  const L = DIA.fotos; if (!L.length){ aviso('No hay fotos', 'Agrega las fotos de las pausas activas.', 'warn'); return; }
+  const falta = L.filter(x=>!x.eq || !x.op).length; if (falta) aviso('Faltan datos', `${falta} foto(s) sin equipo u operador. Saldrán así en el PDF.`, 'warn');
+  const t = aviso('Armando el PDF de evidencias…', '', 'info');
+  try {
+    const { jsPDF } = window.jspdf, pdf = new jsPDF({unit:'mm', format:'a4'});
+    const M = 18, G = 10, cw = (210 - 2*M - G)/2, ch = 108, capH = 12;
+    L.forEach((x,i)=>{
+      if (i && i%4===0) pdf.addPage();
+      const k = i%4, col = k%2, row = Math.floor(k/2), x0 = M + col*(cw+G), y0 = 16 + row*(ch+capH+8);
+      pdf.setFont('times','bold'); pdf.setFontSize(11.5);
+      const eq = x.eq || 'DT-___', op = (x.op || '').toUpperCase();
+      const lines = pdf.splitTextToSize(`${eq} - ${op}`, cw);
+      pdf.text(lines.slice(0,2), x0, y0 + 4);
+      const r = Math.min(cw / x.w, ch / x.h), w = x.w*r, h = x.h*r;
+      pdf.addImage(x.data, 'JPEG', x0, y0 + capH, w, h);
+    });
+    const d = dDate(DIA.f), nom = `EVIDENCIAS PAUSAS ACTIVAS_${String(d.getUTCDate()).padStart(2,'0')}.${String(d.getUTCMonth()+1).padStart(2,'0')}.${String(d.getUTCFullYear()).slice(2)}.pdf`;
+    await guardar(nom, pdf.output('blob')); t.set('PDF de evidencias descargado', nom, 'ok');
+  } catch(e){ t.set('No se armó el PDF', e.message, 'err'); }
+}
+/* ---- importar el histórico del Excel «01 Fatiga 2026» (hoja BD) ---- */
+async function diaImportar(file){
+  if (!regListo()){ aviso('Falta la conexión a la base', '', 'err'); return; }
+  const t = aviso('Leyendo el Excel…', file.name, 'info');
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    const nom = wb.SheetNames.find(n=>norm(n)==='bd'); if (!nom) throw new Error('No encontré la hoja «BD».');
+    const A = XLSX.utils.sheet_to_json(wb.Sheets[nom], {header:1, raw:true, defval:null});
+    const H = A[0].map(x=>norm(x)), c = k => H.indexOf(norm(k));
+    const iF = c('FECHA'), iG = c('GUARDIA'), iT = c('TURNO'), iTi = c('Tipo de reporte'), iC = c('CANTIDAD'), iO = c('OPE');
+    if ([iF,iT,iTi,iC].some(i=>i<0)) throw new Error('Faltan columnas FECHA / TURNO / Tipo de reporte / CANTIDAD.');
+    const M = new Map();
+    A.slice(1).forEach(r=>{ const f = toSerial(r[iF]); if (f==null) return; const tu = /noche/i.test(r[iT]) ? 'Noche' : 'Día', k = diaKey(f,tu);
+      if (!M.has(k)) M.set(k, {'Fecha':fmt(f), 'Turno':tu, 'Guardia':r[iG]||'', f});
+      const o = M.get(k), tipo = norm(r[iTi]), n = r[iC]==null ? '' : r[iC];
+      if (tipo.includes('fatiga')) o['Fatiga'] = n; else if (tipo.includes('pausas')) { o['Pausas activas'] = n; o['Pausas (Seguridad)'] = n; o['Pausas (alertas)'] = 0; }
+      else if (tipo.includes('neblina')) o['Neblina'] = n; else if (tipo.includes('checklist')) { o['Check list realizados'] = n; o['Check list operadores'] = iO>=0 ? (r[iO]??'') : ''; } });
+    const filas = [...M.values()].sort((a,b)=>a.f-b.f);
+    if (!filas.length) throw new Error('El Excel no tiene filas con fecha.');
+    for (let i=0; i<filas.length; i+=150){ t.set('Subiendo histórico…', `${Math.min(i+150,filas.length)} de ${filas.length} turnos`, 'info'); await regApiPost({action:'diario', asis:REG.asis||'', filas:filas.slice(i,i+150).map(({f, ...x})=>x)}); }
+    await regCargar(true);
+    t.set('Histórico importado', `${filas.length} turnos, del ${filas[0]['Fecha']} al ${filas[filas.length-1]['Fecha']}`, 'ok');
+  } catch(e){ t.set('No se importó el histórico', e.message, 'err'); }
+}
+function diaInit(){
+  $('diaEqList').innerHTML = CAM_EQ.map(e=>`<option value="${e}">`).join('');
+  $('diaFecha').addEventListener('change', ()=>{ const v = $('diaFecha').value; if (v) diaAbrir(fromISO(v)); });
+  $('diaAyer').addEventListener('click', ()=>diaAbrir(camTurnoActual().f - (new Date().getHours()<7 ? 0 : 1)));
+  document.querySelectorAll('#secDiario .dia-in input').forEach(i=>i.addEventListener('input', diaPintar));
+  $('diaFrase').addEventListener('input', diaPintar);
+  $('diaGuardar').addEventListener('click', ()=>diaGuardar(false));
+  $('diaCopiar').addEventListener('click', diaCopiar);
+  $('diaGmail').addEventListener('click', diaGmail);
+  $('diaCorreoG').addEventListener('click', diaGuardarCorreo);
+  $('diaRepPdf').addEventListener('click', diaReportePdf);
+  $('diaEvidPdf').addEventListener('click', diaEvidPdf);
+  $('diaFotoIn').addEventListener('change', async ()=>{ const fs = [...$('diaFotoIn').files]; $('diaFotoIn').value = ''; if (!fs.length) return;
+    const t = aviso('Cargando fotos…', `${fs.length}`, 'info');
+    try { for (const f of fs) DIA.fotos.push(await diaFotoCargar(f)); t.set('Fotos agregadas', `${fs.length}`, 'ok'); } catch(e){ t.set('Alguna foto no se cargó', e.message, 'err'); }
+    diaFotosPintar(); });
+  $('diaFotos').addEventListener('change', e=>{ const i = e.target.dataset.i; if (i==null) return; const x = DIA.fotos[+i], c = e.target.dataset.c;
+    if (c==='eq'){ let v = e.target.value.trim().toUpperCase(); const m = v.match(/^(?:DT-?)?(\d{1,3})$/); if (m) v = 'DT-'+m[1].padStart(3,'0'); x.eq = v; const op = diaOperDe(v, x.t); if (op) x.op = op; diaFotosPintar(); }
+    else if (c==='t'){ x.t = e.target.value; const op = diaOperDe(x.eq, x.t); if (op) x.op = op; diaFotosPintar(); }
+    else if (c==='op') x.op = e.target.value.trim(); });
+  $('diaFotos').addEventListener('click', e=>{ const d = e.target.dataset;
+    if (d.del!=null){ DIA.fotos.splice(+d.del,1); diaFotosPintar(); }
+    if (d.mv!=null){ const i = +d.mv, j = i + +d.d; [DIA.fotos[i], DIA.fotos[j]] = [DIA.fotos[j], DIA.fotos[i]]; diaFotosPintar(); } });
+  $('diaFotosLimpiar').addEventListener('click', ()=>{ if (DIA.fotos.length && confirm('¿Quitar todas las fotos?')){ DIA.fotos = []; diaFotosPintar(); } });
+  $('diaImport').addEventListener('change', ()=>{ const f = $('diaImport').files[0]; $('diaImport').value=''; if (f) diaImportar(f); });
+}
+function diaMostrar(){
+  const ok = regListo();
+  $('diaSinCon').classList.toggle('hidden', ok); $('diaMain').classList.toggle('hidden', !ok);
+  if (!ok || !DIA.cargado) return;
+  if (DIA.f==null){ const a = camTurnoActual(); diaAbrir(a.f - (new Date().getHours()<7 ? 0 : 1)); }
+  else diaAbrir(DIA.f);
+}
+
 /* ===== navegación del menú ===== */
 function irA(sec){ if (location.hash.replace('#','') !== sec) location.hash = sec; else mostrarSec(); }
 function mostrarSec(){
   const h = location.hash.replace('#','');
-  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='registro' ? 'secRegistro' : 'home';
+  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='diario' ? 'secDiario' : h==='registro' ? 'secRegistro' : 'home';
   document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on', x.id===id));
   document.querySelectorAll('.topbar nav a').forEach(a=>a.classList.toggle('on', a.dataset.sec===h || (!h && a.dataset.sec==='') ));
   if (id==='secReportes') requestAnimationFrame(()=>{ try{ render(); }catch(e){ try{ ajustarPres(); }catch(_){} } });
   if (id==='secMatriz') requestAnimationFrame(ajustarMatriz);
   if (id==='secCamaras') camMostrar();
+  if (id==='secDiario') diaMostrar();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', mostrarSec);
@@ -1644,10 +1992,12 @@ async function regCargar(silencioso){
     REG.seg = {}; (j.seg||[]).slice(1).forEach(r=>{ if (r[0]) REG.seg[r[0]+'|'+r[1]] = {texto:r[3]||'', fecha:r[4]||''}; });
     REG.base = regBase();
     camDesdeBase(j.cam); if (location.hash==='#camaras') camMostrar();
+    diaDesdeBase(j.dia, j.correo);
     $('regEstado').className='reg-msg ok'; $('regEstado').textContent = `Conectado · ${REG.bd.length-1} alertas en la base · ${REG.ops.length-1} operadores`;
     $('regOpList').innerHTML = REG.ops.slice(1).map(r=>`<option value="${esc(r[0])}">${esc(r[2]||'')} · Guardia ${esc(r[1]||'')}</option>`).join('');
     regTabla(); regCalc(); regPendientes();
     if (REG.bd.length > 1){ try { cargarDatos(regRaw(), 'nube', 'Base en línea (Google Sheets)'); } catch(e){} }
+    if (location.hash==='#diario') diaMostrar();
     return true;
   } catch(e){
     $('regEstado').className='reg-msg err'; $('regEstado').textContent='No pude conectar: '+e.message+'. Revisa internet o pulsa «⚙ Conexión».';
@@ -1915,6 +2265,7 @@ function regInit(){
 }
 try { regInit(); } catch(e){ console.error(e); }
 try { camInit(); } catch(e){ console.error(e); }
+try { diaInit(); } catch(e){ console.error(e); }
 
 async function descargarMatriz(){
   const el = document.querySelector('#mx .w');

@@ -161,6 +161,41 @@ table.t tr.crit td{background:#FCE8E8}
 .sheet.bj table.t td,.sheet.bj table.t th{padding:5px 6px}
 .sheet.bj .sh-head h2{font-size:22px;line-height:1.2}
 .bjnote{font-size:12.5px;color:#374151;margin:6px 0 0}
+
+/* ===== Cámaras ===== */
+.cam-bar .seg{display:flex;gap:4px}.cam-bar .seg button{padding:7px 10px}.cam-bar .seg button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cam-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:8px}
+.cam-bar label{display:flex;flex-direction:column;font-size:12.5px;font-weight:600;color:#374151;gap:3px}
+.cam-bar input,.cam-bar select{border:1px solid #C5CCD9;border-radius:8px;padding:7px 9px;background:#fff}
+.cam-est{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.cam-st{font-weight:700;border-radius:999px;padding:3px 10px;font-size:13px}
+.cam-st.ok{background:#E3F2E8;color:#1E6B3A}.cam-st.warn{background:#FFF3D6;color:#8A5300}
+.cam-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:6px}
+.cam-row{display:grid;grid-template-columns:62px auto auto 1fr;grid-template-areas:"q r f a" "n n n s";align-items:center;gap:4px 10px;border:1px solid #E1E5EE;border-left:5px solid #C5CCD9;border-radius:8px;padding:6px 10px;background:#fff}
+.cam-row .cq{grid-area:q;font-family:var(--font-display);font-size:16px}
+.cam-row .cg:nth-of-type(1){grid-area:r}.cam-row .cg:nth-of-type(2){grid-area:f}
+.cam-row .cam-ss{grid-column:2/4;color:#6B7280;font-weight:600}
+.cam-row .cant{grid-area:a;font-size:12px;color:#4B5563;text-align:right}
+.cam-row .cnov{grid-area:n;border:1px solid #E1E5EE;border-radius:6px;padding:4px 8px;font-size:13px;min-width:0}
+.cam-row .cssb{grid-area:s;font-size:12px}
+.cam-row.mejora{border-left-color:#2E8B57;background:#F1FAF4}.cam-row.caida{border-left-color:#C62828;background:#FFF5F5}
+.cam-row.pend{border-left-color:#E0A100;background:#FFFBEB}.cam-row.ss{opacity:.65}
+.cg{display:inline-flex;align-items:center;gap:3px}.cg small{font-size:11.5px;color:#4B5563;margin-right:2px;font-weight:600}
+.cb{width:34px;height:30px;border:1px solid #C5CCD9;border-radius:7px;background:#fff;color:#9CA3AF;font-size:15px;cursor:pointer;font-weight:700}
+.cb.si.on{background:#2E8B57;border-color:#2E8B57;color:#fff}.cb.no.on{background:#C62828;border-color:#C62828;color:#fff}
+.cam-sheet{background:#fff;display:flex;flex-direction:column;gap:10px;padding:6px}
+.cam-h{display:flex;gap:14px;align-items:center;background:#1F3E9C;color:#fff;border-radius:10px;padding:10px 14px}
+.cam-h img{height:40px;background:#fff;border-radius:6px;padding:3px}.cam-h h2{margin:0;font-family:var(--font-display);font-size:22px}.cam-h p{margin:2px 0 0;color:#D5DEF7;font-size:13px}
+.cam-h p b{color:#FFD27A !important}
+.cam-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ck{border:1px solid #D9DEE8;border-left:6px solid var(--k);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column}
+.ck span{font-weight:600;font-size:13px;color:#374151}.ck b{font-family:var(--font-display);font-size:32px;line-height:1.1}.ck small{color:#4B5563}
+.ck em{font-style:normal;font-weight:700;font-size:12.5px;color:#4B5563}.ck em.up{color:#2E8B57}.ck em.dn{color:#C62828}
+.cam-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cam-2 p{margin:3px 0;font-size:13.5px}
+.cam-sheet .box h3{margin:0 0 4px;color:#1F3E9C;font-family:var(--font-display);font-size:17px}
+.cam-svg{width:100%;height:auto}
+.cam-leg{display:flex;gap:14px;font-size:12.5px;align-items:center}.cam-leg span[style]{display:inline-flex;align-items:center;gap:5px}.cam-leg span[style]::before{content:"";width:14px;height:3px;background:var(--c);display:inline-block}
+@media (max-width:700px){.cam-tabla{grid-template-columns:1fr}.cam-row{grid-template-columns:56px 1fr;grid-template-areas:"q a" "r r" "f f" "n s"}.cam-k,.cam-2{grid-template-columns:1fr 1fr}.cam-row .cam-ss{grid-column:1/-1}}
 /* ===== avisos emergentes (toasts) ===== */
 #toasts{position:fixed;top:64px;right:16px;z-index:80;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #D9DEE8;border-left:5px solid #1F3E9C;border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(16,24,48,.18);font-size:14px;color:#111827;line-height:1.35;animation:tIn .18s ease-out}
@@ -267,15 +302,16 @@ table.t tr.crit td{background:#FCE8E8}
 <body>
 <header class="topbar">
   <div class="tb-brand" onclick="irA('')"><img class="mxlogo" alt="CHEC"><b>Control de Fatiga · CHEC</b></div>
-  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a></nav>
+  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#camaras" data-sec="camaras">Cámaras</a></nav>
 </header>
 <section class="sec" id="home">
   <h2>Control de Fatiga y Somnolencia</h2>
   <p>Sistema antifatiga E-Mine · Zona Minera 2, Marcona. Elige una sección.</p>
   <div class="menu-grid">
     <a class="menu-card" href="#registro"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div><div><h3>Registro de alertas</h3><p>Registra alerta por alerta en la base de datos compartida (Google Sheets). Calcula solo el turno, la guardia, el operador, el nivel y si es segundo evento o reincidencia.</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#reportes"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h3>Reportes</h3><p>Carga el Excel BD_Alertas y genera los reportes por día, turno, semana, mes u operador, en vista de presentación o detallado, con descarga en PDF.</p><span class="go">Abrir →</span></div></a>
+    <a class="menu-card" href="#reportes"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h3>Reportes</h3><p>Toma la base en línea (o un Excel) y genera los reportes por día, turno, semana, mes u operador, en vista de presentación o detallado, con descarga en PDF.</p><span class="go">Abrir →</span></div></a>
     <a class="menu-card" href="#matriz"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><div><h3>Matriz de respuesta</h3><p>Qué hacer ante cada alerta de E-Mine: a quién comunicar, la pausa o medida y cómo se reporta. Se puede descargar como imagen.</p><span class="go">Abrir →</span></div></a>
+    <a class="menu-card" href="#camaras"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><div><h3>Cámaras</h3><p>Marca turno por turno qué camiones tienen la cámara de rostro y la de vía frontal disponibles. Calcula porcentajes, mejoras y caídas, y genera el reporte en PDF o texto para WhatsApp.</p><span class="go">Abrir →</span></div></a>
   </div>
 </section>
 <section class="sec" id="secRegistro">
@@ -353,6 +389,38 @@ table.t tr.crit td{background:#FCE8E8}
 <div class="h"><div class="l"><img class="mxlogo" alt="CHEC"></div><div class="t"><h1>MATRIZ DE RESPUESTA ANTE ALERTAS E-MINE</h1><p>Control de fatiga y somnolencia · Zona Minera 2 · Marcona</p></div><div class="v"><b>CHEC-SEG-PLN-03</b>Rev. 04.2 · numeral 7.2.4 b)</div></div>
 <table><thead><tr><th style="width:23%">Alerta en E-Mine</th><th style="width:17%">Radio al operador</th><th style="width:19%">Comunicar a</th><th style="width:23%">Pausa / medida</th><th>Registro / reporte</th></tr></thead><tbody><tr class="g"><td colspan="5" style="background:#C62828">CRÍTICO</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Conducción con fatiga</b><span>Ojos cerrados de forma prolongada o cabeceo.</span></td><td>Detención inmediata en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Pausa activa obligatoria de 5 a 10 min</td><td>Grupo WhatsApp con video</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Conducción con fatiga reiterada</b><span>2.º evento del operador en el turno (lo confirma la Supervisión).</span></td><td>Detención inmediata en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Relevo del operador. Sin reemplazo: equipo detenido y <b>descanso mín. 30 min</b> + reevaluación</td><td><b>Declaración (Anexo 2)</b><br>Grupo WhatsApp con video</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Uso de celular</b><span>Usa el celular durante la operación.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing (con video)</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Sin uso de cinturón de seguridad</b><span>Cinturón sin abrochar durante la operación.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing (con video)</td></tr><tr class="g"><td colspan="5" style="background:#E07B00">MODERADO</td></tr><tr style="--b:#E07B00;--bg:#FFF3E3"><td class="a"><b>Bostezo (moderado)</b><span>Dos o más bostezos en una hora.</span></td><td>Estacionar en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Pausa activa obligatoria de 5 a 10 min</td><td>Grupo WhatsApp con video</td></tr><tr class="g"><td colspan="5" style="background:#2E8B57">LEVE</td></tr><tr style="--b:#2E8B57;--bg:#EAF6EF"><td class="a"><b>Bostezo (leve)</b><span>Un bostezo aislado en una hora.</span></td><td>Confirmar su estado; puede continuar</td><td>—</td><td>Pausa activa si la solicita</td><td>—</td></tr><tr class="g"><td colspan="5" style="background:#7B5BB5">CONDUCTA INSEGURA</td></tr><tr style="--b:#7B5BB5;--bg:#F2EEFA"><td class="a"><b>Distracción</b><span>Desvía la atención de la vía o la maniobra.</span></td><td>Informar la conducta observada</td><td>—</td><td>—</td><td>—</td></tr><tr style="--b:#7B5BB5;--bg:#F2EEFA"><td class="a"><b>Fumar en cabina</b><span>Fuma dentro de la cabina.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing</td></tr><tr class="g"><td colspan="5" style="background:#6B7280">CONDICIÓN DEL SISTEMA</td></tr><tr style="--b:#6B7280;--bg:#F1F2F4"><td class="a"><b>Cámara obstruida</b><span>Un objeto cubre total o parcialmente la cámara.</span></td><td>Retirar la obstrucción</td><td>Supervisión, si persiste</td><td>Obstrucción intencional: reporte para medidas disciplinarias</td><td>—</td></tr><tr style="--b:#6B7280;--bg:#F1F2F4"><td class="a"><b>Conductor no detectado</b><span>El sistema no detecta al operador en la cabina.</span></td><td>Ubicarse frente a la cámara</td><td>Supervisión, si persiste</td><td>—</td><td>—</td></tr></tbody></table>
 <div class="f"><h3>REGLAS GENERALES</h3><div>Comunicar a la Supervisión en <b>2 minutos o menos</b>. Sin respuesta en 5 min: repetir y escalar a Despacho y S1.</div><div>Radio por el <b>Canal 1</b>: nombrar solo el código del equipo, nunca al operador.</div><div><b>2.º evento confirmado</b> en el turno: relevo o descanso mínimo de 30 min con reevaluación. La Declaración (Anexo 2) se toma <b>solo en el 2.º evento</b>.</div><div><b>Reincidencia</b>: eventos confirmados en <b>3 o más días distintos</b> de una misma guardia de 14 días → derivación a Salud Ocupacional.</div><div>Cuentan como eventos de fatiga: bostezo moderado y conducción con fatiga, <b>confirmados por la Supervisión</b>.</div><div>En E-Mine cerrar con <b>«Atender»</b> (estado «Atendida») y registrar el resultado: <b>C</b> confirmada, <b>FP</b> falso positivo, <b>NV</b> no verificable.</div></div></div></div></div>
+</section>
+<section class="sec" id="secCamaras">
+ <div class="reg">
+  <div class="reg-top"><h2>Cámaras por turno</h2><span class="reg-msg">Rostro y vía frontal · DT-001 a DT-065</span></div>
+  <div class="box hidden" id="camSinCon"><h3>Conecta la base primero</h3><p class="reg-msg">Las cámaras se guardan en la misma base en línea que las alertas. Abre el enlace de acceso o ve a <a href="#registro">Registro → ⚙ Conexión</a>.</p></div>
+  <div id="camMain" class="hidden" style="display:contents">
+  <div class="box">
+   <div class="cam-bar">
+    <button type="button" class="btn" id="camPrev" title="Turno anterior">◀</button>
+    <label>Fecha<input type="date" id="camFecha"></label>
+    <label>Turno<select id="camTurno"><option>Día</option><option>Noche</option></select></label>
+    <button type="button" class="btn" id="camNext" title="Turno siguiente">▶</button>
+    <button type="button" class="btn" id="camHoy">Turno actual</button>
+    <span id="camEstado" class="cam-est"></span>
+   </div>
+   <div class="cam-bar">
+    <div class="seg" id="camFiltro" role="group" aria-label="Filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="falla" aria-pressed="false">Sin cámara</button><button type="button" data-f="cambios" aria-pressed="false">Cambios y novedades</button></div>
+    <button type="button" class="btn" id="camCopiar">Copiar del turno anterior</button>
+    <button type="button" class="btn" id="camTodo">Todo ✔</button>
+    <button type="button" class="btn pri" id="camGuardar">Guardar turno</button>
+   </div>
+   <p class="reg-msg" style="margin:4px 0 8px">✔ = disponible / funcionando · ✘ = no disponible. Un turno nuevo se llena solo con lo del turno anterior: corrige solo los camiones que cambiaron y guarda. Verde = mejoró, rojo = cayó frente al turno anterior.</p>
+   <div id="camTabla" class="cam-tabla"></div>
+  </div>
+  <div class="box">
+   <div class="cam-bar"><h3 style="margin:0;flex:1">Reporte del turno</h3><button type="button" class="btn" id="camTxt">Copiar texto para WhatsApp</button><button type="button" class="btn pri" id="camPdf">Descargar PDF</button></div>
+   <div id="camRep"></div>
+  </div>
+  <div class="box"><h3>Historial</h3><p class="reg-msg">¿Ya tienes el Excel «Historial cámaras»? Súbelo una vez para pasar todos los turnos registrados a la base. Lo de la columna Novedades se guarda en el último turno.</p>
+   <div><label class="btn" for="camImport">Subir historial de Excel…</label><input type="file" id="camImport" accept=".xlsx,.xlsm,.xls" class="hidden"></div></div>
+  </div>
+ </div>
 </section>
 <section class="sec" id="secReportes">
 <div class="app">
@@ -1285,15 +1353,218 @@ $('csvBtn').addEventListener('click', ()=>{
 try { cargarDatos(SAMPLE, 'ejemplo'); setTipo('guardia'); }
 catch(e){ $('out').innerHTML = '<section class="sheet"><div class="empty">'+esc(e.message)+'</div></section>'; }
 
+
+/* ===================== Cámaras: estado por turno (rostro y vía frontal) ===================== */
+const CAM_EQ = Array.from({length:65}, (_,i)=>'DT-'+String(i+1).padStart(3,'0'));
+const CAM = { turnos:new Map(), cur:null, edit:null, guardado:false, copiadoDe:null, filtro:'todos', cargado:false };
+const SS = 'Sin sistema';
+const camKey = (f,t) => f+'|'+t;
+const camOrd = (f,t) => f*2 + (t==='Noche'?1:0);
+const camLbl = (f,t) => `${fmtS(f)} · turno ${t.toLowerCase()}`;
+function camTurnoActual(){
+  const n = new Date(), h = n.getHours(); let f = Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-EPOCH)/MS);
+  if (h < 7) return {f:f-1, t:'Noche'}; return {f, t: h>=19 ? 'Noche' : 'Día'};
+}
+function camDesdeBase(rows){
+  CAM.turnos = new Map(); CAM.cargado = true;
+  (rows||[]).slice(1).forEach(r=>{
+    const f = toSerial(r[0]), t = /noche/i.test(r[1]) ? 'Noche' : 'Día', eq = String(r[2]||'').trim().toUpperCase();
+    if (f==null || !eq) return;
+    const k = camKey(f,t); if (!CAM.turnos.has(k)) CAM.turnos.set(k, {f, t, eq:{}, por:r[6]||'', act:r[7]||''});
+    CAM.turnos.get(k).eq[eq] = {r:r[3]||'', f:r[4]||'', nov:r[5]||''};
+  });
+}
+const camLista = () => [...CAM.turnos.values()].sort((a,b)=>camOrd(a.f,a.t)-camOrd(b.f,b.t));
+function camPrevio(f,t){ const o = camOrd(f,t); let p = null; camLista().forEach(x=>{ if (camOrd(x.f,x.t) < o) p = x; }); return p; }
+function camStats(eqs){
+  const con = CAM_EQ.filter(e=>eqs[e] && eqs[e].r!==SS);
+  const r = con.filter(e=>eqs[e].r==='✔').length, fr = con.filter(e=>eqs[e].f==='✔').length;
+  const amb = con.filter(e=>eqs[e].r==='✔' && eqs[e].f==='✔').length, nin = con.filter(e=>eqs[e].r==='✘' && eqs[e].f==='✘').length;
+  const marc = con.filter(e=>(eqs[e].r==='✔'||eqs[e].r==='✘') && (eqs[e].f==='✔'||eqs[e].f==='✘')).length;
+  const base = CAM_EQ.filter(e=>!(eqs[e] && eqs[e].r===SS)).length;
+  return {base, r, fr, amb, nin, marc, pend: base - marc};
+}
+function camCambios(prev, cur){
+  const out = []; if (!prev) return out;
+  CAM_EQ.forEach(e=>{ const a = prev.eq[e]||{}, b = cur[e]||{};
+    [['r','Cámara rostro'],['f','Cámara vía frontal']].forEach(([k,n])=>{
+      if (a[k]==='✘' && b[k]==='✔') out.push({eq:e, comp:n, tipo:'Mejora'});
+      if (a[k]==='✔' && b[k]==='✘') out.push({eq:e, comp:n, tipo:'Caída'});
+    }); });
+  return out;
+}
+/* abrir un turno: si ya está guardado se carga; si no, se copia del turno anterior para solo corregir lo que cambió */
+function camAbrir(f, t){
+  CAM.cur = {f, t}; const k = camKey(f,t), ya = CAM.turnos.get(k), prev = camPrevio(f,t);
+  CAM.edit = {}; CAM.copiadoDe = null; CAM.guardado = !!ya; CAM.tocado = false;
+  if (ya) CAM_EQ.forEach(e=>CAM.edit[e] = Object.assign({r:'',f:'',nov:''}, ya.eq[e]||{}));
+  else if (prev){ CAM.copiadoDe = prev; CAM_EQ.forEach(e=>{ const p = prev.eq[e]||{}; CAM.edit[e] = {r:p.r||'', f:p.f||'', nov:''}; }); }
+  else CAM_EQ.forEach(e=>CAM.edit[e] = {r: e==='DT-033'?SS:'', f: e==='DT-033'?SS:'', nov:''});
+  $('camFecha').value = toISO(f); $('camTurno').value = t;
+  camPintar();
+}
+function camPintar(){
+  if (!CAM.cur) return;
+  const {f,t} = CAM.cur, prev = camPrevio(f,t), st = camStats(CAM.edit), cambios = camCambios(prev, CAM.edit);
+  const chg = new Map(); cambios.forEach(c=>chg.set(c.eq, (chg.get(c.eq)||[]).concat(c)));
+  let est;
+  if (CAM.guardado) est = `<span class="cam-st ok">Turno guardado</span>`;
+  else if (CAM.copiadoDe) est = `<span class="cam-st warn">Sin guardar · copiado de ${esc(camLbl(CAM.copiadoDe.f, CAM.copiadoDe.t))}. Corrige solo lo que cambió y guarda.</span>`;
+  else est = `<span class="cam-st warn">Sin guardar</span>`;
+  $('camEstado').innerHTML = est + ` <span class="reg-msg">${st.marc} de ${st.base} camiones marcados${st.pend?` · <b style="color:#C62828">faltan ${st.pend}</b>`:''}</span>`;
+  const vis = CAM_EQ.filter(e=>{ const x = CAM.edit[e];
+    if (CAM.filtro==='falla') return x.r!==SS && (x.r!=='✔' || x.f!=='✔');
+    if (CAM.filtro==='cambios') return chg.has(e) || x.nov;
+    return true; });
+  const seg = (e,k,v) => { const x = CAM.edit[e][k]; return `<button type="button" class="cb ${v==='✔'?'si':'no'} ${x===v?'on':''}" data-eq="${e}" data-k="${k}" data-v="${v}" aria-pressed="${x===v}" title="${v==='✔'?'Disponible':'No disponible'}">${v}</button>`; };
+  $('camTabla').innerHTML = vis.length ? vis.map(e=>{
+    const x = CAM.edit[e], p = prev ? (prev.eq[e]||{}) : {}, c = chg.get(e)||[];
+    const cls = x.r===SS ? 'ss' : c.some(z=>z.tipo==='Caída') ? 'caida' : c.length ? 'mejora' : (!x.r||!x.f) ? 'pend' : '';
+    const ant = prev ? (p.r===SS ? 'S/S' : `${p.r||'·'} ${p.f||'·'}`) : '';
+    return `<div class="cam-row ${cls}"><b class="cq">${e}</b>
+      ${x.r===SS ? `<span class="cam-ss">Sin sistema</span>` : `<span class="cg"><small>Rostro</small>${seg(e,'r','✔')}${seg(e,'r','✘')}</span><span class="cg"><small>Frontal</small>${seg(e,'f','✔')}${seg(e,'f','✘')}</span>`}
+      <span class="cant" title="Turno anterior: rostro y frontal">${ant?`antes ${esc(ant)}`:''}${c.length?` · <b>${c.map(z=>(z.tipo==='Mejora'?'▲ ':'▼ ')+(z.comp.includes('rostro')?'rostro':'frontal')).join(', ')}</b>`:''}</span>
+      <input type="text" class="cnov" data-eq="${e}" value="${esc(x.nov)}" placeholder="Novedad (opcional)">
+      <button type="button" class="lnk cssb" data-ss="${e}" title="Marcar o quitar «Sin sistema»">${x.r===SS?'Tiene sistema':'S/S'}</button></div>`; }).join('')
+    : `<div class="reg-msg" style="padding:10px">No hay camiones en este filtro.</div>`;
+  camReporte();
+}
+function camReporte(){
+  const {f,t} = CAM.cur, prev = camPrevio(f,t), st = camStats(CAM.edit), ps = prev ? camStats(prev.eq) : null, cambios = camCambios(prev, CAM.edit);
+  const pc = (n,b) => b ? Math.round(n*1000/b)/10 : 0;
+  const dl = (a,b) => { if (b==null) return ''; const d = Math.round((a-b)*10)/10; return `<em class="${d>0?'up':d<0?'dn':''}">${d>0?'▲ +':d<0?'▼ ':'= '}${d===0?'':d+' pts'}</em>`; };
+  const kpi = (lbl, n, prevN, col) => `<div class="ck" style="--k:${col}"><span>${lbl}</span><b>${pc(n,st.base)}%</b><small>${n} de ${st.base}</small>${ps?dl(pc(n,st.base), pc(prevN,ps.base)):''}</div>`;
+  const lista = (arr) => arr.length ? arr.join(', ') : '—';
+  const sinR = CAM_EQ.filter(e=>CAM.edit[e].r==='✘'), sinF = CAM_EQ.filter(e=>CAM.edit[e].f==='✘');
+  const mej = cambios.filter(c=>c.tipo==='Mejora'), cai = cambios.filter(c=>c.tipo==='Caída');
+  const novs = CAM_EQ.filter(e=>CAM.edit[e].nov).map(e=>`<li><b>${e}:</b> ${esc(CAM.edit[e].nov)}</li>`).join('');
+  // tendencia de los últimos 14 turnos guardados (incluye el actual aunque no esté guardado)
+  const serie = camLista().filter(x=>camOrd(x.f,x.t) < camOrd(f,t)).slice(-13).map(x=>({f:x.f, t:x.t, s:camStats(x.eq)})).concat([{f, t, s:st}]);
+  const W = 1000, H = 190, L = 40, R = 14, T = 14, B = 34, n = serie.length, xs = i => L + (n<2 ? (W-L-R)/2 : i*(W-L-R)/(n-1)), ys = v => T + (100-v)*(H-T-B)/100;
+  const lin = (k,col) => `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${serie.map((p,i)=>`${xs(i)},${ys(pc(p.s[k],p.s.base))}`).join(' ')}"/>` + serie.map((p,i)=>`<circle cx="${xs(i)}" cy="${ys(pc(p.s[k],p.s.base))}" r="3.5" fill="${col}"/>`).join('');
+  const svg = `<svg viewBox="0 0 ${W} ${H}" class="cam-svg" role="img" aria-label="Tendencia por turno">
+    ${[0,25,50,75,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#E5E8EF"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="#4B5563">${v}%</text>`).join('')}
+    ${lin('r','#1F3E9C')}${lin('fr','#E07B00')}${lin('amb','#2E8B57')}
+    ${serie.map((p,i)=>`<text x="${xs(i)}" y="${H-16}" text-anchor="middle" font-size="10.5" fill="#374151">${fmtC(p.f)}</text><text x="${xs(i)}" y="${H-4}" text-anchor="middle" font-size="10" fill="${p.t==='Día'?'#1F3E9C':'#6B3FA0'}">${p.t==='Día'?'D':'N'}</text>`).join('')}</svg>`;
+  $('camRep').innerHTML = `<div class="cam-sheet" id="camSheet">
+    <div class="cam-h"><img src="${LOGO}" alt="CHEC"><div><h2>Estado de cámaras · ${esc(camLbl(f,t))}</h2><p>Flota DT-001 a DT-065 · ${st.base} unidades con sistema${prev?` · comparado con ${esc(camLbl(prev.f,prev.t))}`:''}${CAM.guardado?'':' · <b style="color:#B26A00">borrador sin guardar</b>'}</p></div></div>
+    <div class="cam-k">${kpi('Cámara rostro', st.r, ps&&ps.r, '#1F3E9C')}${kpi('Cámara vía frontal', st.fr, ps&&ps.fr, '#E07B00')}${kpi('Con ambas cámaras', st.amb, ps&&ps.amb, '#2E8B57')}${kpi('Sin ninguna cámara', st.nin, ps&&ps.nin, '#C62828')}</div>
+    <div class="cam-2">
+      <div class="box"><h3>Cambios frente al turno anterior</h3>${prev ? `<p><b style="color:#2E8B57">▲ Mejoras (${mej.length}):</b> ${lista(mej.map(c=>`${c.eq} ${c.comp.includes('rostro')?'rostro':'frontal'}`))}</p><p><b style="color:#C62828">▼ Caídas (${cai.length}):</b> ${lista(cai.map(c=>`${c.eq} ${c.comp.includes('rostro')?'rostro':'frontal'}`))}</p>` : '<p>No hay un turno anterior para comparar.</p>'}</div>
+      <div class="box"><h3>Unidades sin cámara</h3><p><b>Sin rostro (${sinR.length}):</b> ${lista(sinR)}</p><p><b>Sin vía frontal (${sinF.length}):</b> ${lista(sinF)}</p>${st.pend?`<p style="color:#C62828"><b>Faltan marcar ${st.pend} camiones.</b></p>`:''}</div>
+    </div>
+    <div class="box"><h3>Tendencia por turno (% de unidades)</h3>${svg}<div class="cam-leg"><span style="--c:#1F3E9C">Rostro</span><span style="--c:#E07B00">Vía frontal</span><span style="--c:#2E8B57">Ambas</span><span class="reg-msg">D = día · N = noche</span></div></div>
+    ${novs?`<div class="box"><h3>Novedades</h3><ul class="pend">${novs}</ul></div>`:''}
+  </div>`;
+}
+function camTexto(){
+  const {f,t} = CAM.cur, prev = camPrevio(f,t), st = camStats(CAM.edit), cambios = camCambios(prev, CAM.edit);
+  const pc = n => st.base ? (Math.round(n*1000/st.base)/10)+'%' : '0%';
+  const sinR = CAM_EQ.filter(e=>CAM.edit[e].r==='✘'), sinF = CAM_EQ.filter(e=>CAM.edit[e].f==='✘');
+  const fm = c => `${c.eq} ${c.comp.includes('rostro')?'rostro':'frontal'}`;
+  const mej = cambios.filter(c=>c.tipo==='Mejora').map(fm), cai = cambios.filter(c=>c.tipo==='Caída').map(fm);
+  const novs = CAM_EQ.filter(e=>CAM.edit[e].nov).map(e=>`• ${e}: ${CAM.edit[e].nov}`);
+  return [`*Estado de cámaras – ${fmt(f)} turno ${t.toLowerCase()}*`, `Unidades con sistema: ${st.base}`, '',
+    `📷 Rostro: ${st.r} (${pc(st.r)})`, `🛣️ Vía frontal: ${st.fr} (${pc(st.fr)})`, `✅ Ambas: ${st.amb} (${pc(st.amb)})`, `❌ Ninguna: ${st.nin} (${pc(st.nin)})`, '',
+    prev ? `▲ Mejoras: ${mej.length ? mej.join(', ') : 'ninguna'}` : '', prev ? `▼ Caídas: ${cai.length ? cai.join(', ') : 'ninguna'}` : '',
+    `Sin rostro: ${sinR.length ? sinR.join(', ') : 'ninguna'}`, `Sin vía frontal: ${sinF.length ? sinF.join(', ') : 'ninguna'}`,
+    novs.length ? '\n*Novedades*\n' + novs.join('\n') : ''].filter(x=>x!=='').join('\n');
+}
+async function camGuardar(){
+  if (!regListo()){ aviso('Falta la conexión a la base', 'Ve a Registro → ⚙ Conexión, o abre el enlace de acceso.', 'err'); return; }
+  const st = camStats(CAM.edit); const {f,t} = CAM.cur;
+  const filas = CAM_EQ.map(e=>({eq:e, r:CAM.edit[e].r, f:CAM.edit[e].f, nov:CAM.edit[e].nov}));
+  const tt = aviso('Guardando cámaras…', camLbl(f,t), 'info'); $('camGuardar').disabled = true;
+  try {
+    await regApiPost({action:'cam', asis:REG.asis||'', turnos:[{fecha:fmt(f), turno:t, filas}]});
+    CAM.turnos.set(camKey(f,t), {f, t, eq:JSON.parse(JSON.stringify(CAM.edit)), por:REG.asis||''}); CAM.guardado = true; CAM.copiadoDe = null; CAM.tocado = false;
+    tt.set('Cámaras guardadas', camLbl(f,t) + (st.pend ? ` · faltan marcar ${st.pend} camiones` : ''), st.pend ? 'warn' : 'ok'); camPintar();
+  } catch(e){ tt.set('No se guardaron las cámaras', e.message, 'err'); }
+  finally { $('camGuardar').disabled = false; }
+}
+/* importar el Excel «Historial cámaras» (columnas «Rostro dd/mm Día» y «Frontal dd/mm Día») */
+async function camImportar(file){
+  if (!regListo()){ aviso('Falta la conexión a la base', 'Conéctate antes de subir el historial.', 'err'); return; }
+  const t0 = aviso('Leyendo el historial…', file.name, 'info');
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    const nom = wb.SheetNames.find(n=>norm(n)==='historial') || wb.SheetNames[0];
+    const A = XLSX.utils.sheet_to_json(wb.Sheets[nom], {header:1, raw:false, defval:''});
+    const H = A[0].map(String), hoy = camTurnoActual().f, yHoy = dDate(hoy).getUTCFullYear(), mHoy = dDate(hoy).getUTCMonth()+1;
+    const iNov = H.findIndex(h=>/novedad/i.test(h)), cols = new Map();
+    H.forEach((h,i)=>{ const m = h.match(/^(Rostro|Frontal)\s+(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s+(D[ií]a|Noche)/i); if (!m) return;
+      const mes = +m[3]; let y = m[4] ? (+m[4] < 100 ? 2000 + +m[4] : +m[4]) : (mes > mHoy + 1 ? yHoy - 1 : yHoy);
+      const f = Math.round((Date.UTC(y, mes-1, +m[2]) - EPOCH)/MS), t = /noche/i.test(m[5]) ? 'Noche' : 'Día', k = camKey(f,t);
+      if (!cols.has(k)) cols.set(k, {f, t}); cols.get(k)[/rostro/i.test(m[1]) ? 'ir' : 'if'] = i; });
+    const val = v => { v = String(v||'').trim(); return v==='✔'||/^s[ií]$/i.test(v) ? '✔' : v==='✘'||/^no$/i.test(v) ? '✘' : /sin sistema/i.test(v) ? SS : ''; };
+    const turnos = [];
+    [...cols.values()].sort((a,b)=>camOrd(a.f,a.t)-camOrd(b.f,b.t)).forEach(c=>{
+      const filas = A.slice(1).filter(r=>/^DT-?\d+/i.test(String(r[0]).trim())).map(r=>({eq:String(r[0]).trim().toUpperCase().replace(/^DT-?(\d+)$/,(_,n)=>'DT-'+n.padStart(3,'0')), r:val(r[c.ir]), f:val(r[c.if]), nov:''}));
+      if (filas.some(x=>x.r==='✔'||x.r==='✘'||x.f==='✔'||x.f==='✘')) turnos.push({fecha:fmt(c.f), turno:c.t, filas, f:c.f});
+    });
+    if (!turnos.length) throw new Error('No encontré columnas «Rostro dd/mm Día/Noche» con datos.');
+    if (iNov >= 0){ const ult = turnos[turnos.length-1]; A.slice(1).forEach(r=>{ const n = String(r[iNov]||'').trim(); if (!n) return; const e = ult.filas.find(x=>x.eq===String(r[0]).trim().toUpperCase()); if (e) e.nov = n; }); }
+    const ya = turnos.filter(x=>CAM.turnos.has(camKey(x.f, x.turno)));
+    if (ya.length && !confirm(`${ya.length} de los ${turnos.length} turnos del Excel ya están en la base. ¿Reemplazarlos con lo del Excel?`)){ t0.set('Importación cancelada', '', 'info'); return; }
+    t0.set('Subiendo historial…', `${turnos.length} turnos`, 'info');
+    for (let i=0; i<turnos.length; i+=10) await regApiPost({action:'cam', asis:REG.asis||'', turnos:turnos.slice(i,i+10).map(({fecha,turno,filas})=>({fecha,turno,filas}))});
+    await regCargar(true);
+    t0.set('Historial de cámaras importado', `${turnos.length} turnos, del ${fmt(turnos[0].f)} al ${fmt(turnos[turnos.length-1].f)}`, 'ok');
+  } catch(e){ t0.set('No se importó el historial', e.message, 'err'); }
+}
+function camIrA(f, t){
+  if (CAM.tocado && !CAM.guardado && !confirm('Hay cambios sin guardar en este turno. ¿Salir sin guardar?')){ $('camFecha').value = toISO(CAM.cur.f); $('camTurno').value = CAM.cur.t; return; }
+  camAbrir(f, t);
+}
+function camInit(){
+  const a = camTurnoActual(); $('camFecha').value = toISO(a.f); $('camTurno').value = a.t;
+  const ir = () => { const v = $('camFecha').value; if (!v) return; camIrA(fromISO(v), $('camTurno').value); };
+  $('camFecha').addEventListener('change', ir); $('camTurno').addEventListener('change', ir);
+  $('camPrev').addEventListener('click', ()=>{ const {f,t} = CAM.cur; t==='Noche' ? camIrA(f,'Día') : camIrA(f-1,'Noche'); });
+  $('camNext').addEventListener('click', ()=>{ const {f,t} = CAM.cur; t==='Día' ? camIrA(f,'Noche') : camIrA(f+1,'Día'); });
+  $('camHoy').addEventListener('click', ()=>{ const x = camTurnoActual(); camIrA(x.f, x.t); });
+  $('camTabla').addEventListener('click', e=>{
+    const b = e.target.closest('[data-k]'); const s = e.target.closest('[data-ss]');
+    if (b){ CAM.edit[b.dataset.eq][b.dataset.k] = b.dataset.v; CAM.guardado = false; CAM.tocado = true; camPintar(); }
+    if (s){ const x = CAM.edit[s.dataset.ss]; if (x.r===SS){ x.r=''; x.f=''; } else if (confirm(`¿Marcar ${s.dataset.ss} como «Sin sistema»? No contará en los porcentajes.`)){ x.r=SS; x.f=SS; } CAM.guardado = false; CAM.tocado = true; camPintar(); }
+  });
+  $('camTabla').addEventListener('change', e=>{ if (e.target.dataset.eq && e.target.classList.contains('cnov')){ CAM.edit[e.target.dataset.eq].nov = e.target.value.trim(); CAM.guardado = false; CAM.tocado = true; camPintar(); } });
+  document.querySelectorAll('#camFiltro [data-f]').forEach(b=>b.addEventListener('click', ()=>{ CAM.filtro = b.dataset.f; document.querySelectorAll('#camFiltro [data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b)); camPintar(); }));
+  $('camTodo').addEventListener('click', ()=>{ CAM_EQ.forEach(e=>{ const x = CAM.edit[e]; if (x.r!==SS){ x.r='✔'; x.f='✔'; } }); CAM.guardado = false; CAM.tocado = true; camPintar(); });
+  $('camCopiar').addEventListener('click', ()=>{ const {f,t} = CAM.cur, p = camPrevio(f,t); if (!p){ aviso('No hay turno anterior', 'Todavía no hay turnos guardados antes de este.', 'info'); return; }
+    CAM_EQ.forEach(e=>{ const x = p.eq[e]||{}; CAM.edit[e] = {r:x.r||'', f:x.f||'', nov:CAM.edit[e].nov}; }); CAM.guardado = false; CAM.tocado = true; CAM.copiadoDe = p; camPintar(); });
+  $('camGuardar').addEventListener('click', camGuardar);
+  $('camTxt').addEventListener('click', async ()=>{ const t = camTexto(); try { await navigator.clipboard.writeText(t); aviso('Texto copiado', 'Pégalo en WhatsApp.', 'ok'); } catch(e){ prompt('Copia el texto:', t); } });
+  $('camPdf').addEventListener('click', async ()=>{
+    const b = $('camPdf'); b.disabled = true; const t = aviso('Generando PDF…', '', 'info');
+    try { await document.fonts.ready; const el = $('camSheet');
+      const c = await html2canvas(el, {scale:2, backgroundColor:'#ffffff', windowWidth:1200, onclone:d=>{ d.getElementById('camSheet').style.width='1100px'; }});
+      const { jsPDF } = window.jspdf, W = 297, H = W*c.height/c.width, pdf = new jsPDF({orientation:H>W?'portrait':'landscape', unit:'mm', format:[W, Math.max(H,120)]});
+      pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,W,H);
+      const {f,t:tu} = CAM.cur; await guardar(`Camaras_${toISO(f)}_${tu==='Día'?'Dia':'Noche'}.pdf`, pdf.output('blob')); t.set('PDF descargado', '', 'ok'); }
+    catch(e){ t.set('No se generó el PDF', e.message, 'err'); } finally { b.disabled = false; }
+  });
+  $('camImport').addEventListener('change', ()=>{ const f = $('camImport').files[0]; $('camImport').value=''; if (f) camImportar(f); });
+}
+function camMostrar(){
+  const ok = regListo();
+  $('camSinCon').classList.toggle('hidden', ok); $('camMain').classList.toggle('hidden', !ok);
+  if (!ok) return;
+  if (!CAM.cargado){ $('camEstado').textContent = 'Cargando la base…'; return; }
+  if (!CAM.cur || !CAM.edit){ const v = $('camFecha').value; camAbrir(v ? fromISO(v) : camTurnoActual().f, $('camTurno').value); }
+  else if (!CAM.tocado) camAbrir(CAM.cur.f, CAM.cur.t); else camPintar();
+}
+
 /* ===== navegación del menú ===== */
 function irA(sec){ if (location.hash.replace('#','') !== sec) location.hash = sec; else mostrarSec(); }
 function mostrarSec(){
   const h = location.hash.replace('#','');
-  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='registro' ? 'secRegistro' : 'home';
+  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='registro' ? 'secRegistro' : 'home';
   document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on', x.id===id));
   document.querySelectorAll('.topbar nav a').forEach(a=>a.classList.toggle('on', a.dataset.sec===h || (!h && a.dataset.sec==='') ));
   if (id==='secReportes') requestAnimationFrame(()=>{ try{ render(); }catch(e){ try{ ajustarPres(); }catch(_){} } });
   if (id==='secMatriz') requestAnimationFrame(ajustarMatriz);
+  if (id==='secCamaras') camMostrar();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', mostrarSec);
@@ -1372,6 +1643,7 @@ async function regCargar(silencioso){
     REG.ops = (j.op && j.op.length) ? j.op : [['Operador','Guardia','Equipo']];
     REG.seg = {}; (j.seg||[]).slice(1).forEach(r=>{ if (r[0]) REG.seg[r[0]+'|'+r[1]] = {texto:r[3]||'', fecha:r[4]||''}; });
     REG.base = regBase();
+    camDesdeBase(j.cam); if (location.hash==='#camaras') camMostrar();
     $('regEstado').className='reg-msg ok'; $('regEstado').textContent = `Conectado · ${REG.bd.length-1} alertas en la base · ${REG.ops.length-1} operadores`;
     $('regOpList').innerHTML = REG.ops.slice(1).map(r=>`<option value="${esc(r[0])}">${esc(r[2]||'')} · Guardia ${esc(r[1]||'')}</option>`).join('');
     regTabla(); regCalc(); regPendientes();
@@ -1642,6 +1914,7 @@ function regInit(){
   if (regListo()) regCargar(true).then(ok=>{ if (!ok) aviso('No se pudo conectar a la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err'); else if (REG.nuevoAcceso) aviso('Computadora conectada a la base', `${REG.bd.length-1} alertas disponibles`, 'ok'); }); else { $('regCfg').classList.remove('hidden'); $('regEstado').textContent='Configura la conexión a la base para empezar.'; }
 }
 try { regInit(); } catch(e){ console.error(e); }
+try { camInit(); } catch(e){ console.error(e); }
 
 async function descargarMatriz(){
   const el = document.querySelector('#mx .w');

@@ -887,7 +887,9 @@ function guardBars(d, W=420, rol=null){
 const rolDe = f => { const gD=S.data.rol(f,'Día'), gN=S.data.rol(f,'Noche'), o={}; o[gD]='Día'; o[gN]='Noche'; o['ABC'.replace(gD,'').replace(gN,'')]='Descanso'; return o; };
 
 /* ================= Piezas de hoja ================= */
-const NOTA_DATA = '<div class="nota-data">Nota: la información registrada está disponible desde el 21/11/2026.</div>';
+const INICIO_DATOS = toSerial('21/11/2026');
+/* la nota solo sale si el periodo del reporte empieza antes del inicio de los registros */
+const notaData = ini => ini < INICIO_DATOS ? '<div class="nota-data">Nota: la información registrada está disponible desde el 21/11/2026.</div>' : '';
 function fechaCard(){
   const t = S.tipo, M = s => MES3[dDate(s).getUTCMonth()].toUpperCase(), Dn = s => dDate(s).getUTCDate(), Y = s => dDate(s).getUTCFullYear();
   const rango = (a,b) => M(a)===M(b) ? `${Dn(a)}–${Dn(b)} ${M(b)}` : `${Dn(a)} ${M(a)}–${Dn(b)} ${M(b)}`;
@@ -1074,7 +1076,7 @@ function presSemanal(fecha){
   return presSheet('ALERTAS DEL SISTEMA ANTIFATIGA · SEMANA', `${fmtS(ini)} 07:00 al ${fmtY(fin+1)} 07:00`, headMeta(meta, d.length), d,
     `<div class="box"><h3>Alertas por día y turno</h3><div class="sub">Por fecha: barra izquierda = turno día, barra derecha (fondo gris) = turno noche. La letra es la guardia.</div>${vCols(colsSemana(d,ini),{W:900,H:240, highlight:(c,i)=>i%2===1})}${LEG_NIV}</div>`,
     `<div class="box"><h3>Comparación por guardia</h3>${guardBars(d,420,rolDe(ini))}</div>`,
-    `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470,D.rol(ini,'Día'),D.rol(ini,'Noche'))}</div>`, NOTA_DATA, rolDe(ini));
+    `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470,D.rol(ini,'Día'),D.rol(ini,'Noche'))}</div>`, notaData(ini), rolDe(ini));
 }
 
 /* ===== Reporte semanal bilingüe (español / 中文) ===== */
@@ -1202,7 +1204,7 @@ function repSemanal(fecha){
   const sub = `${fmtS(ini)} 07:00 al ${fmtY(fin+1)} 07:00`;
   const meta = headMeta(`<span>Día ${gChip(D.rol(ini,'Día'))} · Noche ${gChip(D.rol(ini,'Noche'))}</span><span>Descanso ${gChip('ABC'.replace(D.rol(ini,'Día'),'').replace(D.rol(ini,'Noche'),''))}</span>`, d.length);
   const reinc = reincidentes(d);
-  let h = `<section class="sheet">${head('REPORTE DETALLADO · SEMANA', sub, meta)}${NOTA_DATA}${typeCards(d, true)}${resumen(d)}`;
+  let h = `<section class="sheet">${head('REPORTE DETALLADO · SEMANA', sub, meta)}${notaData(ini)}${typeCards(d, true)}${resumen(d)}`;
   if (!d.length) return h + `<div class="empty">No hay alertas en esta semana.</div>${foot(1)}</section>`;
   h += `<div class="box"><h3>Alertas por día y turno</h3><div class="sub">Por fecha: barra izquierda = turno día, barra derecha (fondo gris) = turno noche. La letra es la guardia.</div>${vCols(colsSemana(d,ini),{H:200, highlight:(c,i)=>i%2===1})}${LEG_NIV}</div>
     <div class="box"><h3>Mapa de calor: día × hora</h3><div class="sub">La línea punteada separa el turno día (07–19) del turno noche (19–07).</div>${heat([...Array(7)].map((_,i)=>{const s=ini+i; return {label:fmtS(s), vals:[...Array(24)].map((_,j)=>count(d,r=>r.fg===s && Math.floor(r.m/60)===(j+7)%24))};}))}</div>${foot(1)}</section>`;
@@ -1264,12 +1266,12 @@ function presPeriodo(ini, fin){
   return presSheet('ALERTAS DEL SISTEMA ANTIFATIGA · PERIODO', `Del ${fmtS(ini)} al ${fmtY(fin)} (fecha de guardia) · ${fin-ini+1} días`, headMeta('<span>Reporte por rango de fechas</span>', d.length), d,
     `<div class="box"><h3>${tituloCols(ini,fin)}</h3>${vCols(colsRango(d,ini,fin),{W:900,H:240})}${LEG_NIV}</div>`,
     `<div class="box"><h3>Comparación por guardia</h3>${guardBars(d,420)}</div>`,
-    `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470)}</div>`, NOTA_DATA, null, matrizBox(d));
+    `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470)}</div>`, notaData(ini), null, matrizBox(d));
 }
 function repPeriodo(ini, fin){
   const d = S.data.recs.filter(r=>r.fg>=ini && r.fg<=fin);
   const sub = `Del ${fmtS(ini)} al ${fmtY(fin)} (fecha de guardia) · ${fin-ini+1} días`, meta = headMeta('<span>Reporte por rango de fechas</span>', d.length), T = 'REPORTE DETALLADO · PERIODO';
-  let h = `<section class="sheet">${head(T, sub, meta)}${NOTA_DATA}${typeCards(d, true)}${resumen(d)}`;
+  let h = `<section class="sheet">${head(T, sub, meta)}${notaData(ini)}${typeCards(d, true)}${resumen(d)}`;
   if (!d.length) return h + `<div class="empty">No hay alertas en este rango de fechas.</div></section>`;
   h += `<div class="box"><h3>${tituloCols(ini,fin)}</h3>${vCols(colsRango(d,ini,fin),{H:200})}${LEG_NIV}</div>
     <div class="box"><h3>Resumen por semana</h3>${tablaSemanasMes(d,ini,fin)}</div></section>`;
@@ -1288,12 +1290,12 @@ function presMensual(fecha){
   return presSheet('ALERTAS DEL SISTEMA ANTIFATIGA · MES', `Del ${fmtS(ini)} al ${fmtY(fin)} (fecha de guardia)`, headMeta('<span>Reporte mensual</span>', d.length), d,
     `<div class="box"><h3>Alertas por día del mes</h3>${vCols(colsMes(d,ini,fin),{W:900,H:240})}${LEG_NIV}</div>`,
     `<div class="box"><h3>Comparación por guardia</h3>${guardBars(d,420)}</div>`,
-    `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470)}</div>`, NOTA_DATA, null, matrizBox(d));
+    `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470)}</div>`, notaData(ini), null, matrizBox(d));
 }
 function repMensual(fecha){
   const {ini, fin, nombre} = rangoMes(fecha); const d = S.data.recs.filter(r=>r.fg>=ini && r.fg<=fin);
   const sub = `Del ${fmtS(ini)} al ${fmtY(fin)} (fecha de guardia)`, meta = headMeta('<span>Reporte mensual</span>', d.length);
-  let h = `<section class="sheet">${head('REPORTE DETALLADO · MES', sub, meta)}${NOTA_DATA}${typeCards(d, true)}${resumen(d)}`;
+  let h = `<section class="sheet">${head('REPORTE DETALLADO · MES', sub, meta)}${notaData(ini)}${typeCards(d, true)}${resumen(d)}`;
   if (!d.length) return h + `<div class="empty">No hay alertas en este mes.</div></section>`;
   h += `<div class="box"><h3>Alertas por día del mes</h3>${vCols(colsMes(d,ini,fin),{H:200})}${LEG_NIV}</div>
     <div class="box"><h3>Resumen por semana</h3>${tablaSemanasMes(d,ini,fin)}</div></section>`;
@@ -2565,8 +2567,20 @@ function regInit(){
     try {
     const cT = findCol(REG.bd[0], 'Tipo de alerta');
     const filas = sinCtrl ? [REG.bd[0], ...REG.bd.slice(1).filter(r => !CTRL_INTERNO.includes(String(r[cT]||'').trim()))] : REG.bd;
+    // columnas calculadas para quien abre el Excel: fecha de guardia, turno, guardia, operador y nivel
+    const H0 = filas[0], cF = findCol(H0,'Fecha'), cH = findCol(H0,'Hora de alerta'), cE = findCol(H0,'Equipo'), cR = findCol(H0,'Operador reemplazo'), cTi = findCol(H0,'Tipo de alerta');
+    const D = REG.base || regBase();
+    const extra = r => { const f = toSerial(r[cF]), m = toMinutes(r[cH]); if (f==null || m==null) return ['','','',''];
+      const turno = (m>=420 && m<1140) ? 'Día' : 'Noche', fg = m<420 ? f-1 : f, g = D.rol(fg, turno), eq = String(r[cE]||'').trim().toUpperCase();
+      return [fmt(fg), turno, g, (cR>=0 && String(r[cR]||'').trim()) || regAsign(eq, g, fg, turno) || 'SIN ASIGNAR']; };
+    const ins = (row, vals, nivel) => { const x = row.slice(); x.splice(cTi+1, 0, nivel); x.splice(cE+1, 0, ...vals); return x; };
+    const salida = [ins(H0, ['Fecha de guardia','Turno','Guardia','Operador'], 'Nivel'),
+      ...filas.slice(1).map(r=>ins(r, extra(r), MATRIZ_DEF[String(r[cTi]||'').trim()] || ''))];
+    const wsA = XLSX.utils.aoa_to_sheet(salida);
+    wsA['!cols'] = salida[0].map(h=>({wch: /operador|acci|observ/i.test(h) ? 34 : /tipo/i.test(h) ? 26 : 13}));
+    wsA['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0,c:0}, e:{r:salida.length-1, c:salida[0].length-1}})};
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(filas), 'BD_Alertas');
+    XLSX.utils.book_append_sheet(wb, wsA, 'BD_Alertas');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(REG.ops), 'Operadores');
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(SAMPLE.listas), 'Listas');
     const out = XLSX.write(wb, {bookType:'xlsx', type:'array'});

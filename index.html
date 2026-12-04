@@ -206,6 +206,9 @@ table.t tr.crit td{background:#FCE8E8}
 .cam-leg{display:flex;gap:14px;font-size:12.5px;align-items:center}.cam-leg span[style]{display:inline-flex;align-items:center;gap:5px}.cam-leg span[style]::before{content:"";width:14px;height:3px;background:var(--c);display:inline-block}
 @media (max-width:700px){.cam-tabla{grid-template-columns:1fr}.cam-row{grid-template-columns:56px 1fr;grid-template-areas:"q a" "r r" "f f" "n s"}.cam-k,.cam-2{grid-template-columns:1fr 1fr}.cam-row .cam-ss{grid-column:1/-1}}
 
+/* ===== Hoja de eventos de fatiga ===== */
+.ev-svg{width:100%;height:auto;display:block}
+.ev-t td,.ev-t th{padding:6px 10px}.sheet table.ev-t tr.tot td,table.ev-t tr.tot td{background:#4F78B0 !important;color:#fff !important}
 /* ===== Rango de fechas en reportes ===== */
 #pRango .row label.mini{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:2px;flex:1;min-width:0}
 #pRango .rq{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
@@ -1077,6 +1080,63 @@ function presSemanal(fecha){
     `<div class="box"><h3>Alertas por día y turno</h3><div class="sub">Por fecha: barra izquierda = turno día, barra derecha (fondo gris) = turno noche. La letra es la guardia.</div>${vCols(colsSemana(d,ini),{W:900,H:240, highlight:(c,i)=>i%2===1})}${LEG_NIV}</div>`,
     `<div class="box"><h3>Comparación por guardia</h3>${guardBars(d,420,rolDe(ini))}</div>`,
     `<div class="box"><h3>Operadores con mayor número de alertas críticas y moderadas</h3>${topOpsTurnos(d,5,470,D.rol(ini,'Día'),D.rol(ini,'Noche'))}</div>`, notaData(ini), rolDe(ini));
+}
+
+
+/* ===== Hoja «Eventos de fatiga por fecha y turno» + «Operadores con 2 o más eventos» =====
+   Solo eventos de fatiga: bostezo frecuente y conducción con fatiga (incluye la reiterada); sin FP ni NV. */
+const EV_FAT = ['Bostezo frecuente','Conducción con fatiga','Conducción con fatiga reiterada'];
+const esEvFat = r => EV_FAT.includes(r.tipo) && r.fat;
+const dMes = f => { const z = dDate(f); return `${z.getUTCDate()}-${MES3[z.getUTCMonth()].replace(/^./,c=>c.toUpperCase())}`; };
+function graficoEventos(ev, ini, fin){
+  const n = fin-ini+1, porSemana = n > 31, B = [];
+  const corto = n > 14;
+  if (!porSemana) for (let f=ini; f<=fin; f++) B.push({lab: corto ? String(dDate(f).getUTCDate()) : dMes(f), a:f, b:f});
+  else for (let w=weekStart(ini); w<=fin; w+=7){ const a=Math.max(w,ini), b=Math.min(w+6,fin); B.push({lab:`${dMes(a)} al ${dMes(b)}`, a, b}); }
+  B.forEach(x=>{ const r = ev.filter(e=>e.fg>=x.a && e.fg<=x.b); x.d = r.filter(e=>e.turno==='Día').length; x.n = r.length - x.d; x.t = r.length; });
+  const W = 1000, H = 300, L = 48, R = 12, T = 34, Bm = porSemana ? 46 : 34, mx = Math.max(4, ...B.map(x=>x.t));
+  const paso = mx <= 5 ? 1 : mx <= 12 ? 2 : mx <= 25 ? 5 : mx <= 60 ? 10 : 20, top = Math.ceil(mx/paso)*paso || paso;
+  const y = v => T + (top - v) * (H - T - Bm) / top, bw = (W - L - R) / B.length, w = Math.min(70, bw*0.55);
+  let g = '';
+  for (let v=0; v<=top; v+=paso) g += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E5E7EB"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#374151">${v}</text>`;
+  B.forEach((x,i)=>{ const cx = L + i*bw + bw/2, x0 = cx - w/2;
+    const seg = (v0, v, col) => { if (!v) return ''; const y0 = y(v0+v), h = y(v0) - y(v0+v); return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${col}"/>${h>=14?`<text x="${cx}" y="${y0+h/2+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${v}</text>`:''}`; };
+    g += seg(0, x.d, '#4F78B0') + seg(x.d, x.n, '#0B2160');
+    if (x.t) g += `<text x="${cx}" y="${y(x.t)-6}" text-anchor="middle" font-size="13" font-weight="700" fill="#0B2160">${x.t}</text>`;
+    g += `<text x="${cx}" y="${H-Bm+18}" text-anchor="middle" font-size="${porSemana?11:13}" fill="#111827">${esc(x.lab)}</text>`; });
+  g += `<text transform="translate(14,${(T+H-Bm)/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="#374151">Cantidad de eventos</text>`;
+  g += `<rect x="${W-200}" y="6" width="22" height="11" fill="#4F78B0"/><text x="${W-172}" y="16" font-size="12.5" fill="#111827">Día</text><rect x="${W-118}" y="6" width="22" height="11" fill="#0B2160"/><text x="${W-90}" y="16" font-size="12.5" fill="#111827">Noche</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="ev-svg" role="img" aria-label="Eventos de fatiga por fecha y turno">${g}</svg>`;
+}
+function tablaEventosOper(ev){
+  const M = new Map(); ev.forEach(e=>{ if (!M.has(e.oper)) M.set(e.oper, []); M.get(e.oper).push(e); });
+  const ops = [...M.entries()].filter(([,l])=>l.length>=2).map(([op,l])=>{
+    const k = new Map(); l.sort((a,b)=>a.fg-b.fg || (a.turno==='Noche')-(b.turno==='Noche')).forEach(e=>{ const kk = e.fg+'|'+e.turno; k.set(kk, (k.get(kk)||{f:e.fg, t:e.turno, n:0})); k.get(kk).n++; });
+    const partes = [...k.values()].map(x=>`${dMes(x.f)} ${x.t}${x.n>1?` (${x.n} eventos)`:''}`);
+    const obs = partes.length > 1 ? partes.slice(0,-1).join(', ') + ' y ' + partes[partes.length-1] : partes[0];
+    return {op, n:l.length, obs, eq:[...new Set(l.map(e=>e.eq))].join(', ')}; })
+    .sort((a,b)=>b.n-a.n || a.op.localeCompare(b.op));
+  if (!ops.length) return `<div class="nota">Ningún operador tiene 2 o más eventos de fatiga en el periodo.</div>`;
+  const tot = ops.reduce((a,b)=>a+b.n,0);
+  return `<table class="t ev-t"><thead><tr><th class="l">Operador</th><th>Equipo</th><th>Cantidad de eventos</th><th class="l">Observaciones</th></tr></thead><tbody>
+    ${ops.map(o=>`<tr${o.n>=3?' class="crit"':''}><td class="l">${esc(o.op)}</td><td>${esc(o.eq)}</td><td><b>${o.n}</b></td><td class="l">${esc(o.obs)}</td></tr>`).join('')}
+    <tr class="tot"><td class="l"><b>Total de los ${ops.length} operador${ops.length===1?'':'es'}</b></td><td></td><td><b>${tot}</b></td><td class="l"><b>De ${ev.length} eventos registrados en el periodo</b></td></tr></tbody></table>`;
+}
+function hojaEventos(ini, fin, filtro){
+  const D = S.data, ev = D.recs.filter(r=>r.fg>=ini && r.fg<=fin && esEvFat(r) && (!filtro || filtro(r)));
+  const per = `Del ${fmtS(ini)} al ${fmtY(fin)} · fecha de guardia`;
+  return `<section class="sheet">${head('EVENTOS DE FATIGA', per + (fin-ini+1>14 && fin-ini+1<=31 ? ' · el gráfico muestra el día del mes' : ''), `<span>Bostezo frecuente y conducción con fatiga</span><span class="tot">Total: <b>${ev.length}</b> eventos</span>`)}
+    <div class="box"><h3>Eventos por fecha y turno</h3><div class="sub">${per} · ${ev.length} evento${ev.length===1?'':'s'}</div>${graficoEventos(ev, ini, fin)}</div>
+    <div class="box"><h3>Operadores con 2 o más eventos</h3><div class="sub">${per} · fila en rojo: 3 o más eventos</div>${tablaEventosOper(ev)}</div></section>`;
+}
+{
+  const ps = presSemanal, rs = repSemanal, pg = presGuardia14, rg = repGuardia14, pp = presPeriodo, rp = repPeriodo, pm = presMensual, rm = repMensual;
+  const sem = f => { const i = weekStart(f); return [i, i+6]; }, mes = f => { const {ini, fin} = rangoMes(f); return [ini, fin]; };
+  const g14 = (f, g) => { const x = datosG14(f, g); return [x.ini, x.ini+13, r=>r.g===g]; };
+  presSemanal = f => ps(f) + hojaEventos(...sem(f)); repSemanal = f => rs(f) + hojaEventos(...sem(f));
+  presMensual = f => pm(f) + hojaEventos(...mes(f)); repMensual = f => rm(f) + hojaEventos(...mes(f));
+  presPeriodo = (a,b) => pp(a,b) + hojaEventos(a,b); repPeriodo = (a,b) => rp(a,b) + hojaEventos(a,b);
+  presGuardia14 = (f,g) => pg(f,g) + hojaEventos(...g14(f,g)); repGuardia14 = (f,g) => rg(f,g) + hojaEventos(...g14(f,g));
 }
 
 /* ===== Reporte semanal bilingüe (español / 中文) ===== */

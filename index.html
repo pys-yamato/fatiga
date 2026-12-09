@@ -271,6 +271,7 @@ table.t tr.crit td{background:#FCE8E8}
 .fgrid input,.fgrid select,.reg-cfg input{border:1px solid #C5CCD9;background:#fff;color:#111827;border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
 .fgrid .req{color:#C62828;font-style:normal}
 .reit{border:2px solid #C62828;border-radius:10px;padding:10px 12px 12px;margin:4px 0;background:#FFF8F8}
+.decl-chk{display:flex !important;flex-direction:row !important;align-items:center;gap:8px;font-weight:500 !important;background:#FFF8F8;border:1px dashed #E9A5A5;border-radius:8px;padding:8px 10px}.decl-chk.hidden{display:none !important}.decl-chk input{width:18px;height:18px;accent-color:#C62828}
 .reit legend{color:#9C0006;font-weight:700;font-size:13.5px;padding:0 6px}
 .pend li{margin:4px 0}
 .evid{display:flex;gap:6px;align-items:center}.evid input{flex:1;min-width:0}.evid .btn{white-space:nowrap;padding:7px 10px}.evid a{font-weight:600;color:#1F3E9C}
@@ -405,7 +406,8 @@ table.t tr.crit td{background:#FCE8E8}
      <label>Tiempo detenido (min)<input type="number" id="rDet" min="0"></label>
      <label class="w2">Observaciones<input type="text" id="rObs"></label>
      <label>Asistente<input type="text" id="rAsis"></label>
-     <fieldset class="w4 reit hidden" id="rReit"><legend>Fatiga reiterada (2.º evento) · acta de declaración</legend>
+     <label class="w4 decl-chk hidden" id="rDeclW"><input type="checkbox" id="rDecl"> Se tomó <b>Declaración de fatiga (Anexo 2)</b> por disposición de la Supervisión</label>
+     <fieldset class="w4 reit hidden" id="rReit"><legend>Declaración de fatiga (Anexo 2)</legend>
       <div class="fgrid">
        <label class="w2">Responsable de la acción (quién dispuso)<input type="text" id="rResp" placeholder="Nombre del O1 / supervisor"></label>
        <label class="w2">Seguimiento realizado<input type="text" id="rSegR" placeholder="Ej.: reevaluado 04:30, se reincorporó / derivado a SSOMA"></label>
@@ -962,12 +964,19 @@ function tablaRanking(d, n=15){
     r.map((o,i)=>`<tr class="${o.fat>=UMBRAL_REINC?'crit':''}"><td>${i+1}</td><td class="l">${esc(o.op)}${o.reem?' <span class="nota">(reemplazo)</span>':''}</td><td>${gChip(o.g)}</td><td>${esc(o.eq)}</td><td class="l"><div class="bar-cell"><span style="width:${Math.round(o.cm/max*70)}px"></span><b>${o.cm}</b></div></td><td>${o['Crítico']||''}</td><td>${o['Moderado']||''}</td><td><b>${o.fat||''}</b></td><td>${o.cmDia||''}</td><td>${o.cmNoche||''}</td><td class="nota">${o.otras?'+'+o.otras:''}</td></tr>`).join('')+'</tbody></table>'+
     '<div class="nota">Solo cuentan las alertas críticas y moderadas. «Otras alertas» = leves, conductas inseguras y condiciones del sistema del mismo operador.</div>';
 }
+/* estado de la Declaración de fatiga (Anexo 2) de una alerta */
+function declBadge(acta, evid){
+  acta = String(acta||'').trim(); if (!acta) return '<span class="nota">-</span>';
+  const c = acta==='Recibida' ? ['#E3F2E8','#1E6B3A','✔ '] : acta==='No se tomó' ? ['#F3F4F6','#4B5563',''] : ['#FFF3D6','#8A5300',''];
+  const b = `<span style="background:${c[0]};color:${c[1]};border-radius:999px;padding:2px 8px;font-weight:700;font-size:11.5px;white-space:nowrap">${c[2]}${esc(acta)}</span>`;
+  return evid && /^https?:/i.test(evid) ? `<a href="${esc(evid)}" target="_blank" rel="noopener" style="text-decoration:none">${b}</a>` : b;
+}
 function tablaAlertas(d, {max=60, conOper=true}={}){
   if(!d.length) return '<div class="empty">Sin alertas</div>';
   const rows = d.slice(0,max);
   const sino = v => v ? `<span style="color:${norm(v)==='si'?'#2E7D32':norm(v)==='no'?'#C62828':'#374151'};font-weight:600">${esc(v)}</span>` : '<span class="nota">-</span>';
-  return `<table class="t"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th>${conOper?'<th class="l">Operador</th>':''}<th class="l">Tipo de alerta</th><th>Nivel</th><th>Comunicado a</th><th>Min. a comunicar</th><th>Pausa activa</th><th class="l">Acción adoptada</th></tr></thead><tbody>`+
-    rows.map(r=>`<tr class="${r.nivel==='Crítico'?'crit':''}"><td style="white-space:nowrap">${fmtS(r.f)}</td><td>${hhmm(r.m)}</td><td>${r.turno}</td><td>${gChip(r.g)}</td><td>${esc(r.eq)}</td>${conOper?`<td class="l">${esc(r.oper)}</td>`:''}<td class="l">${esc(r.tipo)}</td><td>${nivPill(r.nivel)}</td><td>${esc(r.com)}</td><td style="color:${r.minCom>2?'#C62828':'inherit'};font-weight:${r.minCom>2?700:400}">${r.minCom==null?'-':r.minCom}</td><td>${esc(r.pausa)||'<span class="nota">-</span>'}</td><td class="l" style="font-size:10px">${esc(r.acc)}${r.obs?`<br><i class="nota">${esc(r.obs)}</i>`:''}</td></tr>`).join('')+
+  return `<table class="t"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th>${conOper?'<th class="l">Operador</th>':''}<th class="l">Tipo de alerta</th><th>Nivel</th><th>Comunicado a</th><th>Pausa activa</th><th>Declaración</th><th class="l">Acción adoptada</th></tr></thead><tbody>`+
+    rows.map(r=>`<tr class="${r.nivel==='Crítico'?'crit':''}"><td style="white-space:nowrap">${fmtS(r.f)}</td><td>${hhmm(r.m)}</td><td>${r.turno}</td><td>${gChip(r.g)}</td><td>${esc(r.eq)}</td>${conOper?`<td class="l">${esc(r.oper)}</td>`:''}<td class="l">${esc(r.tipo)}</td><td>${nivPill(r.nivel)}</td><td>${esc(r.com)}</td><td>${esc(r.pausa)||'<span class="nota">-</span>'}</td><td>${declBadge(r.acta, r.evid)}</td><td class="l" style="font-size:10px">${esc(r.acc)}${r.obs?`<br><i class="nota">${esc(r.obs)}</i>`:''}</td></tr>`).join('')+
     '</tbody></table>'+(d.length>max?`<div class="nota">Se muestran ${max} de ${d.length} alertas. El detalle completo está en «Datos (CSV)».</div>`:'');
 }
 /* reincidencia (numeral 7.2.3): eventos de fatiga confirmados en 3 o más días distintos de una misma guardia de 14 días */
@@ -1188,7 +1197,7 @@ function repBJ(fecha){
   const D = S.data, ini = weekStart(fecha), fin = ini+6;
   const d = D.recs.filter(r=>r.fg>=ini && r.fg<=fin);
   const sub = `Semana 周: ${fmtS(ini)} 07:00 – ${fmtS(ini+7)} 07:00 · Zona Minera 2, Marcona`;
-  const reits = d.filter(r=>r.tipo==='Conducción con fatiga reiterada');
+  const reits = d.filter(r=>r.tipo==='Conducción con fatiga reiterada' || r.acta.trim());
   const reinc = reincidentes(d).filter(o=>o.dias>=UMBRAL_DIAS);
   const pend = reits.filter(r=>r.acta!=='Recibida').length;
   const meta = headMeta(`<span>Total 合计</span>`, d.length);
@@ -2618,7 +2627,10 @@ function regCalc(){
   const b = D.bloque(fg, g);
   const dias = new Set(prev.filter(x=>x.fg>=b && x.fg<=b+13).map(x=>x.fg).concat(fat?[fg]:[])).size;
   let html = `<div class="calc"><span>Fecha de guardia</span><b>${fmtY(fg)}</b><span>Turno</span><b>${turno}</b><span>Guardia</span><b>${gChip(g)} Guardia ${g}</b><span>Operador</span><b>${esc(oper)}</b><span>Nivel</span><b>${nivel?nivPill(nivel):'—'}</b><span>Comunicar a</span><b>${esc(com||'—')}</b>${FATIGA.includes(tipo)?`<span>Evento de fatiga en el turno</span><b>${fat?enTurno+'.º':'— (no cuenta)'}</b><span>Días con evento en la guardia</span><b>${dias} de 14 (${fmtS(b)} al ${fmtS(b+13)})</b>`:''}</div>`;
-  const reit = tipo==='Conducción con fatiga reiterada';  // la declaración (acta) solo se toma en la conducción con fatiga reiterada
+  // la declaración se toma siempre en la reiterada; en otro evento de fatiga, solo si la Supervisión lo dispone
+  if (/declaraci/i.test(R['Acción adoptada']||'')) $('rDecl').checked = true;
+  $('rDeclW').classList.toggle('hidden', !(FATIGA.includes(tipo) && tipo!=='Conducción con fatiga reiterada'));
+  const reit = tipo==='Conducción con fatiga reiterada' || (FATIGA.includes(tipo) && $('rDecl').checked);
   $('rReit').classList.toggle('hidden', !reit);
   if (CTRL_INTERNO.includes(tipo)) html += `<div class="aviso r"><b>Primero O1 / SSOMA, después Beijing.</b> Comunica este evento al O1 y a SSOMA y registra la hora de comunicación. Recién después publícalo en el grupo con Beijing.</div>`;
   if (R['En reporte (Sí/No)']==='No') html += `<div class="aviso a">Esta alerta queda guardada en la base pero <b>no se cuenta en los reportes</b> ni para el 2.º evento o la reincidencia. Anota el motivo en Observaciones.</div>`;
@@ -2633,11 +2645,11 @@ function regCalc(){
 function regLimpiar(){
   REG.editId=null; $('regTitulo').textContent='Nueva alerta'; $('regGuardar').textContent='Guardar alerta';
   ['rHora','rEquipo','rReem','rHcom','rHres','rAcc','rObs','rDet'].forEach(id=>$(id).value='');
-  ['rPausa','rTipo'].forEach(id=>$(id).value=''); $('rRes').value='C'; $('rRep').value='Sí'; ['rResp','rSegR','rEvid','rActaObs'].forEach(id=>$(id).value=''); $('rEvid').dispatchEvent(new Event('input')); $('rActa').value='Pendiente'; $('rActaRev').value='No';
+  ['rPausa','rTipo'].forEach(id=>$(id).value=''); $('rRes').value='C'; $('rRep').value='Sí'; ['rResp','rSegR','rEvid','rActaObs'].forEach(id=>$(id).value=''); $('rDecl').checked = false; $('rEvid').dispatchEvent(new Event('input')); $('rActa').value='Pendiente'; $('rActaRev').value='No';
   if (!$('rFecha').value) $('rFecha').value = new Date(Date.now()-5*3600e3).toISOString().slice(0,10);
   $('rAsis').value = REG.asis||''; regCalc();
 }
-REG.colf = {turno:'', g:'', eq:'', oper:'', tipo:'', nivel:'', res:'', rep:''};
+REG.colf = {turno:'', g:'', eq:'', oper:'', tipo:'', nivel:'', res:'', decl:'', rep:''};
 function regFiltroFechas(){
   let a = $('fDesde').value ? toSerial($('fDesde').value) : null, b = $('fHasta').value ? toSerial($('fHasta').value) : null;
   if (a!=null && b!=null && a>b){ [a,b] = [b,a]; $('fDesde').value = toISO(a); $('fHasta').value = toISO(b); }
@@ -2649,7 +2661,7 @@ function regItems(){
     const f=toSerial(r[ci('Fecha')]), m=toMinutes(r[ci('Hora de alerta')]); if (f==null||m==null) return null;
     const turno=(m>=420&&m<1140)?'Día':'Noche', fg=m<420?f-1:f, g=D.rol(fg,turno), eq=String(r[ci('Equipo')]||'').toUpperCase();
     const oper = r[ci('Operador reemplazo')] || regAsign(eq,g,fg,turno) || 'SIN ASIGNAR', tipo = String(r[ci('Tipo de alerta')]||'');
-    return {r, id:r[ci('ID')], f, m, fg, turno, g, eq, oper, tipo, nivel: MATRIZ_DEF[tipo]||'', res:(r[ci('Resultado')]||'C').toUpperCase(), acc:r[ci('Acción adoptada')], rep: ci('En reporte')>=0 && /^no$/i.test(String(r[ci('En reporte')]||'').trim()) ? 'No' : 'Sí'};
+    return {r, id:r[ci('ID')], f, m, fg, turno, g, eq, oper, tipo, acta: String(r[ci('Acta de declaración')]??'').trim(), evid: String(r[ci('Evidencia del acta')]??'').trim(), nivel: MATRIZ_DEF[tipo]||'', res:(r[ci('Resultado')]||'C').toUpperCase(), acc:r[ci('Acción adoptada')], rep: ci('En reporte')>=0 && /^no$/i.test(String(r[ci('En reporte')]||'').trim()) ? 'No' : 'Sí'};
   }).filter(Boolean);
 }
 function regTabla(){
@@ -2659,7 +2671,7 @@ function regTabla(){
   const porFecha = all.filter(x => (a==null || x.fg>=a) && (b==null || x.fg<=b) && (!fT || x.turno===fT));
   const like = (v, q) => !q || norm(v).includes(norm(q));
   const items = porFecha.filter(x => (!F.turno || x.turno===F.turno) && (!F.g || x.g===F.g) && like(x.eq, F.eq) && like(x.oper, F.oper)
-      && (!F.tipo || x.tipo===F.tipo) && (!F.nivel || x.nivel===F.nivel) && (!F.res || x.res===F.res) && (!F.rep || x.rep===F.rep))
+      && (!F.tipo || x.tipo===F.tipo) && (!F.nivel || x.nivel===F.nivel) && (!F.res || x.res===F.res) && (!F.rep || x.rep===F.rep) && (!F.decl || (F.decl==='Con declaración' ? !!x.acta : F.decl==='Sin declaración' ? !x.acta : x.acta===F.decl)))
     .sort((p,q)=> p.fg-q.fg || ((p.m-420+1440)%1440)-((q.m-420+1440)%1440));
   // resumen: cantidad y reparto por nivel (clic para filtrar)
   const dias = new Set(items.map(x=>x.fg)).size, val = items.filter(x=>x.res!=='FP');
@@ -2667,22 +2679,23 @@ function regTabla(){
   const niv = ['Crítico','Moderado','Leve','Conducta insegura','Condición del sistema'].map(n=>[n, val.filter(x=>x.nivel===n).length]).filter(x=>x[1] || F.nivel===x[0]);
   $('fResumen').innerHTML = `<span><b style="font-family:var(--font-display);font-size:18px">${items.length}</b> alerta${items.length===1?'':'s'} · ${rango}${fT?` · turno ${fT.toLowerCase()}`:''} · ${dias} día${dias===1?'':'s'} con alertas${items.length!==porFecha.length?` <span class="reg-msg">(de ${porFecha.length} en esas fechas)</span>`:''}</span>`
     + niv.map(([n,c])=>`<button type="button" class="rc" data-niv="${esc(n)}" aria-pressed="${F.nivel===n}"><b>${c}</b>${esc(n)}</button>`).join('')
-    + `<span class="reg-msg">· ${val.filter(x=>FATIGA.includes(x.tipo)&&x.res!=='NV').length} de fatiga · ${items.filter(x=>x.rep==='No').length} fuera de reporte · ${items.filter(x=>x.res==='FP').length} FP</span>`;
+    + `<span class="reg-msg">· ${val.filter(x=>FATIGA.includes(x.tipo)&&x.res!=='NV').length} de fatiga · ${items.filter(x=>x.rep==='No').length} fuera de reporte · ${items.filter(x=>x.res==='FP').length} FP · ${items.filter(x=>x.acta).length} con declaración</span>`;
   $('fCuenta') && ($('fCuenta').textContent = `${items.length} alertas`);
   // opciones de los filtros de columna (según las fechas elegidas)
   const opts = (arr, cur) => `<option value="">Todos</option>` + [...new Set(arr.concat(cur?[cur]:[]))].filter(Boolean).sort().map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
   if (!$('regTablaT')){
-    $('regTabla').innerHTML = `<table class="t" id="regTablaT"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th><th class="l">Operador</th><th class="l">Tipo</th><th>Nivel</th><th>Res.</th><th class="l">Acción adoptada</th><th>En reporte</th><th></th></tr>
-      <tr class="cf"><th></th><th></th><th><select data-cf="turno"></select></th><th><select data-cf="g"></select></th><th><input data-cf="eq" placeholder="DT-…"></th><th><input data-cf="oper" placeholder="Buscar"></th><th><select data-cf="tipo"></select></th><th><select data-cf="nivel"></select></th><th><select data-cf="res"></select></th><th></th><th><select data-cf="rep"></select></th><th></th></tr></thead><tbody></tbody></table><div class="reg-msg hidden" id="regTablaVacia" style="padding:10px">No hay alertas para estos filtros.</div>`;
+    $('regTabla').innerHTML = `<table class="t" id="regTablaT"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th><th class="l">Operador</th><th class="l">Tipo</th><th>Nivel</th><th>Res.</th><th>Declaración</th><th class="l">Acción adoptada</th><th>En reporte</th><th></th></tr>
+      <tr class="cf"><th></th><th></th><th><select data-cf="turno"></select></th><th><select data-cf="g"></select></th><th><input data-cf="eq" placeholder="DT-…"></th><th><input data-cf="oper" placeholder="Buscar"></th><th><select data-cf="tipo"></select></th><th><select data-cf="nivel"></select></th><th><select data-cf="res"></select></th><th><select data-cf="decl"></select></th><th></th><th><select data-cf="rep"></select></th><th></th></tr></thead><tbody></tbody></table><div class="reg-msg hidden" id="regTablaVacia" style="padding:10px">No hay alertas para estos filtros.</div>`;
   }
   const T = $('regTablaT'), sel = k => T.querySelector(`[data-cf="${k}"]`);
   sel('turno').innerHTML = opts(['Día','Noche'], F.turno); sel('g').innerHTML = opts(['A','B','C'], F.g);
   sel('tipo').innerHTML = opts(porFecha.map(x=>x.tipo), F.tipo); sel('nivel').innerHTML = opts(porFecha.map(x=>x.nivel), F.nivel);
   sel('res').innerHTML = opts(['C','FP','NV'], F.res); sel('rep').innerHTML = opts(['Sí','No'], F.rep);
+  sel('decl').innerHTML = `<option value="">Todos</option>` + ['Con declaración','Sin declaración','Recibida','Pendiente','No se tomó'].map(v=>`<option${v===F.decl?' selected':''}>${v}</option>`).join('');
   T.querySelectorAll('[data-cf]').forEach(el=>el.classList.toggle('on', !!F[el.dataset.cf]));
   $('fLimpiar').classList.toggle('hidden', !Object.values(F).some(Boolean));
   $('regTablaVacia').classList.toggle('hidden', items.length>0);
-  T.querySelector('tbody').innerHTML = items.map(x=>`<tr${x.res==='FP'?' style="color:#6B7280;text-decoration:line-through"':x.rep==='No'?' style="color:#6B7280;background:#F3F4F6"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td>${esc(x.res)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-rep="${esc(x.id)}" ${x.rep==='No'?'':'checked'} style="width:16px;height:16px;accent-color:#1F3E9C">${x.rep}</label></td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('');
+  T.querySelector('tbody').innerHTML = items.map(x=>`<tr${x.res==='FP'?' style="color:#6B7280;text-decoration:line-through"':x.rep==='No'?' style="color:#6B7280;background:#F3F4F6"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td>${esc(x.res)}</td><td>${declBadge(x.acta, x.evid)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-rep="${esc(x.id)}" ${x.rep==='No'?'':'checked'} style="width:16px;height:16px;accent-color:#1F3E9C">${x.rep}</label></td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('');
 }
 function regRangoRapido(q){
   const ct = camTurnoActual(), hoyCal = ct.f + (new Date().getHours()<7 ? 1 : 0);
@@ -2702,12 +2715,12 @@ function regPendientes(){
   const H = REG.bd[0];
   const reits = REG.bd.slice(1).map(r=>({r, id:r[findCol(H,'ID')], tipo:r[findCol(H,'Tipo de alerta')], res:String(r[findCol(H,'Resultado')]||'C').toUpperCase(), f:toSerial(r[findCol(H,'Fecha')]), h:r[findCol(H,'Hora de alerta')], eq:r[findCol(H,'Equipo')],
       resp:r[findCol(H,'Responsable de la acción')]||'', acta:r[findCol(H,'Acta de declaración')]||'', rev:r[findCol(H,'Acta revisada')]||'', obs:r[findCol(H,'Observación del acta')]||''}))
-    .filter(x=>x.tipo==='Conducción con fatiga reiterada' && x.res!=='FP');
+    .filter(x=>(x.tipo==='Conducción con fatiga reiterada' || String(x.acta||'').trim()) && x.res!=='FP');
   const pend = reits.filter(x=>x.acta!=='Recibida' || x.rev!=='Sí' || !x.resp);
   const alertas = reits.filter(x=>x.obs.trim());
   const reinc = reincidentes(D.recs, D).filter(o=>o.dias>=UMBRAL_DIAS);
   let h = `<h3>Actas y seguimiento</h3>`;
-  h += `<div class="aviso ${pend.length?'r':'v'}" style="margin-top:0"><b>Actas de fatiga reiterada pendientes: ${pend.length}</b>${pend.length?' · falta acta recibida, revisión o responsable.':' · todas las reiteradas tienen acta recibida y revisada.'}</div>`;
+  h += `<div class="aviso ${pend.length?'r':'v'}" style="margin-top:0"><b>Declaraciones de fatiga pendientes: ${pend.length}</b>${pend.length?' · falta acta recibida, revisión o responsable.':' · todas las declaraciones están recibidas y revisadas.'}</div>`;
   if (pend.length) h += `<ul class="pend">${pend.map(x=>`<li><b>${x.f!=null?fmtS(x.f):''} ${esc(x.h)} · ${esc(x.eq)}</b> — ${[!x.resp?'sin responsable':'', x.acta!=='Recibida'?'acta '+(x.acta||'pendiente').toLowerCase():'', x.rev!=='Sí'?'acta sin revisar':''].filter(Boolean).join(' · ')} <button type="button" class="lnk" data-ed="${esc(x.id)}">Completar</button></li>`).join('')}</ul>`;
   if (alertas.length) h += `<div class="aviso a"><b>Observaciones en actas (${alertas.length})</b><ul class="pend">${alertas.map(x=>`<li>${x.f!=null?fmtS(x.f):''} ${esc(x.h)} · ${esc(x.eq)}: ${esc(x.obs)}</li>`).join('')}</ul></div>`;
   h += `<h3 style="margin-top:14px">Operadores reincidentes · seguimiento con SSOMA</h3>`;
@@ -2724,7 +2737,7 @@ function regEditar(id){
   $('rTipo').value = g('Tipo de alerta'); $('rHcom').value = hm(g('Hora de comunicación')); $('rHres').value = hm(g('Hora de respuesta'));
   $('rAcc').value = g('Acción adoptada'); $('rAsis').value = g('Asistente'); $('rObs').value = g('Observaciones');
   $('rPausa').value = g('Pausa activa'); $('rDet').value = g('Tiempo detenido'); $('rRes').value = (g('Resultado')||'C').toUpperCase(); $('rRep').value = /^no$/i.test(String(g('En reporte')).trim()) ? 'No' : 'Sí';
-  $('rResp').value = g('Responsable de la acción'); $('rSegR').value = g('Seguimiento realizado'); $('rActa').value = g('Acta de declaración') || 'Pendiente'; $('rEvid').value = g('Evidencia del acta'); $('rEvid').dispatchEvent(new Event('input')); $('rActaRev').value = g('Acta revisada') || 'No'; $('rActaObs').value = g('Observación del acta');
+  $('rDecl').checked = !!String(g('Acta de declaración')||'').trim(); $('rResp').value = g('Responsable de la acción'); $('rSegR').value = g('Seguimiento realizado'); $('rActa').value = g('Acta de declaración') || 'Pendiente'; $('rEvid').value = g('Evidencia del acta'); $('rEvid').dispatchEvent(new Event('input')); $('rActaRev').value = g('Acta revisada') || 'No'; $('rActaObs').value = g('Observación del acta');
   REG.editId = id; $('regTitulo').textContent = 'Editar alerta'; $('regGuardar').textContent = 'Guardar cambios';
   regCalc(); $('regForm').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -2737,6 +2750,7 @@ function regInit(){
   { const ct = camTurnoActual(); $('fDesde').value = $('fHasta').value = toISO(ct.f); $('fTurno').value = ct.t; }
   regLimpiar();
   ['rFecha','rHora','rEquipo','rReem','rRes','rRep'].forEach(id=>$(id).addEventListener('input', regCalc));
+  $('rDecl').addEventListener('change', regCalc); $('rAcc').addEventListener('change', regCalc);
   $('rTipo').addEventListener('change', ()=>{ const k = ACC_SUG[$('rTipo').value], prev = $('rAcc').value; if (k && (!prev || Object.values(ACC_SUG).includes(prev))) $('rAcc').value = k; regCalc(); });
   $('regCfgBtn').addEventListener('click', ()=>{ $('cfgUrl').value=REG.url||''; $('cfgKey').value=REG.key||''; $('cfgAsis').value=REG.asis||''; $('regCfg').classList.remove('hidden'); });
   const cerrarCfg = () => { if (regListo()) $('regCfg').classList.add('hidden'); };
@@ -2824,7 +2838,7 @@ function regInit(){
     if (!/^DT-\d{3}$/.test(R['Equipo'])){ msg.className='reg-msg err'; msg.textContent='El equipo debe tener la forma DT-0XX.'; aviso('Equipo no válido', 'Escríbelo como DT-0XX. La alerta no se guardó.', 'warn'); return; }
     const b=$('regGuardar'); b.disabled=true; msg.className='reg-msg'; msg.textContent='Guardando…';
     if (CTRL_INTERNO.includes(R['Tipo de alerta (E-Mine)']) && !R['Hora de comunicación']) aviso('Falta la hora de comunicación a O1 / SSOMA', 'Se guardará igual. Recuerda: este evento va primero a O1 / SSOMA y después al grupo con Beijing.', 'warn');
-    if (!$('rReit').classList.contains('hidden') && (!R['Responsable de la acción'] || R['Acta de declaración (Anexo 2)']!=='Recibida')) aviso('Fatiga reiterada incompleta', [!R['Responsable de la acción']?'falta el responsable':'', R['Acta de declaración (Anexo 2)']!=='Recibida'?'el acta está '+(R['Acta de declaración (Anexo 2)']||'pendiente').toLowerCase():''].filter(Boolean).join(' · ') + '. Quedará en «Actas pendientes».', 'warn');
+    if (!$('rReit').classList.contains('hidden') && (!R['Responsable de la acción'] || R['Acta de declaración (Anexo 2)']!=='Recibida')) aviso('Declaración de fatiga incompleta', [!R['Responsable de la acción']?'falta el responsable':'', R['Acta de declaración (Anexo 2)']!=='Recibida'?'el acta está '+(R['Acta de declaración (Anexo 2)']||'pendiente').toLowerCase():''].filter(Boolean).join(' · ') + '. Quedará en «Actas pendientes».', 'warn');
     if (REG.tErr){ REG.tErr.cerrar(); REG.tErr = null; }
     const editando = !!REG.editId, t = aviso(editando ? 'Guardando cambios…' : 'Guardando alerta…', descAlerta(R), 'info');
     try {

@@ -165,10 +165,13 @@ table.t tr.crit td{background:#FCE8E8}
 
 /* ===== Operadores ===== */
 .as-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:6px}
-.as-row{display:grid;grid-template-columns:72px 1fr;grid-template-areas:"q i" ". a";gap:2px 10px;align-items:center;border:1px solid #E1E5EE;border-left:5px solid #C5CCD9;border-radius:8px;padding:6px 10px;background:#fff}
+.as-row{display:grid;grid-template-columns:72px 1fr auto;grid-template-areas:"q i m" ". a a";gap:2px 10px;align-items:center;border:1px solid #E1E5EE;border-left:5px solid #C5CCD9;border-radius:8px;padding:6px 10px;background:#fff}
 .as-row .cq{grid-area:q;font-family:var(--font-display);font-size:16px}
 .as-row input{grid-area:i;border:1px solid #C5CCD9;border-radius:6px;padding:6px 8px;font-size:14px;min-width:0;text-transform:uppercase}
 .as-row .cant{grid-area:a;font-size:12px;color:#4B5563}.as-row .cant:empty{display:none}.as-row .aw{color:#9C0006;font-weight:600}
+.as-mismo{grid-area:m;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:#1E6B3A;cursor:pointer;white-space:nowrap}.as-mismo input{width:18px;height:18px;accent-color:#2E8B57}
+.as-nuevo{color:#1E6B3A;background:#E3F2E8;border-radius:999px;padding:2px 8px;font-size:11.5px}
+.as-row.conf{border-left-color:#2E8B57}.as-row.porconf{border-left-color:#9CA3AF;background:#FAFAFB}
 .as-row.mejora{border-left-color:#2E8B57;background:#F1FAF4}.as-row.caida{border-left-color:#C62828;background:#FFF5F5}.as-row.pend{border-left-color:#E0A100;background:#FFFBEB}
 @media (max-width:700px){.as-tabla{grid-template-columns:1fr}}
 /* ===== Cámaras ===== */
@@ -214,6 +217,8 @@ table.t tr.crit td{background:#FCE8E8}
 /* ===== Rango de fechas en reportes ===== */
 #pRango .row label.mini{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:2px;flex:1;min-width:0}
 #pRango .rq{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+/* ===== Historial ===== */
+.log-tabla{overflow:auto}.log-tabla table{font-size:13px}.log-det{max-width:640px;font-size:12.5px;word-break:break-word}
 /* ===== Presentación semanal ===== */
 .ppt-list{margin:6px 0 8px 18px;font-size:13.5px;line-height:1.55}
 .ppt-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
@@ -359,7 +364,7 @@ table.t tr.crit td{background:#FCE8E8}
 <body>
 <header class="topbar">
   <div class="tb-brand" onclick="irA('')"><img class="mxlogo" alt="CHEC"><b>Control de Fatiga · CHEC</b></div>
-  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#operadores" data-sec="operadores">Operadores</a><a href="#camaras" data-sec="camaras">Cámaras</a><a href="#diario" data-sec="diario">Correo diario</a><a href="#presentacion" data-sec="presentacion">Presentación semanal</a></nav>
+  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#operadores" data-sec="operadores">Operadores</a><a href="#camaras" data-sec="camaras">Cámaras</a><a href="#diario" data-sec="diario">Correo diario</a><a href="#presentacion" data-sec="presentacion">Presentación semanal</a><a href="#historial" data-sec="historial">Historial</a></nav>
 </header>
 <section class="sec" id="home">
   <h2>Control de Fatiga y Somnolencia</h2>
@@ -372,6 +377,7 @@ table.t tr.crit td{background:#FCE8E8}
     <a class="menu-card" href="#camaras"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><div><h3>Cámaras</h3><p>Marca turno por turno qué camiones tienen la cámara de rostro y la de vía frontal disponibles. Calcula porcentajes, mejoras y caídas, y genera el reporte en PDF o texto para WhatsApp.</p><span class="go">Abrir →</span></div></a>
     <a class="menu-card" href="#diario"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div><div><h3>Correo diario</h3><p>Arma el correo del día anterior: fatigas y pausas por turno, protocolo, check list y gráfico del mes. También genera los 2 PDF adjuntos (reporte del día y evidencias de pausas activas).</p><span class="go">Abrir →</span></div></a>
     <a class="menu-card" href="#presentacion"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4M8 21h8M6 13l3-3 3 2 5-5"/></svg></div><div><h3>Presentación semanal</h3><p>Genera el PowerPoint «Reporte semanal de control de fatiga» con la plantilla de siempre: portada, alertas, operadores y guardias, críticas y moderadas, eventos de fatiga y cámaras (rostro, frontal y audio).</p><span class="go">Abrir →</span></div></a>
+    <a class="menu-card" href="#historial"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Historial de acciones</h3><p>Quién hizo qué y cuándo: alertas nuevas, ediciones (con lo que cambió), eliminaciones, importaciones, operadores, cámaras, correo diario, actas subidas y descargas.</p><span class="go">Abrir →</span></div></a>
   </div>
 </section>
 <section class="sec" id="secRegistro">
@@ -470,10 +476,11 @@ table.t tr.crit td{background:#FCE8E8}
    <div class="cam-bar">
     <div class="seg" id="asVista" role="group" aria-label="Equipos"><button type="button" data-v="cam" aria-pressed="true">Camiones</button><button type="button" data-v="exc" aria-pressed="false">Excavadoras</button></div>
     <label style="flex:1;min-width:180px">Buscar<input type="search" id="asBuscar" placeholder="Equipo u operador"></label>
+    <button type="button" class="btn" id="asTodosMismo">Todos son los mismos</button>
     <button type="button" class="btn pri" id="asGuardar">Guardar turno</button>
     <button type="button" class="btn" id="asExcel">Excel para el grupo</button>
    </div>
-   <p class="reg-msg" style="margin:4px 0 8px">Un turno nuevo se llena con lo de la última vez que trabajó esa guardia: cambia solo los equipos que cambiaron y guarda. Verde = cambió de operador, rojo = el operador está en 2 equipos, amarillo = sin operador. Al guardar, estos nombres se usan en el registro, los reportes y el correo.</p>
+   <p class="reg-msg" style="margin:4px 0 8px">Un turno nuevo se llena con lo de la última vez que trabajó esa guardia. Marca <b>Mismo</b> en los que siguen igual (o «Todos son los mismos») y escribe el nombre en los que cambiaron; luego guarda. Al quitar el check de «Mismo» se selecciona el nombre para que escribas el nuevo. Verde = cambió de operador, rojo = el operador está en 2 equipos, amarillo = sin operador. Al guardar, estos nombres se usan en el registro, los reportes y el correo.</p>
    <datalist id="asNomList"></datalist>
    <div id="asTabla" class="as-tabla"></div>
   </div>
@@ -590,6 +597,24 @@ table.t tr.crit td{background:#FCE8E8}
    </div>
   </div>
   <div id="pptCap" class="ppt-cap" aria-hidden="true"></div>
+ </div>
+</section>
+<section class="sec" id="secLog">
+ <div class="reg">
+  <div class="reg-top"><h2>Historial de acciones</h2><span class="reg-msg">Todas las acciones hechas desde la página, de la más reciente a la más antigua</span></div>
+  <div class="box hidden" id="logSinCon"><h3>Conecta la base primero</h3><p class="reg-msg">Abre el enlace de acceso o ve a <a href="#registro">Registro → ⚙ Conexión</a>.</p></div>
+  <div id="logMain" class="hidden" style="display:contents">
+  <div class="box">
+   <div class="cam-bar">
+    <label>Desde<input type="date" id="logDesde"></label><label>Hasta<input type="date" id="logHasta"></label>
+    <label>Usuario<select id="logUsuario"></select></label><label>Módulo<select id="logModulo"></select></label>
+    <label style="flex:1;min-width:200px">Buscar<input type="search" id="logBuscar" placeholder="Equipo, operador, ID, archivo…"></label>
+    <button type="button" class="btn" id="logRecargar">Actualizar</button><button type="button" class="btn" id="logExcel">Descargar Excel</button>
+   </div>
+   <p class="reg-msg" id="logCuenta"></p>
+   <div id="logTabla" class="log-tabla"></div>
+  </div>
+  </div>
  </div>
 </section>
 <section class="sec" id="secReportes">
@@ -1564,7 +1589,14 @@ function nombreArchivo(ext){
   const base = t==='rango' ? `Reporte_Periodo_${toISO(S.desde)}_al_${toISO(S.hasta)}` : t==='semanalbj' ? `Reporte_Semanal_Bilingue_${toISO(weekStart(S.fecha))}` : t==='guardia14' ? `Reporte_Guardia${S.g14}_${toISO(S.data.bloque(S.fecha,S.g14))}` : t==='mensual' ? `Reporte_Mensual_${toISO(rangoMes(S.fecha).ini).slice(0,7)}` : t==='semanal' ? `Reporte_Semanal_${toISO(weekStart(S.fecha))}` : t==='operador' ? `Reporte_Operador_${(resolverOper(S.oper)||'').replace(/\s+/g,'_')}` : `Reporte_${t==='dia'?'TurnoDia':t==='noche'?'TurnoNoche':'Diario'}_${f}`;
   return base+(S.vista==='pres'?'_Presentacion':'_Detallado')+'.'+ext;
 }
+/* deja constancia en el log de acciones que no cambian la base (descargas, copias, correos) */
+const SEC_NOM = {registro:'Registro', reportes:'Reportes', matriz:'Matriz de respuesta', operadores:'Operadores', camaras:'Cámaras', diario:'Correo diario', presentacion:'Presentación semanal', historial:'Historial'};
+function logCliente(accion, detalle){
+  try { if (!regListo()) return; const modulo = SEC_NOM[(location.hash||'#').slice(1)] || 'Menú';
+    regApiPost({action:'log', modulo, accion, detalle:String(detalle||'')}).then(()=>{ LOG.pend = true; }).catch(()=>{}); } catch(e){}
+}
 async function guardar(filename, data){
+  logCliente('Descarga', filename);
   const m=$('expMsg');
   if (!downloads){
     try { const blob = data instanceof Blob ? data : new Blob([data]); const a=document.createElement('a');
@@ -1840,6 +1872,45 @@ function pptInit(){
 }
 function pptMostrar(){ if (S.data) pptPintar(); }
 
+
+/* ===================== Historial: log de todas las acciones ===================== */
+const LOG = { filas:[], pend:false, f:{desde:'', hasta:'', usuario:'', modulo:'', q:''} };
+function logDesdeBase(rows){
+  const H = (rows&&rows[0]) || [];
+  LOG.filas = (rows||[]).slice(1).map(r=>{ const o = {}; H.forEach((h,i)=>o[h]=r[i]); return o; }).reverse();
+  LOG.pend = false;
+}
+function logFecha(s){ const m = String(s||'').match(/^(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; }
+function logPintar(){
+  const F = LOG.f, L = LOG.filas;
+  const opt = (arr, cur) => `<option value="">Todos</option>` + [...new Set(arr)].filter(Boolean).sort().map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
+  $('logUsuario').innerHTML = opt(L.map(x=>x['Usuario']), F.usuario);
+  $('logModulo').innerHTML = opt(L.map(x=>x['Módulo']), F.modulo);
+  const q = norm(F.q);
+  const vis = L.filter(x=>{ const d = logFecha(x['Fecha y hora']);
+    return (!F.desde || d>=F.desde) && (!F.hasta || d<=F.hasta) && (!F.usuario || x['Usuario']===F.usuario) && (!F.modulo || x['Módulo']===F.modulo)
+      && (!q || norm([x['Acción'], x['Detalle'], x['Usuario']].join(' ')).includes(q)); });
+  $('logCuenta').textContent = `${vis.length} ${vis.length===1?'acción':'acciones'}${vis.length!==L.length?` de ${L.length}`:''}` + (L.length>=3000 ? ' · se muestran las últimas 3000 (el log completo está en la hoja «Log_Acciones»)' : '');
+  $('logTabla').innerHTML = vis.length ? `<table class="t"><thead><tr><th>Fecha y hora</th><th class="l">Usuario</th><th class="l">Módulo</th><th class="l">Acción</th><th class="l">Detalle</th><th>Resultado</th></tr></thead><tbody>${vis.slice(0,1500).map(x=>`<tr${/^error/i.test(x['Resultado']||'')?' class="crit"':''}><td style="white-space:nowrap">${esc(x['Fecha y hora'])}</td><td class="l">${esc(x['Usuario']||'—')}</td><td class="l">${esc(x['Módulo'])}</td><td class="l"><b>${esc(x['Acción'])}</b></td><td class="l log-det">${esc(x['Detalle'])}</td><td>${esc(x['Resultado'])}</td></tr>`).join('')}</tbody></table>${vis.length>1500?'<div class="nota">Se muestran las primeras 1500; usa los filtros o descarga el Excel.</div>':''}`
+    : `<div class="reg-msg" style="padding:10px">${L.length ? 'No hay acciones con estos filtros.' : 'Todavía no hay acciones registradas. Se anotan desde que pegues el Apps Script nuevo.'}</div>`;
+}
+function logExcel(){
+  const H = ['Fecha y hora','Usuario','Módulo','Acción','Detalle','Resultado'];
+  const ws = XLSX.utils.aoa_to_sheet([H, ...LOG.filas.map(x=>H.map(h=>x[h]||''))]); ws['!cols'] = [{wch:19},{wch:22},{wch:18},{wch:30},{wch:90},{wch:12}];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Log_Acciones');
+  guardar(`Log_acciones_${toISO(camTurnoActual().f)}.xlsx`, new Blob([XLSX.write(wb, {bookType:'xlsx', type:'array'})]));
+}
+function logInit(){
+  const on = (id, k, ev='change') => $(id).addEventListener(ev, ()=>{ LOG.f[k] = $(id).value; logPintar(); });
+  on('logDesde','desde'); on('logHasta','hasta'); on('logUsuario','usuario'); on('logModulo','modulo'); on('logBuscar','q','input');
+  $('logRecargar').addEventListener('click', async ()=>{ const t = aviso('Actualizando el historial…', '', 'info'); try { await regCargar(true); t.set('Historial actualizado', '', 'ok'); } catch(e){ t.set('No se actualizó', e.message, 'err'); } });
+  $('logExcel').addEventListener('click', logExcel);
+}
+function logMostrar(){
+  const ok = regListo(); $('logSinCon').classList.toggle('hidden', ok); $('logMain').classList.toggle('hidden', !ok);
+  if (ok && LOG.pend) regCargar(true).catch(()=>{}); else if (ok) logPintar();
+}
+
 /* ===================== Operadores designados por equipo y turno ===================== */
 const EXC_DEF = ['EXC-001','EXC-002','EXC-003','EXC-004','EXC-005','EXC-006','EXC-007','EXC-008','EXC-009','EXC-010','EXB-04','EXB-06'];
 const ASIG = { turnos:new Map(), lista:[], idx:null, cargado:false, cur:null, edit:null, guardado:false, tocado:false, base:null, vista:'cam', filtro:'' };
@@ -1884,9 +1955,10 @@ function asigPrevio(f, t, g){ const o = asOrd(f,t); let p = null;
 function asigAbrir(f, t){
   const D = REG.base || S.data, g = D ? D.rol(f,t) : '';
   ASIG.cur = {f, t, g}; const ya = ASIG.turnos.get(asKey(f,t)), prev = asigPrevio(f,t,g), eqs = asigEquipos();
-  ASIG.edit = {}; ASIG.guardado = !!ya; ASIG.tocado = false; ASIG.base = ya ? null : prev;
+  ASIG.edit = {}; ASIG.guardado = !!ya; ASIG.tocado = false; ASIG.base = ya ? null : prev; ASIG.ok = new Set();
   [...eqs.cam, ...eqs.exc].forEach(e=>{
     ASIG.edit[e] = ya ? (ya.eq[e]||'') : prev ? (prev.eq[e]||'') : (esCamion(e) ? (regAsign(e, g)||'') : '');
+    if (ya) ASIG.ok.add(e);
   });
   $('asFecha').value = toISO(f); $('asTurno').value = t;
   asigPintar();
@@ -1901,14 +1973,16 @@ function asigPintar(){
     : ASIG.base ? `<span class="cam-st warn">Sin guardar · copiado de ${esc(fmtS(ASIG.base.f))} turno ${ASIG.base.t.toLowerCase()} (última vez de la guardia ${g})</span>`
     : '<span class="cam-st warn">Sin guardar · tomado de la hoja Operadores</span>';
   const dup = Object.entries(cnt).filter(([o,es])=>es.length>1);
-  $('asEstado').innerHTML = `${g?`Guardia ${gChip(g)} `:''}${est} <span class="reg-msg">${llenos} de 65 camiones con operador</span>` + (dup.length ? ` <span class="cam-st warn" style="background:#FDE2E2;color:#9C0006">${dup.length} operador(es) en 2 equipos</span>` : '');
+  $('asEstado').innerHTML = `${g?`Guardia ${gChip(g)} `:''}${est} <span class="reg-msg">${llenos} de 65 camiones con operador · ${eqs.cam.filter(e=>ASIG.edit[e] && ASIG.ok.has(e)).length} confirmados</span>` + (dup.length ? ` <span class="cam-st warn" style="background:#FDE2E2;color:#9C0006">${dup.length} operador(es) en 2 equipos</span>` : '');
   const fil = nomNorm(ASIG.filtro);
   const vis = L.filter(e=>!fil || e.includes(fil) || (ASIG.edit[e]||'').includes(fil));
   $('asTabla').innerHTML = vis.map(e=>{
     const o = ASIG.edit[e]||'', p = prev ? (prev.eq[e]||'') : '', cambio = prev && o !== p;
     const warn = !o ? 'vacío' : cnt[o].length>1 ? 'también en '+cnt[o].filter(x=>x!==e).join(', ') : !conoc.has(o) ? 'nuevo en la lista' : '';
-    return `<div class="as-row ${!o?'pend':cnt[o]&&cnt[o].length>1?'caida':cambio?'mejora':''}"><b class="cq">${e}</b>
+    const conf = ASIG.ok.has(e);
+    return `<div class="as-row ${!o?'pend':cnt[o]&&cnt[o].length>1?'caida':cambio?'mejora':conf?'conf':'porconf'}"><b class="cq">${e}</b>
       <input type="text" list="asNomList" data-eq="${e}" value="${esc(o)}" placeholder="Operador">
+      <label class="as-mismo" title="Marca si sigue el mismo operador">${o && !cambio ? `<input type="checkbox" data-mismo="${e}" ${conf?'checked':''}> Mismo` : o ? '<span class="as-nuevo">Cambió</span>' : ''}</label>
       <span class="cant">${cambio ? `antes: ${esc(p||'—')}` : ''}${warn?` <b class="aw">${esc(warn)}</b>`:''}</span></div>`; }).join('') || '<div class="reg-msg">Sin equipos en este filtro.</div>';
   $('asNomList').innerHTML = asigNombres().map(n=>`<option value="${esc(n)}">`).join('');
   $('asListaN').textContent = `${asigNombres().length} operadores en la lista`;
@@ -1916,6 +1990,8 @@ function asigPintar(){
 async function asigGuardar(){
   if (!regListo()){ aviso('Falta la conexión a la base', 'Ve a Registro → ⚙ Conexión.', 'err'); return; }
   const {f,t,g} = ASIG.cur, filas = Object.entries(ASIG.edit).filter(([e,o])=>o).map(([eq,op])=>({eq, op}));
+  const sinConf = filas.filter(x=>!ASIG.ok.has(x.eq)).length;
+  if (sinConf && !confirm(`${sinConf} equipo(s) no están marcados como «Mismo» ni se cambiaron. ¿Guardar igual con el operador que tienen?`)) return;
   const tt = aviso('Guardando operadores…', `${fmtS(f)} turno ${t.toLowerCase()}`, 'info'); $('asGuardar').disabled = true;
   try {
     await regApiPost({action:'asig', asis:REG.asis||'', turnos:[{fecha:fmt(f), turno:t, guardia:g, filas}]});
@@ -1985,7 +2061,12 @@ function asigInit(){
   $('asPrev').addEventListener('click', ()=>{ const {f,t} = ASIG.cur; t==='Noche' ? asigIrA(f,'Día') : asigIrA(f-1,'Noche'); });
   $('asNext').addEventListener('click', ()=>{ const {f,t} = ASIG.cur; t==='Día' ? asigIrA(f,'Noche') : asigIrA(f+1,'Día'); });
   $('asHoy').addEventListener('click', ()=>{ const x = camTurnoActual(); asigIrA(x.f, x.t); });
-  $('asTabla').addEventListener('change', e=>{ const eq = e.target.dataset.eq; if (!eq) return; ASIG.edit[eq] = nomNorm(e.target.value); ASIG.guardado = false; ASIG.tocado = true; asigPintar(); });
+  $('asTabla').addEventListener('change', e=>{
+    const m = e.target.dataset.mismo;
+    if (m){ if (e.target.checked) ASIG.ok.add(m); else ASIG.ok.delete(m); ASIG.guardado = false; ASIG.tocado = true; asigPintar();
+      if (!e.target.checked){ const inp = [...document.querySelectorAll('#asTabla input[data-eq]')].find(i=>i.dataset.eq===m); if (inp){ inp.focus(); inp.select(); } } return; }
+    const eq = e.target.dataset.eq; if (!eq) return; ASIG.edit[eq] = nomNorm(e.target.value); if (ASIG.edit[eq]) ASIG.ok.add(eq); else ASIG.ok.delete(eq); ASIG.guardado = false; ASIG.tocado = true; asigPintar(); });
+  $('asTodosMismo').addEventListener('click', ()=>{ Object.keys(ASIG.edit).forEach(e=>{ if (ASIG.edit[e]) ASIG.ok.add(e); }); ASIG.guardado = false; ASIG.tocado = true; asigPintar(); });
   document.querySelectorAll('#asVista [data-v]').forEach(b=>b.addEventListener('click', ()=>{ ASIG.vista = b.dataset.v; document.querySelectorAll('#asVista [data-v]').forEach(x=>x.setAttribute('aria-pressed', x===b)); asigPintar(); }));
   $('asBuscar').addEventListener('input', ()=>{ ASIG.filtro = $('asBuscar').value; asigPintar(); });
   $('asGuardar').addEventListener('click', asigGuardar);
@@ -2202,7 +2283,7 @@ function camInit(){
   $('camCopiar').addEventListener('click', ()=>{ const {f,t} = CAM.cur, p = camPrevio(f,t); if (!p){ aviso('No hay turno anterior', 'Todavía no hay turnos guardados antes de este.', 'info'); return; }
     CAM_EQ.forEach(e=>{ const x = p.eq[e]||{}; CAM.edit[e] = {r:x.r||'', f:x.f||'', nov:CAM.edit[e].nov, rm:x.rm||'', fm:x.fm||'', au:x.au||''}; }); CAM.guardado = false; CAM.tocado = true; CAM.copiadoDe = p; camPintar(); });
   $('camGuardar').addEventListener('click', camGuardar);
-  $('camTxt').addEventListener('click', async ()=>{ const t = camTexto(); try { await navigator.clipboard.writeText(t); aviso('Texto copiado', 'Pégalo en WhatsApp.', 'ok'); } catch(e){ prompt('Copia el texto:', t); } });
+  $('camTxt').addEventListener('click', async ()=>{ const t = camTexto(); logCliente('Copiar texto de cámaras', camLbl(CAM.cur.f, CAM.cur.t)); try { await navigator.clipboard.writeText(t); aviso('Texto copiado', 'Pégalo en WhatsApp.', 'ok'); } catch(e){ prompt('Copia el texto:', t); } });
   $('camPdf').addEventListener('click', async ()=>{
     const b = $('camPdf'); b.disabled = true; const t = aviso('Generando PDF…', '', 'info');
     try { await document.fonts.ready; const el = $('camSheet');
@@ -2374,10 +2455,11 @@ async function diaCopiar(){
     const imgs = await diaImagenes(), html = diaCuerpo(o, imgs);
     const tmp = document.createElement('div'); tmp.innerHTML = html;
     await navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type:'text/html'}), 'text/plain': new Blob([tmp.innerText], {type:'text/plain'})})]);
-    t.set('Correo copiado', 'Ábrelo en Gmail y pega con Ctrl+V. Luego adjunta los 2 PDF.', 'ok');
+    t.set('Correo copiado', 'Ábrelo en Gmail y pega con Ctrl+V. Luego adjunta los 2 PDF.', 'ok'); logCliente('Copiar correo', diaAsunto());
   } catch(e){ t.set('No se pudo copiar', e.message + ' · Selecciona la vista previa y copia con Ctrl+C.', 'err'); }
 }
 function diaGmail(){
+  logCliente('Abrir Gmail', diaAsunto());
   const p = new URLSearchParams({view:'cm', fs:'1', to:$('diaPara').value.trim(), cc:$('diaCc').value.trim(), su:diaAsunto()});
   const cu = $('diaCuenta').value.trim(); if (cu) p.set('authuser', cu);
   window.open('https://mail.google.com/mail/?' + p.toString(), '_blank', 'noopener');
@@ -2504,7 +2586,7 @@ function diaMostrar(){
 function irA(sec){ if (location.hash.replace('#','') !== sec) location.hash = sec; else mostrarSec(); }
 function mostrarSec(){
   const h = location.hash.replace('#','');
-  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='operadores' ? 'secOperadores' : h==='diario' ? 'secDiario' : h==='presentacion' ? 'secPpt' : h==='registro' ? 'secRegistro' : 'home';
+  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='operadores' ? 'secOperadores' : h==='diario' ? 'secDiario' : h==='presentacion' ? 'secPpt' : h==='historial' ? 'secLog' : h==='registro' ? 'secRegistro' : 'home';
   document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on', x.id===id));
   document.querySelectorAll('.topbar nav a').forEach(a=>a.classList.toggle('on', a.dataset.sec===h || (!h && a.dataset.sec==='') ));
   if (id==='secReportes') requestAnimationFrame(()=>{ try{ render(); }catch(e){ try{ ajustarPres(); }catch(_){} } });
@@ -2513,6 +2595,7 @@ function mostrarSec(){
   if (id==='secOperadores') asigMostrar();
   if (id==='secDiario') diaMostrar();
   if (id==='secPpt') pptMostrar();
+  if (id==='secLog') logMostrar();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', mostrarSec);
@@ -2567,7 +2650,7 @@ async function regApiGet(){
   const j = await r.json(); if (!j.ok) throw new Error(j.error||'Error de la base'); return j;
 }
 async function regApiPost(body){
-  const r = await fetch(REG.url, {method:'POST', body: JSON.stringify(Object.assign({key:REG.key}, body))});
+  const r = await fetch(REG.url, {method:'POST', body: JSON.stringify(Object.assign({key:REG.key, quien:REG.asis||''}, body))});
   const j = await r.json(); if (!j.ok) throw new Error(j.error||'Error de la base'); return j;
 }
 const regRaw = () => ({ bd: REG.bd, op: REG.ops, listas: SAMPLE.listas, asigFn: asigOper });
@@ -2595,7 +2678,7 @@ async function regCargar(silencioso){
     REG.base = regBase();
     if (location.hash==='#operadores') asigMostrar();
     camDesdeBase(j.cam); if (location.hash==='#camaras') camMostrar();
-    diaDesdeBase(j.dia, j.correo);
+    diaDesdeBase(j.dia, j.correo); logDesdeBase(j.log); if (location.hash==='#historial') logMostrar();
     $('regEstado').className='reg-msg ok'; $('regEstado').textContent = `Conectado · ${REG.bd.length-1} alertas en la base · ${REG.ops.length-1} operadores`;
     $('regOpList').innerHTML = asigNombres().map(n=>`<option value="${esc(n)}">`).join('');
     regTabla(); regCalc(); regPendientes();
@@ -2935,6 +3018,7 @@ try { camInit(); } catch(e){ console.error(e); }
 try { asigInit(); } catch(e){ console.error(e); }
 try { diaInit(); } catch(e){ console.error(e); }
 try { pptInit(); } catch(e){ console.error(e); }
+try { logInit(); } catch(e){ console.error(e); }
 
 async function descargarMatriz(){
   const el = document.querySelector('#mx .w');

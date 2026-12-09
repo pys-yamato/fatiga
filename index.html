@@ -217,6 +217,23 @@ table.t tr.crit td{background:#FCE8E8}
 /* ===== Rango de fechas en reportes ===== */
 #pRango .row label.mini{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:2px;flex:1;min-width:0}
 #pRango .rq{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
+
+/* ===== Inicio de sesión y usuarios ===== */
+.gate{position:fixed;inset:0;z-index:900;background:linear-gradient(135deg,#1F3E9C,#0B2160);display:flex;align-items:center;justify-content:center;padding:16px}
+.gbox{background:#fff;border-radius:14px;padding:26px 28px;width:min(400px,100%);display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.gbox .mxlogo{height:44px;align-self:flex-start}.gbox h2{margin:0;font-family:var(--font-display);color:#1F3E9C}
+.gbox label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#374151}
+.gbox input{border:1px solid #C5CCD9;border-radius:8px;padding:9px 10px;font-size:15px}
+.gpass{display:flex;gap:6px;align-items:center}.gpass input{flex:1}
+.gbox .lnk{background:none;border:none;color:#1F3E9C;cursor:pointer;font-weight:600;padding:2px;align-self:flex-start}
+.gbox .btn.pri{padding:10px;font-size:15px}
+.uchip{position:relative;margin-left:8px}.uchip > button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.uchip small{opacity:.8;font-size:11px}
+.umenu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #D9DEE8;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;min-width:200px;overflow:hidden;z-index:950}
+.umenu button{background:none;border:none;text-align:left;padding:10px 14px;cursor:pointer;font:inherit;color:#111827}.umenu button:hover{background:#EEF2FB}
+#usrTabla input,#usrTabla select{border:1px solid #C5CCD9;border-radius:6px;padding:5px 7px;font-size:13px}
+body.rol-asistente .lnk.dan{display:none}
+body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body.rol-lectura #regImpW,body.rol-lectura .lnk.dan,body.rol-lectura [data-ed]{display:none !important}
 /* ===== Historial ===== */
 .log-tabla{overflow:auto}.log-tabla table{font-size:13px}.log-det{max-width:640px;font-size:12.5px;word-break:break-word}
 /* ===== Presentación semanal ===== */
@@ -364,8 +381,45 @@ table.t tr.crit td{background:#FCE8E8}
 <body>
 <header class="topbar">
   <div class="tb-brand" onclick="irA('')"><img class="mxlogo" alt="CHEC"><b>Control de Fatiga · CHEC</b></div>
-  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#operadores" data-sec="operadores">Operadores</a><a href="#camaras" data-sec="camaras">Cámaras</a><a href="#diario" data-sec="diario">Correo diario</a><a href="#presentacion" data-sec="presentacion">Presentación semanal</a><a href="#historial" data-sec="historial">Historial</a></nav>
+  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#operadores" data-sec="operadores">Operadores</a><a href="#camaras" data-sec="camaras">Cámaras</a><a href="#diario" data-sec="diario">Correo diario</a><a href="#presentacion" data-sec="presentacion">Presentación semanal</a><a href="#historial" data-sec="historial">Historial</a><a href="#usuarios" data-sec="usuarios" id="navUsuarios" class="hidden">Usuarios</a></nav>
+  <div class="uchip hidden" id="uChip"><button type="button" id="uBtn"><span id="uNom"></span><small id="uRol"></small></button><div class="umenu hidden" id="uMenu"><button type="button" id="uClave">Cambiar contraseña</button><button type="button" id="uSalir">Cerrar sesión</button></div></div>
 </header>
+<div class="gate hidden" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTit">
+ <form class="gbox" id="gForm" autocomplete="on">
+  <img class="mxlogo" alt="CHEC">
+  <h2 id="gTit">Control de Fatiga · CHEC</h2>
+  <p class="reg-msg" id="gSub">Inicia sesión con tu usuario.</p>
+  <div id="gLogin">
+   <label class="hidden" id="gUrlW">URL de la base (Apps Script)<input type="text" id="gUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+   <label>Usuario<input type="text" id="gUser" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="nombre.apellido"></label>
+   <label>Contraseña<span class="gpass"><input type="password" id="gPass" autocomplete="current-password"><button type="button" class="lnk" id="gVer">Ver</button></span></label>
+  </div>
+  <div id="gCambio" class="hidden">
+   <p class="aviso a" style="margin:0 0 8px">Es tu primer ingreso o te restablecieron la contraseña: crea una nueva (mínimo 8 caracteres).</p>
+   <label>Contraseña actual (temporal)<input type="password" id="gAct" autocomplete="current-password"></label>
+   <label>Nueva contraseña<input type="password" id="gNueva" autocomplete="new-password"></label>
+   <label>Repite la nueva contraseña<input type="password" id="gNueva2" autocomplete="new-password"></label>
+  </div>
+  <p class="reg-msg err" id="gErr" role="alert"></p>
+  <button type="submit" class="btn pri" id="gBtn">Entrar</button>
+  <button type="button" class="lnk hidden" id="gCancel">Cancelar</button>
+  <button type="button" class="lnk" id="gCambiarUrl">Cambiar la URL de la base</button>
+ </form>
+</div>
+<section class="sec" id="secUsr">
+ <div class="reg">
+  <div class="reg-top"><h2>Usuarios</h2><span class="reg-msg">Solo administradores · quién puede entrar a la página y con qué permisos</span></div>
+  <div class="box">
+   <table class="t" id="usrTabla"><thead><tr><th class="l">Usuario</th><th class="l">Nombre</th><th>Rol</th><th>Activo</th><th>Último ingreso</th><th class="l">Nueva contraseña temporal</th><th></th></tr></thead><tbody></tbody></table>
+   <p class="reg-msg">Al poner una contraseña temporal, la persona deberá cambiarla en su siguiente ingreso. <b>Administrador</b>: todo, incluso eliminar alertas y gestionar usuarios. <b>Asistente</b>: registra y edita, no elimina alertas ni ve usuarios. <b>Solo lectura</b>: ve y descarga reportes, no cambia nada.</p>
+  </div>
+  <div class="box"><h3>Nuevo usuario</h3>
+   <div class="cam-bar"><label>Usuario<input type="text" id="unUser" placeholder="nombre.apellido" autocapitalize="none"></label><label style="flex:1;min-width:220px">Nombre completo<input type="text" id="unNom"></label>
+    <label>Rol<select id="unRol"><option>Administrador</option><option selected>Asistente</option><option>Solo lectura</option></select></label>
+    <label>Contraseña temporal<input type="text" id="unClave" autocomplete="off"></label><button type="button" class="btn pri" id="unCrear">Crear usuario</button></div>
+  </div>
+ </div>
+</section>
 <section class="sec" id="home">
   <h2>Control de Fatiga y Somnolencia</h2>
   <p>Sistema antifatiga E-Mine · Zona Minera 2, Marcona. Elige una sección.</p>
@@ -389,12 +443,11 @@ table.t tr.crit td{background:#FCE8E8}
    <h3 id="cfgTit">Conexión a la base de datos (Google Sheets)</h3>
    <div class="reg-cfg">
     <label>URL de la aplicación web (Apps Script)<input type="text" id="cfgUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
-    <label>Clave de acceso<input type="password" id="cfgKey" autocomplete="off"></label>
-    <label>Tu nombre (Asistente)<input type="text" id="cfgAsis"></label>
+    <input type="hidden" id="cfgKey"><input type="hidden" id="cfgAsis">
     <button type="button" class="btn pri" id="cfgGuardar">Guardar y conectar</button>
    </div>
    <div class="reg-actions"><button type="button" class="btn" id="cfgLink">Copiar enlace de acceso para mi relevo</button><span class="reg-msg" id="cfgLinkMsg"></span></div>
-   <p class="reg-msg">La URL y la clave se guardan solo en esta computadora. Sin la clave nadie puede leer ni escribir en la base, aunque tenga el enlace de esta página. Una vez conectada, esta ventana no vuelve a aparecer; para cambiarla usa «⚙ Conexión».</p>
+   <p class="reg-msg">La URL se guarda solo en esta computadora. Para leer o escribir en la base, cada persona entra con su propio usuario y contraseña. Una vez conectada, esta ventana no vuelve a aparecer; para cambiarla usa «⚙ Conexión».</p>
   </div></div>
   <div class="reg-grid">
    <form class="box" id="regForm" autocomplete="off">
@@ -1873,6 +1926,103 @@ function pptInit(){
 function pptMostrar(){ if (S.data) pptPintar(); }
 
 
+
+/* ===================== Inicio de sesión ===================== */
+function sesionError(msg){
+  msg = String(msg||'Error de la base');
+  if (/^SESION:/.test(msg)){ cerrarSesion(true, msg.replace(/^SESION:\s*/,'')); throw new Error(msg.replace(/^SESION:\s*/,'')); }
+  throw new Error(msg);
+}
+function aplicarSesion(){
+  const s = REG.ses, ok = regListo();
+  REG.asis = ok ? s.nombre : '';
+  $('uChip').classList.toggle('hidden', !ok);
+  if (ok){ $('uNom').textContent = s.nombre.split(' ').slice(0,2).join(' '); $('uRol').textContent = s.rol; }
+  document.body.classList.toggle('rol-admin', ok && s.rol==='Administrador');
+  document.body.classList.toggle('rol-asistente', ok && s.rol==='Asistente');
+  document.body.classList.toggle('rol-lectura', ok && s.rol==='Solo lectura');
+  $('navUsuarios').classList.toggle('hidden', !(ok && s.rol==='Administrador'));
+  if ($('rAsis') && ok && !$('rAsis').value) $('rAsis').value = s.nombre;
+}
+function mostrarGate(modo, msg){
+  $('gate').classList.remove('hidden'); $('gErr').textContent = msg || '';
+  const cambio = modo==='cambio';
+  $('gLogin').classList.toggle('hidden', cambio); $('gCambio').classList.toggle('hidden', !cambio);
+  $('gUrlW').classList.toggle('hidden', !!REG.url && modo!=='url');
+  $('gCancel').classList.toggle('hidden', !(cambio && regListo()));
+  $('gSub').textContent = cambio ? `Hola, ${REG.ses ? REG.ses.nombre : ''}.` : 'Inicia sesión con tu usuario.';
+  $('gBtn').textContent = cambio ? 'Guardar contraseña' : 'Entrar';
+  $('gate').dataset.modo = cambio ? 'cambio' : 'login';
+  setTimeout(()=>{ (cambio ? $('gAct') : (!REG.url ? $('gUrl') : $('gUser'))).focus(); }, 50);
+}
+function cerrarSesion(avisar, msg){
+  REG.ses = null; try { localStorage.removeItem('fatigaSesion'); } catch(e){}
+  aplicarSesion(); mostrarGate('login', avisar ? (msg || 'Tu sesión terminó. Vuelve a iniciar sesión.') : '');
+}
+const pedirAcceso = () => { if (!regListo()) mostrarGate(REG.ses && REG.ses.cambiar ? 'cambio' : 'login'); };
+async function gateEnviar(e){
+  e.preventDefault(); const b = $('gBtn'); $('gErr').textContent = ''; b.disabled = true;
+  try {
+    if ($('gate').dataset.modo==='cambio'){
+      const n1 = $('gNueva').value, n2 = $('gNueva2').value;
+      if (n1.length < 8) throw new Error('La nueva contraseña debe tener al menos 8 caracteres.');
+      if (n1 !== n2) throw new Error('Las dos contraseñas nuevas no coinciden.');
+      await regApiPost({action:'clave', actual:$('gAct').value, nueva:n1});
+      REG.ses.cambiar = false; localStorage.setItem('fatigaSesion', JSON.stringify(REG.ses));
+      ['gAct','gNueva','gNueva2'].forEach(id=>$(id).value='');
+      aviso('Contraseña cambiada', 'Úsala desde ahora para entrar.', 'ok');
+    } else {
+      if (!REG.url || !$('gUrlW').classList.contains('hidden')){ const u = $('gUrl').value.trim(); if (!/^https:\/\/script\.google\.com\//.test(u)) throw new Error('Pega la URL de la aplicación web de Apps Script.'); REG.url = u; regGuardarCfg(); }
+      const r = await fetch(REG.url, {method:'POST', body: JSON.stringify({action:'login', usuario:$('gUser').value.trim().toLowerCase(), clave:$('gPass').value})});
+      const j = await r.json(); if (!j.ok) throw new Error(j.error || 'No se pudo iniciar sesión');
+      REG.ses = {token:j.token, exp:j.exp, usuario:j.usuario, nombre:j.nombre, rol:j.rol, cambiar:!!j.cambiar};
+      localStorage.setItem('fatigaSesion', JSON.stringify(REG.ses)); $('gPass').value = '';
+      if (j.cambiar){ $('gAct').value = ''; mostrarGate('cambio'); return; }
+    }
+    $('gate').classList.add('hidden'); aplicarSesion();
+    const t = aviso(`Bienvenido(a), ${REG.ses.nombre.split(' ')[0]}`, 'Cargando la base…', 'info');
+    const ok = await regCargar(true);
+    if (ok) t.set(`Bienvenido(a), ${REG.ses.nombre.split(' ')[0]}`, `${REG.bd.length-1} alertas en la base`, 'ok'); else t.set('No se pudo cargar la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err');
+    mostrarSec();
+  } catch(err){ $('gErr').textContent = /Failed to fetch|NetworkError|Unexpected token/i.test(err.message) ? 'No se pudo conectar con la base. Revisa internet y la URL.' : err.message; }
+  finally { b.disabled = false; }
+}
+/* ---- usuarios (solo administradores) ---- */
+const USR = { lista:[] };
+async function usrCargar(){
+  try { const j = await regApiPost({action:'usuarios'}); USR.lista = j.usuarios || []; usrPintar(); }
+  catch(e){ aviso('No se pudieron leer los usuarios', e.message, 'err'); }
+}
+function usrPintar(){
+  const rol = v => ['Administrador','Asistente','Solo lectura'].map(r=>`<option${r===v?' selected':''}>${r}</option>`).join('');
+  $('usrTabla').querySelector('tbody').innerHTML = USR.lista.map(u=>`<tr data-u="${esc(u.usuario)}"><td class="l"><b>${esc(u.usuario)}</b>${u.cambiar==='Sí'?' <span class="nota">(debe cambiar contraseña)</span>':''}</td>
+    <td class="l"><input data-k="nombre" value="${esc(u.nombre)}" style="width:100%"></td><td><select data-k="rol">${rol(u.rol)}</select></td>
+    <td><select data-k="activo"><option${u.activo==='Sí'?' selected':''}>Sí</option><option${u.activo==='No'?' selected':''}>No</option></select></td>
+    <td>${esc(u.ultimo||'—')}</td><td class="l"><input data-k="clave" placeholder="Dejar vacío para no cambiarla" autocomplete="off" style="width:100%"></td>
+    <td><button type="button" class="btn" data-usave="${esc(u.usuario)}">Guardar</button></td></tr>`).join('');
+}
+async function usrGuardar(o){
+  const t = aviso('Guardando usuario…', o.usuario, 'info');
+  try { const j = await regApiPost(Object.assign({action:'usuarioGuardar'}, o)); USR.lista = j.usuarios || USR.lista; usrPintar(); t.set('Usuario guardado', o.usuario + (o.clave ? ' · deberá cambiar la contraseña al entrar' : ''), 'ok'); return true; }
+  catch(e){ t.set('No se guardó el usuario', e.message, 'err'); return false; }
+}
+function sesionInit(){
+  $('gForm').addEventListener('submit', gateEnviar);
+  $('gVer').addEventListener('click', ()=>{ const p = $('gPass'); p.type = p.type==='password' ? 'text' : 'password'; $('gVer').textContent = p.type==='password' ? 'Ver' : 'Ocultar'; });
+  $('gCambiarUrl').addEventListener('click', ()=>{ $('gUrl').value = REG.url||''; $('gUrlW').classList.remove('hidden'); $('gUrl').focus(); });
+  $('gCancel').addEventListener('click', ()=>{ $('gate').classList.add('hidden'); });
+  $('uBtn').addEventListener('click', e=>{ e.stopPropagation(); $('uMenu').classList.toggle('hidden'); });
+  document.addEventListener('click', ()=>$('uMenu').classList.add('hidden'));
+  $('uSalir').addEventListener('click', ()=>{ logCliente('Cerrar sesión', REG.ses ? REG.ses.usuario : ''); setTimeout(()=>cerrarSesion(false), 150); });
+  $('uClave').addEventListener('click', ()=>{ mostrarGate('cambio'); $('gCancel').classList.remove('hidden'); });
+  $('usrTabla').addEventListener('click', e=>{ const u = e.target.dataset.usave; if (!u) return; const tr = e.target.closest('tr'), v = k => tr.querySelector(`[data-k="${k}"]`).value.trim();
+    usrGuardar({usuario:u, nombre:v('nombre'), rol:v('rol'), activo:v('activo'), clave:v('clave')}); });
+  $('unCrear').addEventListener('click', async ()=>{ const o = {usuario:$('unUser').value.trim().toLowerCase(), nombre:$('unNom').value.trim(), rol:$('unRol').value, activo:'Sí', clave:$('unClave').value};
+    if (await usrGuardar(o)) ['unUser','unNom','unClave'].forEach(id=>$(id).value=''); });
+  aplicarSesion();
+  if (!regListo()) pedirAcceso();
+}
+
 /* ===================== Historial: log de todas las acciones ===================== */
 const LOG = { filas:[], pend:false, f:{desde:'', hasta:'', usuario:'', modulo:'', q:''} };
 function logDesdeBase(rows){
@@ -2586,7 +2736,7 @@ function diaMostrar(){
 function irA(sec){ if (location.hash.replace('#','') !== sec) location.hash = sec; else mostrarSec(); }
 function mostrarSec(){
   const h = location.hash.replace('#','');
-  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='operadores' ? 'secOperadores' : h==='diario' ? 'secDiario' : h==='presentacion' ? 'secPpt' : h==='historial' ? 'secLog' : h==='registro' ? 'secRegistro' : 'home';
+  const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='operadores' ? 'secOperadores' : h==='diario' ? 'secDiario' : h==='presentacion' ? 'secPpt' : h==='historial' ? 'secLog' : h==='usuarios' ? 'secUsr' : h==='registro' ? 'secRegistro' : 'home';
   document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on', x.id===id));
   document.querySelectorAll('.topbar nav a').forEach(a=>a.classList.toggle('on', a.dataset.sec===h || (!h && a.dataset.sec==='') ));
   if (id==='secReportes') requestAnimationFrame(()=>{ try{ render(); }catch(e){ try{ ajustarPres(); }catch(_){} } });
@@ -2596,6 +2746,7 @@ function mostrarSec(){
   if (id==='secDiario') diaMostrar();
   if (id==='secPpt') pptMostrar();
   if (id==='secLog') logMostrar();
+  if (id==='secUsr'){ if (REG.ses && REG.ses.rol==='Administrador') usrCargar(); else { irA(''); return; } }
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', mostrarSec);
@@ -2640,18 +2791,19 @@ try { Object.assign(REG, JSON.parse(localStorage.getItem('fatigaCfg')||'{}')); }
 // enlace de acceso: #registro&acceso=<código> guarda la conexión en esta computadora y se borra de la barra de direcciones
 (function(){
   const m = location.hash.match(/acceso=([^&]+)/); if (!m) return;
-  try { const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); if (c.u && c.k){ REG.url=c.u; REG.key=c.k; localStorage.setItem('fatigaCfg', JSON.stringify({url:REG.url, key:REG.key, asis:REG.asis||''})); REG.nuevoAcceso=true; } } catch(e){}
+  try { const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); if (c.u){ REG.url=c.u; localStorage.setItem('fatigaCfg', JSON.stringify({url:REG.url})); REG.nuevoAcceso=true; } } catch(e){}
   history.replaceState(null, '', location.pathname + location.search + '#registro');
 })();
-const regGuardarCfg = () => { try { localStorage.setItem('fatigaCfg', JSON.stringify({url:REG.url, key:REG.key, asis:REG.asis})); } catch(e){} };
-const regListo = () => !!(REG.url && REG.key);
+const regGuardarCfg = () => { try { localStorage.setItem('fatigaCfg', JSON.stringify({url:REG.url})); } catch(e){} };
+try { REG.ses = JSON.parse(localStorage.getItem('fatigaSesion')||'null'); } catch(e){ REG.ses = null; }
+const regListo = () => !!(REG.url && REG.ses && REG.ses.token && REG.ses.exp > Date.now() && !REG.ses.cambiar);
 async function regApiGet(){
-  const r = await fetch(REG.url + (REG.url.includes('?')?'&':'?') + 'key=' + encodeURIComponent(REG.key));
-  const j = await r.json(); if (!j.ok) throw new Error(j.error||'Error de la base'); return j;
+  const r = await fetch(REG.url + (REG.url.includes('?')?'&':'?') + 'token=' + encodeURIComponent(REG.ses ? REG.ses.token : ''));
+  const j = await r.json(); if (!j.ok) return sesionError(j.error); return j;
 }
 async function regApiPost(body){
-  const r = await fetch(REG.url, {method:'POST', body: JSON.stringify(Object.assign({key:REG.key, quien:REG.asis||''}, body))});
-  const j = await r.json(); if (!j.ok) throw new Error(j.error||'Error de la base'); return j;
+  const r = await fetch(REG.url, {method:'POST', body: JSON.stringify(Object.assign({token: REG.ses ? REG.ses.token : ''}, body))});
+  const j = await r.json(); if (!j.ok) return sesionError(j.error); return j;
 }
 const regRaw = () => ({ bd: REG.bd, op: REG.ops, listas: SAMPLE.listas, asigFn: asigOper });
 // base procesada (sin descartar vacíos) para cálculos del formulario
@@ -2667,7 +2819,7 @@ function regAsign(eq, g, fg, turno){
   return r ? String(r[0]) : '';
 }
 async function regCargar(silencioso){
-  if (!regListo()){ $('regEstado').textContent='Configura la conexión a la base (botón Conexión).'; $('regCfg').classList.remove('hidden'); return false; }
+  if (!regListo()){ $('regEstado').textContent='Inicia sesión para usar la base.'; pedirAcceso(); return false; }
   $('regEstado').className='reg-msg'; $('regEstado').textContent='Conectando…';
   try {
     const j = await regApiGet();
@@ -2688,7 +2840,6 @@ async function regCargar(silencioso){
     return true;
   } catch(e){
     $('regEstado').className='reg-msg err'; $('regEstado').textContent='No pude conectar: '+e.message+'. Revisa internet o pulsa «⚙ Conexión».';
-    if (/clave/i.test(e.message)) $('regCfg').classList.remove('hidden');
     return false;
   }
 }
@@ -2857,12 +3008,12 @@ function regInit(){
     else t.set('No se pudo conectar', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err');
     return ok;
   };
-  $('cfgGuardar').addEventListener('click', async ()=>{ REG.url=$('cfgUrl').value.trim(); REG.key=$('cfgKey').value.trim(); REG.asis=$('cfgAsis').value.trim(); regGuardarCfg(); $('rAsis').value=REG.asis; if (await conectarConAviso('Conectando con la base')) $('regCfg').classList.add('hidden'); });
+  $('cfgGuardar').addEventListener('click', async ()=>{ REG.url=$('cfgUrl').value.trim(); regGuardarCfg(); $('regCfg').classList.add('hidden'); if (!regListo()){ pedirAcceso(); return; } await conectarConAviso('Conectando con la base'); });
   $('regRecargar').addEventListener('click', ()=>conectarConAviso('Actualizando datos'));
   $('cfgLink').addEventListener('click', async ()=>{
-    const u=$('cfgUrl').value.trim()||REG.url, k=$('cfgKey').value.trim()||REG.key, msg=$('cfgLinkMsg');
-    if (!u || !k){ msg.className='reg-msg err'; msg.textContent='Primero escribe la URL y la clave.'; return; }
-    const code = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u, k})))));
+    const u=$('cfgUrl').value.trim()||REG.url, msg=$('cfgLinkMsg');
+    if (!u){ msg.className='reg-msg err'; msg.textContent='Primero escribe la URL.'; return; }
+    const code = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({u})))));
     const link = location.origin + location.pathname + '#registro&acceso=' + code;
     try { await navigator.clipboard.writeText(link); msg.className='reg-msg ok'; msg.textContent='Enlace copiado. Envíaselo solo a tu relevo por mensaje privado: al abrirlo, su computadora queda conectada.'; aviso('Enlace de acceso copiado', 'Envíalo solo por mensaje privado.', 'ok'); }
     catch(e){ msg.className='reg-msg'; msg.innerHTML='Copia este enlace y envíaselo por privado: <input type="text" readonly style="width:100%" value="'+esc(link)+'">'; }
@@ -2926,7 +3077,7 @@ function regInit(){
   });
   $('regForm').addEventListener('submit', async e=>{
     e.preventDefault(); const msg=$('regMsg');
-    if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero configura la conexión.'; $('regCfg').classList.remove('hidden'); aviso('Falta la conexión a la base', 'Configúrala para poder guardar.', 'warn'); return; }
+    if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero inicia sesión.'; pedirAcceso(); aviso('Falta la conexión a la base', 'Configúrala para poder guardar.', 'warn'); return; }
     const R = regLeerForm();
     if (!R['Tipo de alerta (E-Mine)']){ msg.className='reg-msg err'; msg.textContent='Elige el tipo de alerta.'; aviso('Falta el tipo de alerta', 'La alerta no se guardó.', 'warn'); return; }
     if (!/^DT-\d{3}$/.test(R['Equipo'])){ msg.className='reg-msg err'; msg.textContent='El equipo debe tener la forma DT-0XX.'; aviso('Equipo no válido', 'Escríbelo como DT-0XX. La alerta no se guardó.', 'warn'); return; }
@@ -3007,11 +3158,11 @@ function regInit(){
   $('regExport').addEventListener('click', ()=>regExportar(false));
   $('regExportSin').addEventListener('click', ()=>regExportar(true));
   $('regAReportes').addEventListener('click', ()=>{ if (REG.bd.length>1){ try { cargarDatos(regRaw(),'nube','Base en línea (Google Sheets)'); } catch(e){} } irA('reportes'); });
-  $('cloudBtn').addEventListener('click', async ()=>{ if (!regListo()){ irA('registro'); $('regCfg').classList.remove('hidden'); return; }
+  $('cloudBtn').addEventListener('click', async ()=>{ if (!regListo()){ pedirAcceso(); return; }
     const t = aviso('Cargando la base en línea…', '', 'info'); const ok = await regCargar(true); render();
     if (ok) t.set('Reportes con la base en línea', `${REG.bd.length-1} alertas cargadas`, 'ok'); else t.set('No se pudo cargar la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err'); });
   if (REG.nuevoAcceso){ $('regEstado').className='reg-msg ok'; $('regEstado').textContent='Acceso guardado en esta computadora. Conectando…'; }
-  if (regListo()) regCargar(true).then(ok=>{ if (!ok) aviso('No se pudo conectar a la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err'); else if (REG.nuevoAcceso) aviso('Computadora conectada a la base', `${REG.bd.length-1} alertas disponibles`, 'ok'); }); else { $('regCfg').classList.remove('hidden'); $('regEstado').textContent='Configura la conexión a la base para empezar.'; }
+  if (regListo()) regCargar(true).then(ok=>{ if (!ok) aviso('No se pudo conectar a la base', $('regEstado').textContent.replace(/^No pude conectar: /,''), 'err'); else if (REG.nuevoAcceso) aviso('Computadora conectada a la base', `${REG.bd.length-1} alertas disponibles`, 'ok'); }); else { $('regEstado').textContent='Inicia sesión para usar la base.'; }
 }
 try { regInit(); } catch(e){ console.error(e); }
 try { camInit(); } catch(e){ console.error(e); }
@@ -3019,6 +3170,7 @@ try { asigInit(); } catch(e){ console.error(e); }
 try { diaInit(); } catch(e){ console.error(e); }
 try { pptInit(); } catch(e){ console.error(e); }
 try { logInit(); } catch(e){ console.error(e); }
+try { sesionInit(); } catch(e){ console.error(e); }
 
 async function descargarMatriz(){
   const el = document.querySelector('#mx .w');

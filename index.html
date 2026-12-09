@@ -271,6 +271,7 @@ table.t tr.crit td{background:#FCE8E8}
 .fgrid input,.fgrid select,.reg-cfg input{border:1px solid #C5CCD9;background:#fff;color:#111827;border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
 .fgrid .req{color:#C62828;font-style:normal}
 .reit{border:2px solid #C62828;border-radius:10px;padding:10px 12px 12px;margin:4px 0;background:#FFF8F8}
+.decl-ico{display:inline-flex;align-items:center;gap:2px;color:#1F3E9C;background:none;border:none;cursor:pointer;padding:2px;text-decoration:none}.decl-ico:hover{color:#C62828}.decl-ico.falta{color:#B26A00}.decl-ico small{font-size:10.5px;font-weight:600}
 .decl-chk{display:flex !important;flex-direction:row !important;align-items:center;gap:8px;font-weight:500 !important;background:#FFF8F8;border:1px dashed #E9A5A5;border-radius:8px;padding:8px 10px}.decl-chk.hidden{display:none !important}.decl-chk input{width:18px;height:18px;accent-color:#C62828}
 .reit legend{color:#9C0006;font-weight:700;font-size:13.5px;padding:0 6px}
 .pend li{margin:4px 0}
@@ -964,6 +965,15 @@ function tablaRanking(d, n=15){
     r.map((o,i)=>`<tr class="${o.fat>=UMBRAL_REINC?'crit':''}"><td>${i+1}</td><td class="l">${esc(o.op)}${o.reem?' <span class="nota">(reemplazo)</span>':''}</td><td>${gChip(o.g)}</td><td>${esc(o.eq)}</td><td class="l"><div class="bar-cell"><span style="width:${Math.round(o.cm/max*70)}px"></span><b>${o.cm}</b></div></td><td>${o['Crítico']||''}</td><td>${o['Moderado']||''}</td><td><b>${o.fat||''}</b></td><td>${o.cmDia||''}</td><td>${o.cmNoche||''}</td><td class="nota">${o.otras?'+'+o.otras:''}</td></tr>`).join('')+'</tbody></table>'+
     '<div class="nota">Solo cuentan las alertas críticas y moderadas. «Otras alertas» = leves, conductas inseguras y condiciones del sistema del mismo operador.</div>';
 }
+/* ¿la alerta tiene Declaración de fatiga? (acta recibida, archivo subido o acción que la menciona) */
+const tieneDecl = (acta, acc, evid) => { acta = String(acta||'').trim(); return acta==='Recibida' || /^https?:/i.test(String(evid||'')) || (acta!=='No se tomó' && /declaraci/i.test(String(acc||''))); };
+const ICO_DOC = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:middle"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor" opacity=".15"/><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM14 2v5h5M8 13h8M8 17h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+/* ícono de la declaración: con archivo abre el archivo; sin archivo, abre la alerta para subirlo */
+function declIcono(x){
+  if (!tieneDecl(x.acta, x.acc, x.evid)) return '<span class="nota">-</span>';
+  if (/^https?:/i.test(x.evid||'')) return `<a href="${esc(x.evid)}" target="_blank" rel="noopener" class="decl-ico" title="Abrir la Declaración de fatiga">${ICO_DOC}</a>`;
+  return `<button type="button" class="decl-ico falta" data-ed="${esc(x.id)}" title="Tiene declaración pero falta subir el archivo: clic para subirlo">${ICO_DOC}<small>subir</small></button>`;
+}
 /* estado de la Declaración de fatiga (Anexo 2) de una alerta */
 function declBadge(acta, evid){
   acta = String(acta||'').trim(); if (!acta) return '<span class="nota">-</span>';
@@ -976,7 +986,7 @@ function tablaAlertas(d, {max=60, conOper=true}={}){
   const rows = d.slice(0,max);
   const sino = v => v ? `<span style="color:${norm(v)==='si'?'#2E7D32':norm(v)==='no'?'#C62828':'#374151'};font-weight:600">${esc(v)}</span>` : '<span class="nota">-</span>';
   return `<table class="t"><thead><tr><th>Fecha</th><th>Hora</th><th>Turno</th><th>Guardia</th><th>Equipo</th>${conOper?'<th class="l">Operador</th>':''}<th class="l">Tipo de alerta</th><th>Nivel</th><th>Comunicado a</th><th>Pausa activa</th><th>Declaración</th><th class="l">Acción adoptada</th></tr></thead><tbody>`+
-    rows.map(r=>`<tr class="${r.nivel==='Crítico'?'crit':''}"><td style="white-space:nowrap">${fmtS(r.f)}</td><td>${hhmm(r.m)}</td><td>${r.turno}</td><td>${gChip(r.g)}</td><td>${esc(r.eq)}</td>${conOper?`<td class="l">${esc(r.oper)}</td>`:''}<td class="l">${esc(r.tipo)}</td><td>${nivPill(r.nivel)}</td><td>${esc(r.com)}</td><td>${esc(r.pausa)||'<span class="nota">-</span>'}</td><td>${declBadge(r.acta, r.evid)}</td><td class="l" style="font-size:10px">${esc(r.acc)}${r.obs?`<br><i class="nota">${esc(r.obs)}</i>`:''}</td></tr>`).join('')+
+    rows.map(r=>`<tr class="${r.nivel==='Crítico'?'crit':''}"><td style="white-space:nowrap">${fmtS(r.f)}</td><td>${hhmm(r.m)}</td><td>${r.turno}</td><td>${gChip(r.g)}</td><td>${esc(r.eq)}</td>${conOper?`<td class="l">${esc(r.oper)}</td>`:''}<td class="l">${esc(r.tipo)}</td><td>${nivPill(r.nivel)}</td><td>${esc(r.com)}</td><td>${esc(r.pausa)||'<span class="nota">-</span>'}</td><td>${tieneDecl(r.acta, r.acc, r.evid) ? declBadge('Recibida', /^https?:/i.test(r.evid||'') ? r.evid : '').replace('✔ Recibida','✔ Sí') : '<span class="nota">-</span>'}</td><td class="l" style="font-size:10px">${esc(r.acc)}${r.obs?`<br><i class="nota">${esc(r.obs)}</i>`:''}</td></tr>`).join('')+
     '</tbody></table>'+(d.length>max?`<div class="nota">Se muestran ${max} de ${d.length} alertas. El detalle completo está en «Datos (CSV)».</div>`:'');
 }
 /* reincidencia (numeral 7.2.3): eventos de fatiga confirmados en 3 o más días distintos de una misma guardia de 14 días */
@@ -2671,7 +2681,7 @@ function regTabla(){
   const porFecha = all.filter(x => (a==null || x.fg>=a) && (b==null || x.fg<=b) && (!fT || x.turno===fT));
   const like = (v, q) => !q || norm(v).includes(norm(q));
   const items = porFecha.filter(x => (!F.turno || x.turno===F.turno) && (!F.g || x.g===F.g) && like(x.eq, F.eq) && like(x.oper, F.oper)
-      && (!F.tipo || x.tipo===F.tipo) && (!F.nivel || x.nivel===F.nivel) && (!F.res || x.res===F.res) && (!F.rep || x.rep===F.rep) && (!F.decl || (F.decl==='Con declaración' ? !!x.acta : F.decl==='Sin declaración' ? !x.acta : x.acta===F.decl)))
+      && (!F.tipo || x.tipo===F.tipo) && (!F.nivel || x.nivel===F.nivel) && (!F.res || x.res===F.res) && (!F.rep || x.rep===F.rep) && (!F.decl || (()=>{ const t = tieneDecl(x.acta, x.acc, x.evid), a = /^https?:/i.test(x.evid||''); return F.decl==='Con declaración' ? t : F.decl==='Sin declaración' ? !t : F.decl==='Con archivo' ? a : (t && !a); })()))
     .sort((p,q)=> p.fg-q.fg || ((p.m-420+1440)%1440)-((q.m-420+1440)%1440));
   // resumen: cantidad y reparto por nivel (clic para filtrar)
   const dias = new Set(items.map(x=>x.fg)).size, val = items.filter(x=>x.res!=='FP');
@@ -2679,7 +2689,7 @@ function regTabla(){
   const niv = ['Crítico','Moderado','Leve','Conducta insegura','Condición del sistema'].map(n=>[n, val.filter(x=>x.nivel===n).length]).filter(x=>x[1] || F.nivel===x[0]);
   $('fResumen').innerHTML = `<span><b style="font-family:var(--font-display);font-size:18px">${items.length}</b> alerta${items.length===1?'':'s'} · ${rango}${fT?` · turno ${fT.toLowerCase()}`:''} · ${dias} día${dias===1?'':'s'} con alertas${items.length!==porFecha.length?` <span class="reg-msg">(de ${porFecha.length} en esas fechas)</span>`:''}</span>`
     + niv.map(([n,c])=>`<button type="button" class="rc" data-niv="${esc(n)}" aria-pressed="${F.nivel===n}"><b>${c}</b>${esc(n)}</button>`).join('')
-    + `<span class="reg-msg">· ${val.filter(x=>FATIGA.includes(x.tipo)&&x.res!=='NV').length} de fatiga · ${items.filter(x=>x.rep==='No').length} fuera de reporte · ${items.filter(x=>x.res==='FP').length} FP · ${items.filter(x=>x.acta).length} con declaración</span>`;
+    + `<span class="reg-msg">· ${val.filter(x=>FATIGA.includes(x.tipo)&&x.res!=='NV').length} de fatiga · ${items.filter(x=>x.rep==='No').length} fuera de reporte · ${items.filter(x=>x.res==='FP').length} FP · ${items.filter(x=>tieneDecl(x.acta, x.acc, x.evid)).length} con declaración</span>`;
   $('fCuenta') && ($('fCuenta').textContent = `${items.length} alertas`);
   // opciones de los filtros de columna (según las fechas elegidas)
   const opts = (arr, cur) => `<option value="">Todos</option>` + [...new Set(arr.concat(cur?[cur]:[]))].filter(Boolean).sort().map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
@@ -2691,11 +2701,11 @@ function regTabla(){
   sel('turno').innerHTML = opts(['Día','Noche'], F.turno); sel('g').innerHTML = opts(['A','B','C'], F.g);
   sel('tipo').innerHTML = opts(porFecha.map(x=>x.tipo), F.tipo); sel('nivel').innerHTML = opts(porFecha.map(x=>x.nivel), F.nivel);
   sel('res').innerHTML = opts(['C','FP','NV'], F.res); sel('rep').innerHTML = opts(['Sí','No'], F.rep);
-  sel('decl').innerHTML = `<option value="">Todos</option>` + ['Con declaración','Sin declaración','Recibida','Pendiente','No se tomó'].map(v=>`<option${v===F.decl?' selected':''}>${v}</option>`).join('');
+  sel('decl').innerHTML = `<option value="">Todos</option>` + ['Con declaración','Sin declaración','Con archivo','Falta subir archivo'].map(v=>`<option${v===F.decl?' selected':''}>${v}</option>`).join('');
   T.querySelectorAll('[data-cf]').forEach(el=>el.classList.toggle('on', !!F[el.dataset.cf]));
   $('fLimpiar').classList.toggle('hidden', !Object.values(F).some(Boolean));
   $('regTablaVacia').classList.toggle('hidden', items.length>0);
-  T.querySelector('tbody').innerHTML = items.map(x=>`<tr${x.res==='FP'?' style="color:#6B7280;text-decoration:line-through"':x.rep==='No'?' style="color:#6B7280;background:#F3F4F6"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td>${esc(x.res)}</td><td>${declBadge(x.acta, x.evid)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-rep="${esc(x.id)}" ${x.rep==='No'?'':'checked'} style="width:16px;height:16px;accent-color:#1F3E9C">${x.rep}</label></td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('');
+  T.querySelector('tbody').innerHTML = items.map(x=>`<tr${x.res==='FP'?' style="color:#6B7280;text-decoration:line-through"':x.rep==='No'?' style="color:#6B7280;background:#F3F4F6"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td>${esc(x.res)}</td><td>${declIcono(x)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-rep="${esc(x.id)}" ${x.rep==='No'?'':'checked'} style="width:16px;height:16px;accent-color:#1F3E9C">${x.rep}</label></td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('');
 }
 function regRangoRapido(q){
   const ct = camTurnoActual(), hoyCal = ct.f + (new Date().getHours()<7 ? 1 : 0);
@@ -2819,7 +2829,8 @@ function regInit(){
     catch(err){ e.target.disabled = false; t.set('No se guardó el seguimiento', inp.dataset.op + ' · ' + err.message, 'err'); }
   });
   $('regTabla').addEventListener('click', async e=>{
-    const ed = e.target.dataset.ed, del = e.target.dataset.del;
+    const tg = (e.target.closest && e.target.closest('[data-ed],[data-del]')) || e.target;
+    const ed = tg.dataset.ed, del = tg.dataset.del;
     if (ed) regEditar(ed);
     if (del){
       if (e.target.dataset.conf !== '1'){ e.target.dataset.conf='1'; e.target.textContent='¿Seguro? Eliminar'; setTimeout(()=>{ e.target.dataset.conf=''; e.target.textContent='Eliminar'; }, 4000); return; }

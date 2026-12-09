@@ -563,6 +563,7 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
     <div class="seg" id="camFiltro" role="group" aria-label="Filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="falla" aria-pressed="false">Sin cámara</button><button type="button" data-f="cambios" aria-pressed="false">Cambios y novedades</button></div>
     <button type="button" class="btn" id="camCopiar">Copiar del turno anterior</button>
     <button type="button" class="btn" id="camTodo">Todo ✔</button>
+    <label class="btn" for="camTurnoXls" title="Excel «Control del sistema» con hojas ROSTRO, FRONTAL y AUDIO">Cargar Excel del turno…</label><input type="file" id="camTurnoXls" accept=".xlsx,.xlsm,.xls" class="hidden">
     <button type="button" class="btn pri" id="camGuardar">Guardar turno</button>
    </div>
    <p class="reg-msg" style="margin:4px 0 8px">✔ = disponible / funcionando · ✘ = no disponible. Un turno nuevo se llena solo con lo del turno anterior: corrige solo los camiones que cambiaron y guarda. Verde = mejoró, rojo = cayó frente al turno anterior.</p>
@@ -2414,6 +2415,40 @@ function camIrA(f, t){
   if (CAM.tocado && !CAM.guardado && !confirm('Hay cambios sin guardar en este turno. ¿Salir sin guardar?')){ $('camFecha').value = toISO(CAM.cur.f); $('camTurno').value = CAM.cur.t; return; }
   camAbrir(f, t);
 }
+
+/* Excel «Control del sistema»: hojas ROSTRO y FRONTAL (solo los camiones con falla y su motivo) y AUDIO (todos con su estado).
+   Los camiones que no aparecen en ROSTRO / FRONTAL quedan como disponibles (✔). Se carga en el turno abierto para revisar y guardar. */
+async function camCargarControl(file){
+  if (!CAM.cur){ aviso('Abre un turno primero', '', 'err'); return; }
+  const t = aviso('Leyendo el Excel…', file.name, 'info');
+  try {
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array'});
+    const hoja = n => { const k = wb.SheetNames.find(x=>norm(x)===norm(n)); return k ? XLSX.utils.sheet_to_json(wb.Sheets[k], {header:1, raw:false, defval:''}) : null; };
+    const R = hoja('ROSTRO'), F = hoja('FRONTAL'), A = hoja('AUDIO');
+    if (!R && !F && !A) throw new Error('No encontré las hojas ROSTRO, FRONTAL ni AUDIO.');
+    const eqN = v => { const m = String(v||'').trim().toUpperCase().match(/^DT-?\s*(\d{1,3})$/); return m ? 'DT-'+m[1].padStart(3,'0') : ''; };
+    const iHead = A0 => Math.max(0, (A0||[]).findIndex(r=>norm(r[1])==='codigo'));
+    const filas = A0 => (A0||[]).slice(iHead(A0)+1).map(r=>({eq:eqN(r[1]), v:String(r[2]||'').trim()})).filter(x=>x.eq && CAM_EQ.includes(x.eq));
+    const mot = v => /NO VINCULADO/i.test(v) ? 'NO VINCULADO' : /PANTALLA NEGRA/i.test(v) ? 'PANTALLA NEGRA' : /NO CARGA/i.test(v) ? 'NO CARGA' : v ? 'OTRO' : '';
+    const aud = v => /NO SE ESCUCHA/i.test(v) ? 'NO SE ESCUCHA' : /NO OPERATIVO/i.test(v) ? 'NO OPERATIVO' : /OPERATIVO/i.test(v) ? 'OPERATIVO' : '';
+    // turno indicado en el encabezado de ROSTRO (p. ej. «Rostro 08/12 Día»)
+    const enc = R ? String((R[iHead(R)]||[])[2]||'') : '';
+    const m = enc.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\s*(D[ií]a|Noche)/i);
+    if (m){
+      const z = dDate(CAM.cur.f), y = m[3] ? (+m[3] < 100 ? 2000 + +m[3] : +m[3]) : (+m[2] > z.getUTCMonth()+2 ? z.getUTCFullYear()-1 : z.getUTCFullYear());
+      const f = Math.round((Date.UTC(y, +m[2]-1, +m[1]) - EPOCH)/MS), tu = /noche/i.test(m[4]) ? 'Noche' : 'Día';
+      if ((f !== CAM.cur.f || tu !== CAM.cur.t) && confirm(`El Excel dice «${enc}». ¿Cargarlo en el turno ${camLbl(f, tu)}?\n\nAceptar: ir a ese turno · Cancelar: cargarlo en el turno abierto (${camLbl(CAM.cur.f, CAM.cur.t)})`)) camAbrir(f, tu);
+    }
+    const E = CAM.edit; let nR = 0, nF = 0, nA = 0;
+    const aplicar = (L, k, km) => { if (!L) return; const fallas = new Map(filas(L).map(x=>[x.eq, mot(x.v)]));
+      CAM_EQ.forEach(e=>{ const x = E[e]; if (x.r===SS) return; if (fallas.has(e) && fallas.get(e)){ x[k] = '✘'; x[km] = fallas.get(e); (k==='r' ? nR++ : nF++); } else { x[k] = '✔'; x[km] = ''; } }); };
+    aplicar(R, 'r', 'rm'); aplicar(F, 'f', 'fm');
+    if (A) filas(A).forEach(x=>{ const a = aud(x.v); if (a && E[x.eq]){ E[x.eq].au = a; nA++; } });
+    CAM.guardado = false; CAM.tocado = true; camPintar();
+    t.set('Excel cargado en el turno', `${camLbl(CAM.cur.f, CAM.cur.t)} · ${nR} sin rostro · ${nF} sin frontal · audio de ${nA} camiones. Revisa y pulsa «Guardar turno».`, 'ok');
+  } catch(e){ t.set('No se pudo cargar el Excel', e.message, 'err'); }
+}
+
 function camInit(){
   const a = camTurnoActual(); $('camFecha').value = toISO(a.f); $('camTurno').value = a.t;
   const ir = () => { const v = $('camFecha').value; if (!v) return; camIrA(fromISO(v), $('camTurno').value); };
@@ -2444,6 +2479,7 @@ function camInit(){
     catch(e){ t.set('No se generó el PDF', e.message, 'err'); } finally { b.disabled = false; }
   });
   $('camImport').addEventListener('change', ()=>{ const f = $('camImport').files[0]; $('camImport').value=''; if (f) camImportar(f); });
+  $('camTurnoXls').addEventListener('change', ()=>{ const f = $('camTurnoXls').files[0]; $('camTurnoXls').value=''; if (f) camCargarControl(f); });
 }
 function camMostrar(){
   const ok = regListo();

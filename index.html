@@ -179,10 +179,10 @@ table.t tr.crit td{background:#FCE8E8}
 .cam-est{flex:1 1 260px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
 .cam-st{font-weight:700;border-radius:999px;padding:3px 10px;font-size:13px}
 .cam-st.ok{background:#E3F2E8;color:#1E6B3A}.cam-st.warn{background:#FFF3D6;color:#8A5300}
-.cam-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(640px,1fr));gap:6px}
-.cam-row{display:grid;grid-template-columns:62px auto auto auto 1fr;grid-template-areas:"q r f u a" "n n n n s";align-items:center;gap:4px 10px;border:1px solid #E1E5EE;border-left:5px solid #C5CCD9;border-radius:8px;padding:6px 10px;background:#fff}
+.cam-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(560px,1fr));gap:6px}
+.cam-row{display:grid;grid-template-columns:62px auto auto auto 1fr auto;grid-template-areas:"q r f u a s" ". m m m m m";align-items:center;gap:4px 10px;border:1px solid #E1E5EE;border-left:5px solid #C5CCD9;border-radius:8px;padding:6px 10px;background:#fff}
 .cam-row .cq{grid-area:q;font-family:var(--font-display);font-size:16px}
-.cam-row .cg:nth-of-type(1){grid-area:r}.cam-row .cg:nth-of-type(2){grid-area:f}.cam-row .cg.cau{grid-area:u}
+.cam-row .cg:nth-of-type(1){grid-area:r}.cam-row .cg:nth-of-type(2){grid-area:f}.cam-row .cg.cau{grid-area:u}.cam-row .cmots{grid-area:m;display:flex;flex-wrap:wrap;gap:6px 14px;min-width:0}.cam-row .cmots label{font-size:11.5px;font-weight:600;color:#4B5563;display:flex;align-items:center;gap:4px}.cam-row .cmots .csel{margin-left:0;max-width:230px}
 .csel{border:1px solid #C5CCD9;border-radius:6px;padding:3px 4px;font-size:12px;margin-left:4px;max-width:132px;background:#fff}.csel.mal{border-color:#E9A5A5;background:#FFF5F5}
 .cam-row .cam-ss{grid-column:2/4;color:#6B7280;font-weight:600}
 .cam-row .cant{grid-area:a;font-size:12px;color:#4B5563;text-align:right}
@@ -201,11 +201,12 @@ table.t tr.crit td{background:#FCE8E8}
 .ck{border:1px solid #D9DEE8;border-left:6px solid var(--k);border-radius:8px;padding:8px 12px;display:flex;flex-direction:column}
 .ck span{font-weight:600;font-size:13px;color:#374151}.ck b{font-family:var(--font-display);font-size:32px;line-height:1.1}.ck small{color:#4B5563}
 .ck em{font-style:normal;font-weight:700;font-size:12.5px;color:#4B5563}.ck em.up{color:#2E8B57}.ck em.dn{color:#C62828}
+.cmot{border-left:6px solid var(--m);padding:2px 8px;background:#FAFAFA;font-size:13px}
 .cam-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cam-2 p{margin:3px 0;font-size:13.5px}
 .cam-sheet .box h3{margin:0 0 4px;color:#1F3E9C;font-family:var(--font-display);font-size:17px}
 .cam-svg{width:100%;height:auto}
 .cam-leg{display:flex;gap:14px;font-size:12.5px;align-items:center}.cam-leg span[style]{display:inline-flex;align-items:center;gap:5px}.cam-leg span[style]::before{content:"";width:14px;height:3px;background:var(--c);display:inline-block}
-@media (max-width:700px){.cam-tabla{grid-template-columns:1fr}.cam-row{grid-template-columns:56px 1fr;grid-template-areas:"q a" "r r" "f f" "u u" "n s"}.cam-k,.cam-2{grid-template-columns:1fr 1fr}.cam-row .cam-ss{grid-column:1/-1}}
+@media (max-width:700px){.cam-tabla{grid-template-columns:1fr}.cam-row{grid-template-columns:56px 1fr;grid-template-areas:"q s" "r r" "f f" "u u" "m m" "a a"}.cam-k,.cam-2{grid-template-columns:1fr 1fr}.cam-row .cam-ss{grid-column:1/-1}}
 
 /* ===== Hoja de eventos de fatiga ===== */
 .ev-svg{width:100%;height:auto;display:block}
@@ -447,7 +448,7 @@ table.t tr.crit td{background:#FCE8E8}
   <div class="mx-scroll"><div id="mx"><div class="w">
 <div class="h"><div class="l"><img class="mxlogo" alt="CHEC"></div><div class="t"><h1>MATRIZ DE RESPUESTA ANTE ALERTAS E-MINE</h1><p>Control de fatiga y somnolencia · Zona Minera 2 · Marcona</p></div><div class="v"><b>CHEC-SEG-PLN-03</b>Rev. 04.2 · numeral 7.2.4 b)</div></div>
 <table><thead><tr><th style="width:23%">Alerta en E-Mine</th><th style="width:17%">Radio al operador</th><th style="width:19%">Comunicar a</th><th style="width:23%">Pausa / medida</th><th>Registro / reporte</th></tr></thead><tbody><tr class="g"><td colspan="5" style="background:#C62828">CRÍTICO</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Conducción con fatiga</b><span>Ojos cerrados de forma prolongada o cabeceo.</span></td><td>Detención inmediata en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Pausa activa obligatoria de 5 a 10 min</td><td>Grupo WhatsApp con video</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Conducción con fatiga reiterada</b><span>2.º evento del operador en el turno (lo confirma la Supervisión).</span></td><td>Detención inmediata en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Relevo del operador. Sin reemplazo: equipo detenido y <b>descanso mín. 30 min</b> + reevaluación</td><td><b>Declaración (Anexo 2)</b><br>Grupo WhatsApp con video</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Uso de celular</b><span>Usa el celular durante la operación.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing (con video)</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Sin uso de cinturón de seguridad</b><span>Cinturón sin abrochar durante la operación.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing (con video)</td></tr><tr class="g"><td colspan="5" style="background:#E07B00">MODERADO</td></tr><tr style="--b:#E07B00;--bg:#FFF3E3"><td class="a"><b>Bostezo (moderado)</b><span>Dos o más bostezos en una hora.</span></td><td>Estacionar en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Pausa activa obligatoria de 5 a 10 min</td><td>Grupo WhatsApp con video</td></tr><tr class="g"><td colspan="5" style="background:#2E8B57">LEVE</td></tr><tr style="--b:#2E8B57;--bg:#EAF6EF"><td class="a"><b>Bostezo (leve)</b><span>Un bostezo aislado en una hora.</span></td><td>Confirmar su estado; puede continuar</td><td>—</td><td>Pausa activa si la solicita</td><td>—</td></tr><tr class="g"><td colspan="5" style="background:#7B5BB5">CONDUCTA INSEGURA</td></tr><tr style="--b:#7B5BB5;--bg:#F2EEFA"><td class="a"><b>Distracción</b><span>Desvía la atención de la vía o la maniobra.</span></td><td>Informar la conducta observada</td><td>—</td><td>—</td><td>—</td></tr><tr style="--b:#7B5BB5;--bg:#F2EEFA"><td class="a"><b>Fumar en cabina</b><span>Fuma dentro de la cabina.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing</td></tr><tr class="g"><td colspan="5" style="background:#6B7280">CONDICIÓN DEL SISTEMA</td></tr><tr style="--b:#6B7280;--bg:#F1F2F4"><td class="a"><b>Cámara obstruida</b><span>Un objeto cubre total o parcialmente la cámara.</span></td><td>Retirar la obstrucción</td><td>Supervisión, si persiste</td><td>Obstrucción intencional: reporte para medidas disciplinarias</td><td>—</td></tr><tr style="--b:#6B7280;--bg:#F1F2F4"><td class="a"><b>Conductor no detectado</b><span>El sistema no detecta al operador en la cabina.</span></td><td>Ubicarse frente a la cámara</td><td>Supervisión, si persiste</td><td>—</td><td>—</td></tr></tbody></table>
-<div class="f"><h3>REGLAS GENERALES</h3><div>Comunicar a la Supervisión en <b>2 minutos o menos</b>. Sin respuesta en 5 min: repetir y escalar a Despacho y S1.</div><div>Radio por el <b>Canal 1</b>: nombrar solo el código del equipo, nunca al operador.</div><div><b>2.º evento confirmado</b> en el turno: relevo o descanso mínimo de 30 min con reevaluación. La Declaración (Anexo 2) se toma <b>solo en el 2.º evento</b>.</div><div><b>Reincidencia</b>: eventos confirmados en <b>3 o más días distintos</b> de una misma guardia de 14 días → derivación a Salud Ocupacional.</div><div>Cuentan como eventos de fatiga: bostezo moderado y conducción con fatiga, <b>confirmados por la Supervisión</b>.</div><div>En E-Mine cerrar con <b>«Atender»</b> (estado «Atendida») y registrar el resultado: <b>C</b> confirmada, <b>FP</b> falso positivo, <b>NV</b> no verificable.</div></div></div></div></div>
+<div class="f"><h3>REGLAS GENERALES</h3><div>Comunicar a la Supervisión en <b>2 minutos o menos</b>. Sin respuesta en 5 min: repetir y escalar a Despacho y S1.</div><div>Radio por el <b>Canal 1</b>: nombrar solo el código del equipo, nunca al operador.</div><div><b>2.º evento confirmado</b> en el turno: relevo o descanso mínimo de 30 min con reevaluación. La Declaración (Anexo 2) se toma <b>solo en la conducción con fatiga reiterada</b>; una conducción con fatiga solo lleva pausa activa.</div><div><b>Reincidencia</b>: eventos confirmados en <b>3 o más días distintos</b> de una misma guardia de 14 días → derivación a Salud Ocupacional.</div><div>Cuentan como eventos de fatiga: bostezo moderado y conducción con fatiga, <b>confirmados por la Supervisión</b>.</div><div>En E-Mine cerrar con <b>«Atender»</b> (estado «Atendida») y registrar el resultado: <b>C</b> confirmada, <b>FP</b> falso positivo, <b>NV</b> no verificable.</div></div></div></div></div>
 </section>
 <section class="sec" id="secOperadores">
  <div class="reg">
@@ -1187,7 +1188,7 @@ function repBJ(fecha){
   const D = S.data, ini = weekStart(fecha), fin = ini+6;
   const d = D.recs.filter(r=>r.fg>=ini && r.fg<=fin);
   const sub = `Semana 周: ${fmtS(ini)} 07:00 – ${fmtS(ini+7)} 07:00 · Zona Minera 2, Marcona`;
-  const reits = d.filter(r=>r.tipo==='Conducción con fatiga reiterada' || r.acta.trim());
+  const reits = d.filter(r=>r.tipo==='Conducción con fatiga reiterada');
   const reinc = reincidentes(d).filter(o=>o.dias>=UMBRAL_DIAS);
   const pend = reits.filter(r=>r.acta!=='Recibida').length;
   const meta = headMeta(`<span>Total 合计</span>`, d.length);
@@ -1992,7 +1993,9 @@ const SS = 'Sin sistema';
 /* motivos que muestra E-Mine cuando la cámara no está disponible, y estados del audio */
 const CAM_MOT = {'NO CARGA':'加载不出来', 'NO VINCULADO':'⚠ 此设备未绑定视频终端，无法查看视频监控！', 'PANTALLA NEGRA':'视频黑屏了。', 'OTRO':''};
 const CAM_AUD = ['OPERATIVO','NO SE ESCUCHA','NO OPERATIVO'];
-const motSel = (e,k,v) => `<select class="csel mal" data-eq="${e}" data-sel="${k}" title="Motivo"><option value="">Motivo…</option>${Object.keys(CAM_MOT).map(m=>`<option${m===v?' selected':''}>${m}</option>`).join('')}</select>`;
+const motSel = (e,k,v) => `<select class="csel mal" data-eq="${e}" data-sel="${k}" title="Motivo (${k==='rm'?'rostro':'frontal'})"><option value="">Motivo ${k==='rm'?'rostro':'frontal'}…</option>${Object.keys(CAM_MOT).map(m=>`<option value="${m}"${m===v?' selected':''}>${m}${CAM_MOT[m]?' · '+CAM_MOT[m].replace(/^⚠ /,'').slice(0,10):''}</option>`).join('')}</select>`;
+const AUD_ZH = {'OPERATIVO':'正常', 'NO SE ESCUCHA':'听不到声音', 'NO OPERATIVO':'设备故障 o 无法使用'};
+const camMotTxt = m => m==='OTRO' || !m ? 'NO DISPONIBLE · 不可用' : `${CAM_MOT[m]} - ${m}`;
 const camKey = (f,t) => f+'|'+t;
 const camOrd = (f,t) => f*2 + (t==='Noche'?1:0);
 const camLbl = (f,t) => `${fmtS(f)} · turno ${t.toLowerCase()}`;
@@ -2057,10 +2060,10 @@ function camPintar(){
     const cls = x.r===SS ? 'ss' : c.some(z=>z.tipo==='Caída') ? 'caida' : c.length ? 'mejora' : (!x.r||!x.f) ? 'pend' : '';
     const ant = prev ? (p.r===SS ? 'S/S' : `${p.r||'·'} ${p.f||'·'}`) : '';
     return `<div class="cam-row ${cls}"><b class="cq">${e}</b>
-      ${x.r===SS ? `<span class="cam-ss">Sin sistema</span>` : `<span class="cg"><small>Rostro</small>${seg(e,'r','✔')}${seg(e,'r','✘')}${x.r==='✘'?motSel(e,'rm',x.rm):''}</span><span class="cg"><small>Frontal</small>${seg(e,'f','✔')}${seg(e,'f','✘')}${x.f==='✘'?motSel(e,'fm',x.fm):''}</span>`}
+      ${x.r===SS ? `<span class="cam-ss">Sin sistema</span>` : `<span class="cg"><small>Rostro</small>${seg(e,'r','✔')}${seg(e,'r','✘')}</span><span class="cg"><small>Frontal</small>${seg(e,'f','✔')}${seg(e,'f','✘')}</span>${x.r==='✘'||x.f==='✘'?`<span class="cmots">${x.r==='✘'?`<label>Rostro ${motSel(e,'rm',x.rm)}</label>`:''}${x.f==='✘'?`<label>Frontal ${motSel(e,'fm',x.fm)}</label>`:''}</span>`:''}`}
       <span class="cg cau"><small>Audio</small><select class="csel${x.au&&x.au!=='OPERATIVO'?' mal':''}" data-eq="${e}" data-sel="au"><option value="">—</option>${CAM_AUD.map(a=>`<option${a===x.au?' selected':''}>${a}</option>`).join('')}</select></span>
       <span class="cant" title="Turno anterior: rostro y frontal">${ant?`antes ${esc(ant)}`:''}${c.length?` · <b>${c.map(z=>(z.tipo==='Mejora'?'▲ ':'▼ ')+(z.comp.includes('rostro')?'rostro':'frontal')).join(', ')}</b>`:''}</span>
-      <input type="text" class="cnov" data-eq="${e}" value="${esc(x.nov)}" placeholder="Novedad (opcional)">
+      
       <button type="button" class="lnk cssb" data-ss="${e}" title="Marcar o quitar «Sin sistema»">${x.r===SS?'Tiene sistema':'S/S'}</button></div>`; }).join('')
     : `<div class="reg-msg" style="padding:10px">No hay camiones en este filtro.</div>`;
   camReporte();
@@ -2083,28 +2086,37 @@ function camReporte(){
     ${lin('r','#1F3E9C')}${lin('fr','#E07B00')}${lin('amb','#2E8B57')}
     ${serie.map((p,i)=>`<text x="${xs(i)}" y="${H-16}" text-anchor="middle" font-size="10.5" fill="#374151">${fmtC(p.f)}</text><text x="${xs(i)}" y="${H-4}" text-anchor="middle" font-size="10" fill="${p.t==='Día'?'#1F3E9C':'#6B3FA0'}">${p.t==='Día'?'D':'N'}</text>`).join('')}</svg>`;
   $('camRep').innerHTML = `<div class="cam-sheet" id="camSheet">
-    <div class="cam-h"><img src="${LOGO}" alt="CHEC"><div><h2>Estado de cámaras · ${esc(camLbl(f,t))}</h2><p>Flota DT-001 a DT-065 · ${st.base} unidades con sistema${prev?` · comparado con ${esc(camLbl(prev.f,prev.t))}`:''}${CAM.guardado?'':' · <b style="color:#B26A00">borrador sin guardar</b>'}</p></div></div>
-    <div class="cam-k">${kpi('Cámara rostro', st.r, ps&&ps.r, '#1F3E9C')}${kpi('Cámara vía frontal', st.fr, ps&&ps.fr, '#E07B00')}${kpi('Con ambas cámaras', st.amb, ps&&ps.amb, '#2E8B57')}${kpi('Sin ninguna cámara', st.nin, ps&&ps.nin, '#C62828')}</div>
+    <div class="cam-h"><img src="${LOGO}" alt="CHEC"><div><h2>Estado de cámaras · 摄像头状态 · ${esc(camLbl(f,t))} ${t==='Día'?'白班':'夜班'}</h2><p>Flota DT-001 a DT-065 · ${st.base} unidades con sistema${prev?` · comparado con ${esc(camLbl(prev.f,prev.t))}`:''}${CAM.guardado?'':' · <b style="color:#B26A00">borrador sin guardar</b>'}</p></div></div>
+    <div class="cam-k">${kpi('Cámara rostro · 人脸摄像头', st.r, ps&&ps.r, '#1F3E9C')}${kpi('Cámara vía frontal · 前视摄像头', st.fr, ps&&ps.fr, '#E07B00')}${kpi('Con ambas · 两个都正常', st.amb, ps&&ps.amb, '#2E8B57')}${kpi('Sin ninguna · 两个都不正常', st.nin, ps&&ps.nin, '#C62828')}</div>
     <div class="cam-2">
       <div class="box"><h3>Cambios frente al turno anterior</h3>${prev ? `<p><b style="color:#2E8B57">▲ Mejoras (${mej.length}):</b> ${lista(mej.map(c=>`${c.eq} ${c.comp.includes('rostro')?'rostro':'frontal'}`))}</p><p><b style="color:#C62828">▼ Caídas (${cai.length}):</b> ${lista(cai.map(c=>`${c.eq} ${c.comp.includes('rostro')?'rostro':'frontal'}`))}</p>` : '<p>No hay un turno anterior para comparar.</p>'}</div>
-      <div class="box"><h3>Unidades sin cámara</h3><p><b>Sin rostro (${sinR.length}):</b> ${lista(sinR)}</p><p><b>Sin vía frontal (${sinF.length}):</b> ${lista(sinF)}</p>${st.pend?`<p style="color:#C62828"><b>Faltan marcar ${st.pend} camiones.</b></p>`:''}</div>
+      <div class="box"><h3>Fallas por motivo · 故障原因</h3>${['r','f'].map(k=>{ const g = {}; CAM_EQ.forEach(e=>{ const x = CAM.edit[e]; if (x[k]==='✘'){ const m = x[k==='r'?'rm':'fm']||'OTRO'; (g[m]=g[m]||[]).push(e); } });
+        return `<p style="margin-top:6px"><b>${k==='r'?'Rostro · 人脸':'Frontal · 前视'} (${k==='r'?sinR.length:sinF.length})</b></p>` + (Object.keys(g).length ? Object.entries(g).map(([m,l])=>`<p class="cmot" style="--m:#${(EST_VID[m]||EST_VID.OTRO).fill}">${esc(camMotTxt(m))} (${l.length}): ${l.join(', ')}</p>`).join('') : '<p>—</p>'); }).join('')}
+        ${(()=>{ const a = {}; CAM_EQ.forEach(e=>{ const v = CAM.edit[e].au; if (v && v!=='OPERATIVO') (a[v]=a[v]||[]).push(e); }); return `<p style="margin-top:6px"><b>Audio · 音频</b></p>` + (Object.keys(a).length ? Object.entries(a).map(([v,l])=>`<p class="cmot" style="--m:#${v==='NO OPERATIVO'?'DA9694':'FFD7CC'}">${AUD_ZH[v]} - ${v} (${l.length}): ${l.join(', ')}</p>`).join('') : '<p>Sin fallas marcadas.</p>'); })()}${st.pend?`<p style="color:#C62828"><b>Faltan marcar ${st.pend} camiones.</b></p>`:''}</div>
     </div>
     <div class="box"><h3>Tendencia por turno (% de unidades)</h3>${svg}<div class="cam-leg"><span style="--c:#1F3E9C">Rostro</span><span style="--c:#E07B00">Vía frontal</span><span style="--c:#2E8B57">Ambas</span><span class="reg-msg">D = día · N = noche</span></div></div>
     ${novs?`<div class="box"><h3>Novedades</h3><ul class="pend">${novs}</ul></div>`:''}
   </div>`;
 }
 function camTexto(){
-  const {f,t} = CAM.cur, prev = camPrevio(f,t), st = camStats(CAM.edit), cambios = camCambios(prev, CAM.edit);
+  const {f,t} = CAM.cur, prev = camPrevio(f,t), st = camStats(CAM.edit), cambios = camCambios(prev, CAM.edit), E = CAM.edit;
   const pc = n => st.base ? (Math.round(n*1000/st.base)/10)+'%' : '0%';
-  const sinR = CAM_EQ.filter(e=>CAM.edit[e].r==='✘'), sinF = CAM_EQ.filter(e=>CAM.edit[e].f==='✘');
-  const fm = c => `${c.eq} ${c.comp.includes('rostro')?'rostro':'frontal'}`;
+  const tz = t==='Día' ? '白班' : '夜班';
+  const porMot = k => { const g = {}; CAM_EQ.forEach(e=>{ const x = E[e]; if (x.r===SS) return; if (x[k]==='✘'){ const m = x[k==='r'?'rm':'fm'] || 'OTRO'; (g[m] = g[m]||[]).push(e); } }); return Object.entries(g).map(([m,l])=>`• ${camMotTxt(m)} (${l.length}): ${l.join(', ')}`); };
+  const aud = {}; CAM_EQ.forEach(e=>{ const a = E[e].au; if (a && a!=='OPERATIVO') (aud[a] = aud[a]||[]).push(e); });
+  const sinAud = CAM_EQ.filter(e=>!E[e].au).length;
+  const ss = CAM_EQ.filter(e=>E[e].r===SS);
+  const fm = c => `${c.eq} ${c.comp.includes('rostro')?'人脸 rostro':'前视 frontal'}`;
   const mej = cambios.filter(c=>c.tipo==='Mejora').map(fm), cai = cambios.filter(c=>c.tipo==='Caída').map(fm);
-  const novs = CAM_EQ.filter(e=>CAM.edit[e].nov).map(e=>`• ${e}: ${CAM.edit[e].nov}`);
-  return [`*Estado de cámaras – ${fmt(f)} turno ${t.toLowerCase()}*`, `Unidades con sistema: ${st.base}`, '',
-    `📷 Rostro: ${st.r} (${pc(st.r)})`, `🛣️ Vía frontal: ${st.fr} (${pc(st.fr)})`, `✅ Ambas: ${st.amb} (${pc(st.amb)})`, `❌ Ninguna: ${st.nin} (${pc(st.nin)})`, '',
-    prev ? `▲ Mejoras: ${mej.length ? mej.join(', ') : 'ninguna'}` : '', prev ? `▼ Caídas: ${cai.length ? cai.join(', ') : 'ninguna'}` : '',
-    `Sin rostro: ${sinR.length ? sinR.join(', ') : 'ninguna'}`, `Sin vía frontal: ${sinF.length ? sinF.join(', ') : 'ninguna'}`,
-    novs.length ? '\n*Novedades*\n' + novs.join('\n') : ''].filter(x=>x!=='').join('\n');
+  const fr = porMot('r'), ff = porMot('f');
+  return [`*摄像头状态 · Estado de cámaras*`, `${fmt(f)} ${tz} · turno ${t.toLowerCase()}`, `有系统车辆 Unidades con sistema: ${st.base}`, '',
+    `📷 人脸摄像头正常 Rostro OK: ${st.r} (${pc(st.r)})`, `🛣️ 前视摄像头正常 Frontal OK: ${st.fr} (${pc(st.fr)})`, `✅ 两个都正常 Ambas: ${st.amb} (${pc(st.amb)})`, `❌ 两个都不正常 Ninguna: ${st.nin} (${pc(st.nin)})`, '',
+    `*人脸摄像头故障 · Fallas rostro (${st.base - st.r})*`, ...(fr.length ? fr : ['• 无 · ninguna']), '',
+    `*前视摄像头故障 · Fallas frontal (${st.base - st.fr})*`, ...(ff.length ? ff : ['• 无 · ninguna']), '',
+    `*音频 · Audio*`, ...Object.entries(aud).map(([a,l])=>`• ${AUD_ZH[a]} - ${a} (${l.length}): ${l.join(', ')}`), ...(Object.keys(aud).length ? [] : ['• 无故障 · sin fallas']), ...(sinAud ? [`• 未登记 Por registrar: ${sinAud}`] : []),
+    ss.length ? `\n未安装系统 · Sin sistema: ${ss.join(', ')}` : null,
+    prev ? `\n▲ 改善 Mejoras: ${mej.length ? mej.join(', ') : '无 ninguna'}` : null, prev ? `▼ 下降 Caídas: ${cai.length ? cai.join(', ') : '无 ninguna'}` : null
+  ].filter(x=>x!==null).join('\n');
 }
 async function camGuardar(){
   if (!regListo()){ aviso('Falta la conexión a la base', 'Ve a Registro → ⚙ Conexión, o abre el enlace de acceso.', 'err'); return; }
@@ -2606,14 +2618,14 @@ function regCalc(){
   const b = D.bloque(fg, g);
   const dias = new Set(prev.filter(x=>x.fg>=b && x.fg<=b+13).map(x=>x.fg).concat(fat?[fg]:[])).size;
   let html = `<div class="calc"><span>Fecha de guardia</span><b>${fmtY(fg)}</b><span>Turno</span><b>${turno}</b><span>Guardia</span><b>${gChip(g)} Guardia ${g}</b><span>Operador</span><b>${esc(oper)}</b><span>Nivel</span><b>${nivel?nivPill(nivel):'—'}</b><span>Comunicar a</span><b>${esc(com||'—')}</b>${FATIGA.includes(tipo)?`<span>Evento de fatiga en el turno</span><b>${fat?enTurno+'.º':'— (no cuenta)'}</b><span>Días con evento en la guardia</span><b>${dias} de 14 (${fmtS(b)} al ${fmtS(b+13)})</b>`:''}</div>`;
-  const reit = tipo==='Conducción con fatiga reiterada' || (fat && enTurno>=2);
+  const reit = tipo==='Conducción con fatiga reiterada';  // la declaración (acta) solo se toma en la conducción con fatiga reiterada
   $('rReit').classList.toggle('hidden', !reit);
   if (CTRL_INTERNO.includes(tipo)) html += `<div class="aviso r"><b>Primero O1 / SSOMA, después Beijing.</b> Comunica este evento al O1 y a SSOMA y registra la hora de comunicación. Recién después publícalo en el grupo con Beijing.</div>`;
   if (R['En reporte (Sí/No)']==='No') html += `<div class="aviso a">Esta alerta queda guardada en la base pero <b>no se cuenta en los reportes</b> ni para el 2.º evento o la reincidencia. Anota el motivo en Observaciones.</div>`;
   if (res==='FP') html += `<div class="aviso v">Falso positivo: se guarda en la base pero no cuenta en los reportes. Solo marca FP si el video demuestra que el evento no ocurrió.</div>`;
   if (res==='NV') html += `<div class="aviso a">No verificable: comunícalo igual, sin descartarlo. No cuenta para el 2.º evento ni para la reincidencia.</div>`;
-  if (fat && enTurno>=2) html += `<div class="aviso r"><b>Segundo evento confirmado del operador en el turno.</b> Detención inmediata e informar a la Supervisión: relevo, o equipo detenido y descanso mínimo de 30 min con reevaluación. Tomar la Declaración (Anexo 2).${tipo!=='Conducción con fatiga reiterada'?' Si fue por conducción con fatiga, regístralo como «Conducción con fatiga reiterada».':''}</div>`;
-  else if (fat) html += `<div class="aviso a">Primer evento: estacionar en zona segura, pausa activa obligatoria de 5 a 10 min.</div>`;
+  if (fat && enTurno>=2) html += `<div class="aviso r"><b>Segundo evento confirmado del operador en el turno.</b> Detención inmediata e informar a la Supervisión: relevo, o equipo detenido y descanso mínimo de 30 min con reevaluación.${tipo==='Conducción con fatiga reiterada'?' Tomar la Declaración de fatiga (Anexo 2).':tipo==='Conducción con fatiga'?' Si es la 2.ª conducción con fatiga del operador, regístrala como «Conducción con fatiga reiterada»: solo esa lleva Declaración (Anexo 2).':' No lleva Declaración (Anexo 2): solo se toma en la conducción con fatiga reiterada.'}</div>`;
+  else if (fat) html += `<div class="aviso a">Primer evento: estacionar en zona segura, pausa activa obligatoria de 5 a 10 min. No lleva Declaración (Anexo 2).</div>`;
   if (fat && dias>=3) html += `<div class="aviso r"><b>Reincidencia:</b> eventos de fatiga en ${dias} días distintos de esta guardia. Informar a la Supervisión para su derivación a Salud Ocupacional.</div>`;
   box.className=''; box.innerHTML = html;
   return {fg, turno};
@@ -2690,7 +2702,7 @@ function regPendientes(){
   const H = REG.bd[0];
   const reits = REG.bd.slice(1).map(r=>({r, id:r[findCol(H,'ID')], tipo:r[findCol(H,'Tipo de alerta')], res:String(r[findCol(H,'Resultado')]||'C').toUpperCase(), f:toSerial(r[findCol(H,'Fecha')]), h:r[findCol(H,'Hora de alerta')], eq:r[findCol(H,'Equipo')],
       resp:r[findCol(H,'Responsable de la acción')]||'', acta:r[findCol(H,'Acta de declaración')]||'', rev:r[findCol(H,'Acta revisada')]||'', obs:r[findCol(H,'Observación del acta')]||''}))
-    .filter(x=>(x.tipo==='Conducción con fatiga reiterada' || String(x.acta).trim()) && x.res!=='FP');
+    .filter(x=>x.tipo==='Conducción con fatiga reiterada' && x.res!=='FP');
   const pend = reits.filter(x=>x.acta!=='Recibida' || x.rev!=='Sí' || !x.resp);
   const alertas = reits.filter(x=>x.obs.trim());
   const reinc = reincidentes(D.recs, D).filter(o=>o.dias>=UMBRAL_DIAS);

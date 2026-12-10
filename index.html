@@ -429,6 +429,7 @@ table.t tbody tr:last-child td{border-bottom:none}
  .ctab td:not(.cq):not(:last-child){grid-column:1/-1}.ctab .csel{flex:1;max-width:none}
  .cam-bus{width:100%}
  .ctab td.sinm{display:none}
+ #regPend{overflow-x:auto;max-width:100%}
 }
 </style>
 <style id="shellCss">
@@ -532,6 +533,38 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
 .panel .seg button[aria-pressed="true"]{background:#1F3E9C;border-color:#1F3E9C}
 @media (max-width:1100px){.dkpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:900px){.dash-head{flex-wrap:wrap}.dash-head .abpill{margin-left:0}.dkpis .dk:first-child{grid-column:auto}}
+
+/* ===== Registro: pestañas y formulario rápido ===== */
+.rtabs{display:flex;gap:2px;border-bottom:1px solid var(--ui-line);margin:4px 0 14px;overflow-x:auto}
+.rtabs button{border:0;background:none;padding:10px 16px;font:inherit;font-weight:600;font-size:14px;color:var(--ui-muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.rtabs button[aria-selected="true"]{color:#1F3E9C;border-bottom-color:#1F3E9C}
+.rtabs .nbadge{margin-left:2px}
+#regWrap .rp{display:none}
+#regWrap[data-tab="nueva"] .rp[data-p="nueva"],#regWrap[data-tab="lista"] .rp[data-p="lista"],#regWrap[data-tab="pend"] .rp[data-p="pend"],#regWrap[data-tab="herr"] .rp[data-p="herr"]{display:block}
+#regWrap[data-tab="nueva"] .reg-grid.rp{display:grid}
+.rol-lectura .rtabs [data-rtab="nueva"]{display:none}
+.rf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.rf-head h3{margin:0}
+.rlab{display:block;font-size:12.5px;font-weight:600;color:#374151;margin-bottom:5px}
+.tnow{display:flex;align-items:stretch;gap:0}.tnow input{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.now{border:1px solid #C9D7FA;border-left:0;background:#EAF0FD;color:#1F4FD1;font-weight:700;font-size:11.5px;padding:0 9px;border-radius:0 8px 8px 0;cursor:pointer}
+.now:hover{background:#DCE6FC}
+.rop-v{display:flex;align-items:center;gap:8px;min-height:38px;border:1px solid #DDE2EA;border-radius:8px;background:#F6F8FB;padding:6px 10px;font-weight:600;font-size:13.5px}
+.rop-v span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rop-v .lnk{font-size:12px;white-space:nowrap}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchip{border:1px solid #D7DDE7;border-radius:8px;padding:7px 11px;font:inherit;font-weight:600;font-size:13px;background:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:#101828}
+.rchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.rchip:hover{border-color:#B9C7E6}.rchip[aria-pressed="true"]{background:#1F3E9C;border-color:#1F3E9C;color:#fff}
+.rtipo{margin-top:8px}
+.fgrid.rf1{grid-template-columns:160px 200px minmax(0,1fr)}.fgrid.rf1 .rop{grid-column:1/-1;display:flex;align-items:center;gap:10px}.fgrid.rf1 .rop .rlab{margin:0;white-space:nowrap}.fgrid.rf1 .rop-v{flex:1;min-height:34px}.fgrid.rf3{grid-template-columns:180px 180px minmax(0,1fr)}
+.fgrid.rf1 .w4,.fgrid.rf3 .w4{grid-column:1/-1}.fgrid.rf3 .w2{grid-column:auto}
+.rmas{margin-top:12px;border:1px dashed #CFD6E2;border-radius:10px;padding:8px 12px}
+.rmas summary{cursor:pointer;color:#1F4FD1;font-weight:700;font-size:13px}.rmas[open] summary{margin-bottom:10px}
+#rComInd{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}#rComInd.ok{background:#E9F6EC;color:#2E7D32}#rComInd.warn{background:#FEF3E2;color:#B45309}
+#regTurnoBox{margin-top:0}.rtt td{white-space:nowrap}.rtt td.hm{white-space:normal;max-width:320px}
+#regTurnoTab{overflow-x:auto}
+@media (max-width:1100px){.fgrid.rf3{grid-template-columns:1fr 1fr}.fgrid.rf3 .w2{grid-column:1/-1}}
+@media (max-width:700px){.fgrid.rf1,.fgrid.rf3{grid-template-columns:minmax(0,1fr)}.fgrid.rf1 .rop{flex-direction:column;align-items:stretch;gap:4px}.tnow input{min-width:0;width:100%}}
+@media (max-width:700px){.rtabs button{padding:9px 10px;font-size:13px}.rtt .hm{display:none}.rtt td{white-space:normal;padding:6px 4px}.rtt td:nth-child(3),.rtt th:nth-child(3){display:none}}
 /* ===== Celular / tablet ===== */
 @media (max-width:900px){
  body{padding-left:0;padding-bottom:66px}
@@ -643,7 +676,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
  <p class="dnota" id="dbNota"></p>
 </section>
 <section class="sec" id="secRegistro">
- <div class="reg">
+ <div class="reg" id="regWrap" data-tab="nueva">
   <div class="reg-top"><h2>Registro de alertas</h2><span class="reg-msg" id="regEstado">Sin conexión a la base.</span>
    <button type="button" class="btn" id="regRecargar">Actualizar</button><button type="button" class="btn" id="regCfgBtn" title="Cambiar la conexión a la base">⚙ Conexión</button></div>
   <div class="modal hidden" id="regCfg" role="dialog" aria-modal="true" aria-labelledby="cfgTit"><div class="box mbox">
@@ -657,28 +690,24 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
    <div class="reg-actions"><button type="button" class="btn" id="cfgLink">Copiar enlace de acceso para mi relevo</button><span class="reg-msg" id="cfgLinkMsg"></span></div>
    <p class="reg-msg">La URL se guarda solo en esta computadora. Para leer o escribir en la base, cada persona entra con su propio usuario y contraseña. Una vez conectada, esta ventana no vuelve a aparecer; para cambiarla usa «⚙ Conexión».</p>
   </div></div>
-  <div class="reg-grid">
+  <div class="rtabs" role="tablist" aria-label="Secciones del registro"><button type="button" role="tab" data-rtab="nueva" aria-selected="true">✚ Nueva alerta</button><button type="button" role="tab" data-rtab="lista" aria-selected="false">Alertas registradas</button><button type="button" role="tab" data-rtab="pend" aria-selected="false">Pendientes<b class="nbadge hidden" id="rtabPend"></b></button><button type="button" role="tab" data-rtab="herr" aria-selected="false">Herramientas</button></div>
+  <div class="reg-grid rp" data-p="nueva">
    <form class="box" id="regForm" autocomplete="off">
-    <h3 id="regTitulo">Nueva alerta</h3>
-    <div class="rblk"><h4><em>1</em>Evento</h4><div class="fgrid">
+    <div class="rf-head"><h3 id="regTitulo">Nueva alerta</h3><span class="abpill t hidden" id="rTurnoInfo"></span></div>
+    <input type="hidden" id="rRes" value="C"><!-- todas las alertas son confirmadas: la columna «Resultado» de la base se llena siempre con C -->
+    <div class="fgrid rf1">
      <label><span>Fecha <i class="req">*</i></span><input type="date" id="rFecha" required></label>
-     <label><span>Hora de alerta <i class="req">*</i></span><input type="time" id="rHora" required></label>
-     <label class="w2"><span>Resultado <i class="req">*</i></span><select id="rRes"><option value="C">C · Confirmada</option><option value="FP">FP · Falso positivo</option><option value="NV">NV · No verificable</option></select></label>
-    </div></div>
-    <div class="rblk"><h4><em>2</em>Equipo y operador</h4><div class="fgrid">
-     <label><span>Equipo <i class="req">*</i></span><input type="text" id="rEquipo" list="eqList" placeholder="DT-0XX" required></label>
-     <label class="w3">Operador reemplazo (solo si no es el asignado)<input type="text" id="rReem" list="regOpList"></label>
-    </div></div>
-    <div class="rblk"><h4><em>3</em>Clasificación</h4><div class="fgrid">
-     <label class="w2"><span>Tipo de alerta (E-Mine) <i class="req">*</i></span><select id="rTipo" required></select></label>
-     <label class="w2">¿Cuenta en el reporte?<select id="rRep"><option value="Sí">Sí, va al reporte</option><option value="No">No, no va al reporte</option></select></label>
-    </div></div>
-    <div class="rblk"><h4><em>4</em>Comunicación y medida</h4><div class="fgrid">
-     <label>Hora de comunicación<input type="time" id="rHcom"></label>
-     <label>Hora de respuesta<input type="time" id="rHres"></label>
-     <label>Pausa activa<select id="rPausa"><option></option><option>Voluntaria</option><option>Obligatoria</option><option>No realizó</option><option>No aplica</option></select></label>
-     <label>Tiempo detenido (min)<input type="number" id="rDet" min="0"></label>
-     <label class="w4">Acción adoptada<input type="text" id="rAcc" list="accList" placeholder="Elige de la lista o escribe lo dispuesto por la Supervisión"></label>
+     <label><span>Hora de alerta <i class="req">*</i></span><span class="tnow"><input type="time" id="rHora" required><button type="button" class="now" data-now="rHora" title="Poner la hora actual">Ahora</button></span></label>
+     <label><span>Equipo <i class="req">*</i></span><input type="text" id="rEquipo" list="eqList" placeholder="DT-0XX o solo el número" required></label>
+     <div class="rop"><span class="rlab">Operador (según asignación)</span><div class="rop-v"><span id="rOperVer">—</span><button type="button" class="lnk" id="rReemBtn">¿Reemplazo?</button></div></div>
+     <label class="w4 hidden" id="rReemW">Operador reemplazo (solo si no es el asignado)<input type="text" id="rReem" list="regOpList"></label>
+    </div>
+    <div class="rlab" style="margin-top:12px">Tipo de alerta (E-Mine) <i class="req">*</i> · los más usados</div>
+    <div class="rchips" id="rChips"></div><div class="fgrid rtipo"><label class="w2">Todos los tipos<select id="rTipo" required></select></label></div>
+    <div class="fgrid rf3" style="margin-top:10px">
+     <label>Hora de comunicación<span class="tnow"><input type="time" id="rHcom"><button type="button" class="now" data-now="rHcom" title="Poner la hora actual">Ahora</button></span></label>
+     <label>Hora de respuesta<span class="tnow"><input type="time" id="rHres"><button type="button" class="now" data-now="rHres" title="Poner la hora actual">Ahora</button></span></label>
+     <label class="w2">Acción adoptada · sugerida por la matriz<input type="text" id="rAcc" list="accList" placeholder="Elige de la lista o escribe lo dispuesto por la Supervisión"></label>
      <label class="w4 decl-chk hidden" id="rDeclW"><input type="checkbox" id="rDecl"> Se tomó <b>Declaración de fatiga (Anexo 2)</b> por disposición de la Supervisión</label>
      <fieldset class="w4 reit hidden" id="rReit"><legend>Declaración de fatiga (Anexo 2)</legend>
       <div class="fgrid">
@@ -690,24 +719,30 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
        <label class="w4">Observación del acta (lo que hay que alertar al leerla)<input type="text" id="rActaObs"></label>
       </div>
      </fieldset>
-    </div></div>
-    <div class="rblk"><h4><em>5</em>Observaciones</h4><div class="fgrid">
-     <label class="w3">Observaciones<input type="text" id="rObs"></label>
-     <label>Asistente<input type="text" id="rAsis"></label>
-    </div></div>
-    <div class="reg-actions"><button type="submit" class="btn pri" id="regGuardar">Guardar alerta</button><button type="button" class="btn" id="regNuevo">Limpiar</button><span class="reg-msg" id="regMsg"></span></div>
+    </div>
+    <details class="rmas" id="rMas"><summary>+ Más datos <span class="reg-msg">(pausa activa, tiempo detenido, ¿va al reporte?, observaciones, asistente)</span></summary>
+     <div class="fgrid">
+      <label>Pausa activa<select id="rPausa"><option></option><option>Voluntaria</option><option>Obligatoria</option><option>No realizó</option><option>No aplica</option></select></label>
+      <label>Tiempo detenido (min)<input type="number" id="rDet" min="0"></label>
+      <label class="w2">¿Cuenta en el reporte?<select id="rRep"><option value="Sí">Sí, va al reporte</option><option value="No">No, no va al reporte</option></select></label>
+      <label class="w3">Observaciones<input type="text" id="rObs"></label>
+      <label>Asistente<input type="text" id="rAsis"></label>
+     </div>
+    </details>
+    <div class="reg-actions"><button type="submit" class="btn pri" id="regGuardar" title="También puedes guardar con Enter">Guardar alerta</button><button type="button" class="btn" id="regNuevo">Limpiar</button><span id="rComInd"></span><span class="reg-msg" id="regMsg"></span></div>
    </form>
-   <div class="box" id="regCalc"><h3>Datos calculados</h3><div id="regCalcBody" class="reg-msg">Completa fecha, hora, equipo y tipo.</div></div>
+   <div class="box" id="regCalc"><h3>Resumen antes de guardar</h3><div id="regCalcBody" class="reg-msg">Completa fecha, hora, equipo y tipo.</div></div>
   </div>
-  <div class="box">
+  <div class="box rp" data-p="nueva" id="regTurnoBox"><div class="rf-head"><h3>Alertas del turno <small class="reg-msg" id="regTurnoTit"></small></h3><button type="button" class="lnk" data-rtab="lista">Ver todas las alertas →</button></div><div id="regTurnoTab"></div></div>
+  <div class="box rp" data-p="lista">
    <h3>Alertas registradas</h3>
    <div class="reg-filt"><label>Desde <input type="date" id="fDesde"></label><label>Hasta <input type="date" id="fHasta"></label><label>Turno <select id="fTurno"><option>Día</option><option>Noche</option><option value="">Ambos</option></select></label>
     <span class="reg-quick"><button type="button" class="lnk" data-q="turno">Turno actual</button><button type="button" class="lnk" data-q="hoy">Hoy</button><button type="button" class="lnk" data-q="7">Últimos 7 días</button><button type="button" class="lnk" data-q="mes">Este mes</button><button type="button" class="lnk" data-q="todo">Todo</button><button type="button" class="lnk" data-q="limpiar" id="fLimpiar">Quitar filtros de columnas</button></span></div>
    <div id="fResumen" class="reg-res"></div>
    <div id="regTabla"></div>
   </div>
-  <div class="box" id="regPend"><h3>Actas y seguimiento</h3><div class="reg-msg">Conéctate a la base para ver las actas pendientes y los reincidentes.</div></div>
-  <div class="box">
+  <div class="box rp" data-p="pend" id="regPend"><h3>Actas y seguimiento</h3><div class="reg-msg">Conéctate a la base para ver las actas pendientes y los reincidentes.</div></div>
+  <div class="box rp" data-p="herr">
    <h3>Herramientas</h3>
    <div class="reg-actions" style="margin-top:0">
     <label class="btn" for="regImport">Subir mi Excel a la base…</label><input type="file" id="regImport" accept=".xlsx,.xlsm,.xls" class="hidden">
@@ -726,7 +761,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
   <div class="mx-scroll"><div id="mx"><div class="w">
 <div class="h"><div class="l"><img class="mxlogo" alt="CHEC"></div><div class="t"><h1>MATRIZ DE RESPUESTA ANTE ALERTAS E-MINE</h1><p>Control de fatiga y somnolencia · Zona Minera 2 · Marcona</p></div><div class="v"><b>CHEC-SEG-PLN-03</b>Rev. 04.2 · numeral 7.2.4 b)</div></div>
 <table><thead><tr><th style="width:23%">Alerta en E-Mine</th><th style="width:17%">Radio al operador</th><th style="width:19%">Comunicar a</th><th style="width:23%">Pausa / medida</th><th>Registro / reporte</th></tr></thead><tbody><tr class="g"><td colspan="5" style="background:#C62828">CRÍTICO</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Conducción con fatiga</b><span>Ojos cerrados de forma prolongada o cabeceo.</span></td><td>Detención inmediata en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Pausa activa obligatoria de 5 a 10 min</td><td>Grupo WhatsApp con video</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Conducción con fatiga reiterada</b><span>2.º evento del operador en el turno (lo confirma la Supervisión).</span></td><td>Detención inmediata en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Relevo del operador. Sin reemplazo: equipo detenido y <b>descanso mín. 30 min</b> + reevaluación</td><td><b>Declaración (Anexo 2)</b><br>Grupo WhatsApp con video</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Uso de celular</b><span>Usa el celular durante la operación.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing (con video)</td></tr><tr style="--b:#C62828;--bg:#FDECEC"><td class="a"><b>Sin uso de cinturón de seguridad</b><span>Cinturón sin abrochar durante la operación.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing (con video)</td></tr><tr class="g"><td colspan="5" style="background:#E07B00">MODERADO</td></tr><tr style="--b:#E07B00;--bg:#FFF3E3"><td class="a"><b>Bostezo (moderado)</b><span>Dos o más bostezos en una hora.</span></td><td>Estacionar en zona segura</td><td>Supervisión de Operaciones en Campo</td><td>Pausa activa obligatoria de 5 a 10 min</td><td>Grupo WhatsApp con video</td></tr><tr class="g"><td colspan="5" style="background:#2E8B57">LEVE</td></tr><tr style="--b:#2E8B57;--bg:#EAF6EF"><td class="a"><b>Bostezo (leve)</b><span>Un bostezo aislado en una hora.</span></td><td>Confirmar su estado; puede continuar</td><td>—</td><td>Pausa activa si la solicita</td><td>—</td></tr><tr class="g"><td colspan="5" style="background:#7B5BB5">CONDUCTA INSEGURA</td></tr><tr style="--b:#7B5BB5;--bg:#F2EEFA"><td class="a"><b>Distracción</b><span>Desvía la atención de la vía o la maniobra.</span></td><td>Informar la conducta observada</td><td>—</td><td>—</td><td>—</td></tr><tr style="--b:#7B5BB5;--bg:#F2EEFA"><td class="a"><b>Fumar en cabina</b><span>Fuma dentro de la cabina.</span></td><td>—</td><td>Supervisión y <b>SSOMA</b>, de inmediato</td><td>Las que disponga la Supervisión</td><td>Primero O1 / SSOMA; después grupo con Beijing</td></tr><tr class="g"><td colspan="5" style="background:#6B7280">CONDICIÓN DEL SISTEMA</td></tr><tr style="--b:#6B7280;--bg:#F1F2F4"><td class="a"><b>Cámara obstruida</b><span>Un objeto cubre total o parcialmente la cámara.</span></td><td>Retirar la obstrucción</td><td>Supervisión, si persiste</td><td>Obstrucción intencional: reporte para medidas disciplinarias</td><td>—</td></tr><tr style="--b:#6B7280;--bg:#F1F2F4"><td class="a"><b>Conductor no detectado</b><span>El sistema no detecta al operador en la cabina.</span></td><td>Ubicarse frente a la cámara</td><td>Supervisión, si persiste</td><td>—</td><td>—</td></tr></tbody></table>
-<div class="f"><h3>REGLAS GENERALES</h3><div>Comunicar a la Supervisión en <b>2 minutos o menos</b>. Sin respuesta en 5 min: repetir y escalar a Despacho y S1.</div><div>Radio por el <b>Canal 1</b>: nombrar solo el código del equipo, nunca al operador.</div><div><b>2.º evento confirmado</b> en el turno: relevo o descanso mínimo de 30 min con reevaluación. La Declaración (Anexo 2) se toma <b>solo en la conducción con fatiga reiterada</b>; una conducción con fatiga solo lleva pausa activa.</div><div><b>Reincidencia</b>: eventos confirmados en <b>3 o más días distintos</b> de una misma guardia de 14 días → derivación a Salud Ocupacional.</div><div>Cuentan como eventos de fatiga: bostezo moderado y conducción con fatiga, <b>confirmados por la Supervisión</b>.</div><div>En E-Mine cerrar con <b>«Atender»</b> (estado «Atendida») y registrar el resultado: <b>C</b> confirmada, <b>FP</b> falso positivo, <b>NV</b> no verificable.</div></div></div></div></div>
+<div class="f"><h3>REGLAS GENERALES</h3><div>Comunicar a la Supervisión en <b>2 minutos o menos</b>. Sin respuesta en 5 min: repetir y escalar a Despacho y S1.</div><div>Radio por el <b>Canal 1</b>: nombrar solo el código del equipo, nunca al operador.</div><div><b>2.º evento confirmado</b> en el turno: relevo o descanso mínimo de 30 min con reevaluación. La Declaración (Anexo 2) se toma <b>solo en la conducción con fatiga reiterada</b>; una conducción con fatiga solo lleva pausa activa.</div><div><b>Reincidencia</b>: eventos confirmados en <b>3 o más días distintos</b> de una misma guardia de 14 días → derivación a Salud Ocupacional.</div><div>Cuentan como eventos de fatiga: bostezo moderado y conducción con fatiga, <b>confirmados por la Supervisión</b>.</div><div>En E-Mine cerrar con <b>«Atender»</b> (estado «Atendida»).</div></div></div></div></div>
 </section>
 <section class="sec" id="secOperadores">
  <div class="reg">
@@ -805,7 +840,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
    <div class="cam-bar"><label>Día del reporte<input type="date" id="diaFecha"></label><button type="button" class="btn" id="diaAyer">Ayer</button><span id="diaEst" class="cam-est"></span><button type="button" class="btn pri" id="diaGuardar">Guardar datos del día</button></div>
    <div class="dia-in">
     <table class="t dia-t"><thead><tr><th class="l">Dato</th><th>Turno día <span id="diaGD"></span></th><th>Turno noche <span id="diaGN"></span></th><th class="l">De dónde sale</th></tr></thead><tbody>
-     <tr><td class="l">Reportes de fatiga</td><td><input type="number" min="0" id="diaFatD"></td><td><input type="number" min="0" id="diaFatN"></td><td class="l nota">Del registro: eventos de fatiga que van en reporte (sin FP ni NV). Puedes corregirlo.</td></tr>
+     <tr><td class="l">Reportes de fatiga</td><td><input type="number" min="0" id="diaFatD"></td><td><input type="number" min="0" id="diaFatN"></td><td class="l nota">Del registro: eventos de fatiga que van en reporte. Puedes corregirlo.</td></tr>
      <tr><td class="l">Pausas activas de las alertas</td><td><input type="number" min="0" id="diaPauAD"></td><td><input type="number" min="0" id="diaPauAN"></td><td class="l nota">Del registro: alertas con pausa voluntaria u obligatoria.</td></tr>
      <tr><td class="l">Pausas activas según Seguridad</td><td><input type="number" min="0" id="diaPauSD"></td><td><input type="number" min="0" id="diaPauSN"></td><td class="l nota">Manual: las que reporta Seguridad (sin repetir las de alertas).</td></tr>
      <tr class="tot"><td class="l"><b>Total pausas activas</b></td><td><b id="diaPauTD">0</b></td><td><b id="diaPauTN">0</b></td><td class="l nota">Alertas + Seguridad.</td></tr>
@@ -1061,12 +1096,11 @@ function procesar(raw){
   };
   if (c.fecha<0 || c.hora<0 || c.tipo<0) throw new Error('La hoja BD_Alertas no tiene las columnas Fecha, Hora de alerta y Tipo de alerta.');
   const rol = (fg, turno) => { const b = Math.floor((((fg-anchor)%21)+21)%21/7); return turno==='Día' ? 'ACB'[b] : 'BAC'[b]; };
-  const recs = [], fps = [];
+  const recs = [];
   for (let i=1;i<bd.length;i++){
     const r = bd[i]; const f = toSerial(r[c.fecha]), m = toMinutes(r[c.hora]); const tipo = String(r[c.tipo]??'').trim();
     if (f==null || m==null || !tipo) continue;
-    const res = c.res>=0 ? String(r[c.res]??'').trim().toUpperCase() : '';
-    if (res==='FP'){ fps.push({fg: m<420 ? f-1 : f, turno: (m>=420 && m<1140) ? 'Día' : 'Noche', tipo}); continue; } // falso positivo: no se cuenta en reportes (solo se lleva la cuenta aparte)
+    // todas las alertas se consideran confirmadas: ya no se descarta ninguna por resultado de verificación
     if (c.rep>=0 && /^no$/i.test(String(r[c.rep]??'').trim())) continue; // marcada para no ir al reporte
     const turno = (m>=420 && m<1140) ? 'Día' : 'Noche';
     const fg = m<420 ? f-1 : f;
@@ -1076,7 +1110,7 @@ function procesar(raw){
     let oper = reem || (raw.asigFn && raw.asigFn(fg, turno, eq, g)) || asign[eq+'|'+g];
     if (!oper){ const a = c.auto>=0 ? String(r[c.auto]??'').trim() : ''; oper = a && !a.startsWith('⚠') ? a : 'SIN ASIGNAR'; }
     const mc = c.hcom>=0 ? toMinutes(r[c.hcom]) : null;
-    recs.push({ f, m, turno, fg, g, eq, oper, reem: !!reem, tipo, nivel: matriz[tipo] || 'Sin clasificar', fat: FATIGA.includes(tipo) && res!=='NV', res: res || 'C',
+    recs.push({ f, m, turno, fg, g, eq, oper, reem: !!reem, tipo, nivel: matriz[tipo] || 'Sin clasificar', fat: FATIGA.includes(tipo), res: 'C',
       minCom: mc==null ? null : ((mc - m + 1440) % 1440), mres: c.hres>=0 ? toMinutes(r[c.hres]) : null,
       com: (c.com>=0 && r[c.com]) || comunic[tipo] || '', acc: c.acc>=0 ? (r[c.acc]||'') : (acciones[tipo] || ''), obs: c.obs>=0 ? (r[c.obs]||'') : '',
       pausa: c.pausa>=0 ? String(r[c.pausa]??'') : '', seg: c.seg>=0 ? String(r[c.seg]??'') : '', det: c.det>=0 && r[c.det]!==null && r[c.det]!=='' && !isNaN(+r[c.det]) ? +r[c.det] : null,
@@ -1086,7 +1120,7 @@ function procesar(raw){
   recs.sort((a,b)=> a.fg-b.fg || ((a.m-420+1440)%1440) - ((b.m-420+1440)%1440));
   const tipos = [...new Set([...Object.keys(matriz), ...recs.map(r=>r.tipo)])];
   const bloque = (fg, g) => fg - ((((fg - anchor - ({A:0,C:7,B:14}[g]||0)) % 21) + 21) % 21);
-  return { recs, fps, infoOp, matriz, tipos, anchor, rol, bloque, min: recs[0].fg, max: recs[recs.length-1].fg };
+  return { recs, infoOp, matriz, tipos, anchor, rol, bloque, min: recs[0].fg, max: recs[recs.length-1].fg };
 }
 function leerLibro(buf){
   const wb = XLSX.read(buf, {type:'array'});
@@ -1440,7 +1474,7 @@ function presSemanal(fecha){
 
 
 /* ===== Hoja «Eventos de fatiga por fecha y turno» + «Operadores con 2 o más eventos» =====
-   Solo eventos de fatiga: bostezo frecuente y conducción con fatiga (incluye la reiterada); sin FP ni NV. */
+   Solo eventos de fatiga: bostezo frecuente y conducción con fatiga (incluye la reiterada). */
 const EV_FAT = ['Bostezo frecuente','Conducción con fatiga','Conducción con fatiga reiterada'];
 const esEvFat = r => EV_FAT.includes(r.tipo) && r.fat;
 const dMes = f => { const z = dDate(f); return `${z.getUTCDate()}-${MES3[z.getUTCMonth()].replace(/^./,c=>c.toUpperCase())}`; };
@@ -1730,8 +1764,7 @@ function repMensual(fecha){
 /* ================= UI ================= */
 const $ = id => document.getElementById(id);
 /* ================= Indicadores y análisis (hoja adicional de cada reporte) =================
-   Usa las mismas alertas del reporte elegido (mismos filtros de tipo, fecha, turno y guardia).
-   Los falsos positivos no entran en los reportes: aquí solo se cuentan aparte para el indicador C / NV / FP. */
+   Usa las mismas alertas del reporte elegido (mismos filtros de tipo, fecha, turno y guardia). */
 function periodoActual(){
   const D = S.data, t = S.tipo; let ini, fin, f = r=>true, nombre;
   if (t==='semanal'||t==='semanalbj'){ ini = weekStart(S.fecha); fin = ini+6; nombre = 'semana'; }
@@ -1741,9 +1774,8 @@ function periodoActual(){
   else if (t==='rango'){ ini = S.desde; fin = S.hasta; nombre = 'periodo'; }
   else { ini = fin = S.fecha; const tu = t==='dia'?'Día':t==='noche'?'Noche':null; f = r => !tu || r.turno===tu; nombre = t==='guardia' ? 'día' : 'turno'; }
   const en = (a, b) => D.recs.filter(r=>r.fg>=a && r.fg<=b && f(r));
-  const fps = (a, b) => (S.full && S.full.fps || []).filter(x=>x.fg>=a && x.fg<=b && !S.excl.has(x.tipo) && f(Object.assign({}, x, {g: D.rol(x.fg, x.turno)})) && (t!=='operador'));
   const art = /^(semana|guardia)/.test(nombre) ? 'la' : 'el';
-  return {ini, fin, d: en(ini, fin), en, fps, nombre, art, filtro: f};
+  return {ini, fin, d: en(ini, fin), en, nombre, art, filtro: f};
 }
 const mediana = a => { if (!a.length) return null; const s = a.slice().sort((x,y)=>x-y), m = Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
 const pctTxt = (a, b) => b ? Math.round(a/b*100)+'%' : '—';
@@ -1761,20 +1793,20 @@ function pendientesPeriodo(d, ini, fin){
 function anaHoja(){
   if (S.tipo==='semanalbj') return '';
   const P = S.vista==='pres', W = P ? 1500 : 1120, per = periodoActual(), d = per.d, dias = per.fin - per.ini + 1;
-  const fp = per.fps(per.ini, per.fin), prev = per.en(per.ini - dias, per.ini - 1);
-  const k = kpis(d), cs = comStats(d), C = count(d,r=>r.res!=='NV'), NV = count(d,r=>r.res==='NV'), pe = pendientesPeriodo(d, per.ini, per.fin);
+  const prev = per.en(per.ini - dias, per.ini - 1);
+  const k = kpis(d), cs = comStats(d), pe = pendientesPeriodo(d, per.ini, per.fin);
   const hayPrev = per.ini - dias >= S.data.min; // el periodo anterior está dentro de los datos cargados
   const dif = hayPrev ? d.length - prev.length : 0;
   const tile = (l, v, s, c='') => `<div class="an-k ${c}"><span>${l}</span><b>${v}</b><i>${s}</i></div>`;
   const tiles = tile('Alertas en el reporte', d.length, S.tipo==='operador' ? `${k.eqs} equipo(s)` : (!hayPrev ? `sin datos d${per.art} ${per.nombre} anterior para comparar` : `${dif>0?'▲ ':dif<0?'▼ ':''}${dif===0?'igual que':Math.abs(dif)+(dif>0?' más que':' menos que')} ${per.art} ${per.nombre} anterior (${prev.length})`), dif>0?'up':dif<0?'dn':'')
-    + tile('Confirmadas (C)', C, `${pctTxt(C, d.length)} del reporte`)
-    + tile('No verificables (NV)', NV, `${pctTxt(NV, d.length)} del reporte`)
-    + tile('Falsos positivos (FP)', S.tipo==='operador' ? '—' : fp.length, 'registrados, no cuentan en el reporte', 'gris')
+    + tile('Nivel crítico', count(d,r=>r.nivel==='Crítico'), `${pctTxt(count(d,r=>r.nivel==='Crítico'), d.length)} del reporte`)
+    + tile('Equipos involucrados', k.eqs, `${k.ops} operador(es) con alertas`)
+    + tile('Días con alertas', new Set(d.map(r=>r.fg)).size, `de ${dias} día(s) del periodo`)
     + tile('Comunicadas ≤ 2 min', pctTxt(cs.ok2, cs.n), cs.n ? `${cs.ok2} de las ${cs.n} alertas con hora de comunicación` : 'ninguna alerta tiene hora de comunicación')
     + tile('Tiempo de comunicación', minTxt(cs.prom), `promedio · mediana ${minTxt(cs.med)}`)
-    + tile('Eventos de fatiga', k.fat, `${count(d,r=>r.nivel==='Crítico')} alertas críticas`)
+    + tile('Eventos de fatiga', k.fat, `${pctTxt(k.fat, d.length)} del reporte`)
     + tile('Seguimientos pendientes', pe.actas.length + pe.reinc.length, `${pe.actas.length} declaración(es) · ${pe.reinc.length} reincidente(s) sin seguimiento`, pe.actas.length + pe.reinc.length ? 'up' : 'dn');
-  if (!d.length && !fp.length) return `<section class="sheet${P?' pres':''} an">${head('INDICADORES Y ANÁLISIS', subPeriodo(per), headMeta('<span>Indicadores del reporte</span>', 0))}<div class="an-kpis">${tiles}</div><div class="empty">No hay alertas en el periodo para analizar.</div></section>`;
+  if (!d.length) return `<section class="sheet${P?' pres':''} an">${head('INDICADORES Y ANÁLISIS', subPeriodo(per), headMeta('<span>Indicadores del reporte</span>', 0))}<div class="an-kpis">${tiles}</div><div class="empty">No hay alertas en el periodo para analizar.</div></section>`;
   // evolución temporal: por día (hasta 31 días) o por semana
   let evo = '';
   if (dias > 1){
@@ -1795,12 +1827,8 @@ function anaHoja(){
     <tr><td class="l">Comunicadas ≤ 2 min</td><td>${tr[0].ok}</td><td>${tr[1].ok}</td></tr>
     <tr><td class="l">Mediana de comunicación</td><td>${tr[0].med}</td><td>${tr[1].med}</td></tr>
     <tr><td class="l">Guardias</td><td>${tr[0].g||'—'}</td><td>${tr[1].g||'—'}</td></tr></tbody></table></div>`;
-  // resultado de la verificación
-  const tot3 = C + NV + (S.tipo==='operador' ? 0 : fp.length);
-  const seg3 = [['Confirmadas (C)', C, '#1F3E9C'], ['No verificables (NV)', NV, '#F0A04B'], ['Falsos positivos (FP)', S.tipo==='operador' ? 0 : fp.length, '#A5ADBA']];
-  const boxRes = `<div class="box"><h3>Resultado de la verificación</h3><div class="sub">Sobre ${tot3} alertas registradas en el periodo (incluye las FP, que no cuentan en el reporte)</div>
-    <div class="an-stack">${seg3.filter(x=>x[1]).map(([n,v,c])=>`<span style="flex:${v};background:${c}" title="${n}: ${v}">${v/tot3>=0.08?pctTxt(v,tot3):''}</span>`).join('')}</div>
-    ${legendHTML(seg3.map(([n,v,c])=>[`${n}: ${v}`, c]))}</div>`;
+  // distribución por nivel de riesgo (matriz)
+  const boxRes = `<div class="box"><h3>Distribución por nivel de riesgo</h3><div class="sub">Según la matriz de respuesta</div>${hBars(NIVELES.map(v=>({label:v, segs:[{n:v, c:NIV_COL[v], v:count(d,r=>r.nivel===v)}], note: pctTxt(count(d,r=>r.nivel===v), d.length)})).filter(x=>x.segs[0].v), {W: P?470:520, rowH:22})}</div>`;
   // tiempo de comunicación por tramos
   const tramos = [['≤ 2 min', v=>v<=2, '#2E7D32'], ['3 a 5 min', v=>v>2&&v<=5, '#F0A04B'], ['6 a 10 min', v=>v>5&&v<=10, '#E07B39'], ['Más de 10 min', v=>v>10, '#D64545']];
   const tc = d.filter(r=>r.minCom!=null);
@@ -1819,7 +1847,7 @@ function anaHoja(){
   if (eqs.length && S.tipo!=='operador'){ const top = eqs[0].segs.reduce((x,s)=>x+s.v,0); if (top>1) con.push(`El equipo con más alertas fue <b>${esc(eqs[0].label)}</b> (${top}).`); }
   if (cs.n) con.push(`El <b>${pctTxt(cs.ok2, cs.n)}</b> de las alertas con hora de comunicación se comunicó en 2 minutos o menos (mediana ${minTxt(cs.med)}).${cs.sin?` ${cs.sin} alerta(s) no tienen hora de comunicación registrada.`:''}`);
   else if (d.length) con.push('Ninguna alerta del periodo tiene hora de comunicación registrada, por eso no se calcula el tiempo de comunicación.');
-  if (S.tipo!=='operador' && tot3) con.push(`De ${tot3} alertas verificadas, ${fp.length} fueron falso positivo (${pctTxt(fp.length, tot3)}) y ${NV} no verificables.`);
+  { const cr = count(d,r=>r.nivel==='Crítico'); if (d.length) con.push(`Las alertas de nivel crítico fueron <b>${cr}</b> (${pctTxt(cr, d.length)}) y los eventos de fatiga <b>${k.fat}</b> (${pctTxt(k.fat, d.length)}).`); }
   if (pe.actas.length || pe.reinc.length) con.push(`Quedan <b>${pe.actas.length + pe.reinc.length}</b> seguimiento(s) pendiente(s).`);
   const boxCon = `<div class="box an-con"><h3>Conclusiones</h3><div class="sub">Calculadas solo con los datos registrados en el periodo</div><ul>${con.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   const sp = (h, c) => h.replace('<div class="box', `<div class="box ${c}`);
@@ -2046,9 +2074,9 @@ $('htmlBtn').addEventListener('click', ()=>{
 });
 $('csvBtn').addEventListener('click', ()=>{
   const d = periodoActual().d; // mismas alertas del reporte (antes este filtro estaba repetido aquí)
-  const H=['Fecha guardia','Fecha','Hora','Turno','Guardia','Equipo','Operador','Tipo de alerta','Nivel','Evento fatiga','Comunicado a','Min a comunicar','Pausa activa','Acción adoptada','Observaciones','Resultado','Declaración de fatiga'];
+  const H=['Fecha guardia','Fecha','Hora','Turno','Guardia','Equipo','Operador','Tipo de alerta','Nivel','Evento fatiga','Comunicado a','Min a comunicar','Pausa activa','Acción adoptada','Observaciones','Declaración de fatiga'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[H.join(';'), ...d.map(r=>[fmt(r.fg),fmt(r.f),hhmm(r.m),r.turno,r.g,r.eq,r.oper,r.tipo,r.nivel,r.fat?'Sí':'No',r.com,r.minCom??'',r.pausa,r.acc,r.obs,r.res||'C',tieneDecl(r.acta,r.acc,r.evid)?'Sí':''].map(q).join(';'))];
+  const lines=[H.join(';'), ...d.map(r=>[fmt(r.fg),fmt(r.f),hhmm(r.m),r.turno,r.g,r.eq,r.oper,r.tipo,r.nivel,r.fat?'Sí':'No',r.com,r.minCom??'',r.pausa,r.acc,r.obs,tieneDecl(r.acta,r.acc,r.evid)?'Sí':''].map(q).join(';'))];
   guardar(nombreArchivo('csv'), '﻿'+lines.join('\r\n'));
 });
 
@@ -2876,7 +2904,7 @@ function diaDesdeBase(rows, correo){
     const t = /noche/i.test(o['Turno']) ? 'Noche' : 'Día'; DIA.filas.set(diaKey(f,t), Object.assign(o, {f, t})); });
 }
 const diaNum = v => { const n = parseFloat(String(v??'').replace(',','.')); return isNaN(n) ? null : n; };
-/* lo que sale solo del registro de alertas (solo las que van en reporte; sin FP) */
+/* lo que sale solo del registro de alertas (solo las que van en reporte) */
 function diaAuto(f, t){
   const D = REG.base || S.data; const rs = D ? D.recs.filter(r=>r.fg===f && r.turno===t) : [];
   const pausa = r => /voluntaria|obligatoria/i.test(r.pausa||'') || /pausa activa/i.test(r.acc||'');
@@ -3185,8 +3213,8 @@ function shellEstado(){
   else { $('abSync').className = 'abpill'+(ok?'':' err'); $('abSync').textContent = ok ? 'Conectando…' : 'Sin conexión'; }
   if (REG.ses && REG.ses.nombre){ const p = REG.ses.nombre.trim().split(/\s+/); $('uAv').textContent = ((p[0]||'')[0]||'') + ((p.length>2 ? p[p.length-2] : p[1]||'')[0]||''); }
 }
-function shellCargado(){ SHELL.sync = new Date(); shellEstado(); if (!location.hash || location.hash==='#') dashPintar(); }
-function shellPend(n){ const b = $('navPend'); if (!b) return; b.textContent = n; b.classList.toggle('hidden', !n); }
+function shellCargado(){ SHELL.sync = new Date(); shellEstado(); if (document.body.classList.contains('rol-lectura') && REG.tab==='nueva') regTab('lista'); if (!location.hash || location.hash==='#') dashPintar(); }
+function shellPend(n){ ['navPend','rtabPend'].forEach(id=>{ const b = $(id); if (b){ b.textContent = n; b.classList.toggle('hidden', !n); } }); }
 $('sbAbrir').addEventListener('click', ()=>document.body.classList.add('menu-ab'));
 $('mMas').addEventListener('click', ()=>document.body.classList.add('menu-ab'));
 $('sbFondo').addEventListener('click', ()=>document.body.classList.remove('menu-ab'));
@@ -3222,16 +3250,16 @@ function dashPintar(){
   $('dbSrc').classList.toggle('hidden', src==='nube'); $('dbSrc').textContent = src==='ejemplo' ? 'Datos de ejemplo: inicia sesión para ver la base' : 'Datos del Excel cargado en Reportes';
   const cnt = (a,f)=>{ const o = new Map(); a.forEach(r=>{ const k = f(r); o.set(k,(o.get(k)||0)+1); }); return [...o].sort((x,y)=>y[1]-x[1]); };
   const n = w.length, crit = w.filter(r=>r.nivel==='Crítico').length, fat = w.filter(r=>r.fat), decl = w.filter(r=>tieneDecl(r.acta, r.acc, r.evid)).length;
-  const conf = w.filter(r=>r.res!=='NV').length, cs = comStats(w), pi = dashPend(D), npend = pi.pend.length + pi.reinc.length;
+  const neq = new Set(w.map(r=>r.eq).filter(Boolean)).size, nop = new Set(w.map(r=>r.oper).filter(x=>x && x!=='SIN ASIGNAR')).size, cs = comStats(w), pi = dashPend(D), npend = pi.pend.length + pi.reinc.length;
   const hayPrev = recs.length && ini-7 >= Math.min(...recs.map(r=>r.fg)), dif = n - prev.length, pct = prev.length ? Math.round(Math.abs(dif)/prev.length*100) : null;
   const gs = cnt(w, r=>r.g).filter(x=>x[0]);
   const gTop = gs.length ? gs.filter(x=>x[1]===gs[0][1]).map(x=>x[0]).join(' y ') : '–';
   const k = (c, l, v, sub, cls='', href='#reportes') => `<a class="dcard dk ${c}" href="${href}"${href==='#reportes'?' data-k="1"':''}><div class="l">${l}</div><div class="v">${v}</div><div class="s ${cls}">${sub}</div></a>`;
   $('dbKpis').innerHTML =
     k('', 'Total de alertas', n, !hayPrev ? 'sin datos de la semana anterior' : prev.length || n ? (dif===0 ? `Igual que la semana anterior (${prev.length})` : `${dif>0?'▲':'▼'} ${pct!=null ? pct+'%' : Math.abs(dif)} vs semana anterior (${prev.length})`) : 'Sin alertas', hayPrev && dif>0 ? 'up' : hayPrev && dif<0 ? 'dn' : '')
-   + k('ok', 'Alertas confirmadas', conf, n ? `${pctTxt(conf, n)} · ${n-conf} no verificable(s)` : '—')
+   + k('', 'Equipos involucrados', neq, n ? `${nop} operador(es) con alertas` : '—')
    + k('', 'Comunicadas ≤ 2 min', pctTxt(cs.ok2, cs.n), cs.n ? `${cs.ok2} de ${cs.n} con hora · mediana ${minTxt(cs.med)}` : 'sin horas de comunicación')
-   + k(npend ? 'c' : 'ok', 'Seguimientos pendientes', npend, `${pi.pend.length} declaración(es) · ${pi.reinc.length} reincidente(s)`, npend ? 'up' : 'dn', '#registro')
+   + k(npend ? 'c' : 'ok', 'Seguimientos pendientes', npend, `${pi.pend.length} declaración(es) · ${pi.reinc.length} reincidente(s)`, npend ? 'up' : 'dn', '#registro" data-rtab="pend')
    + k('c', 'Nivel crítico', crit, n ? pctTxt(crit, n)+' del total' : '—')
    + k('f', 'Eventos de fatiga', fat.length, 'Bostezo frecuente y conducción con fatiga')
    + k('d', 'Declaraciones de fatiga', decl, 'con declaración registrada')
@@ -3259,7 +3287,7 @@ function dashPintar(){
   const hm = v => { const m = toMinutes(v); return m==null ? String(v||'') : hhmm(m); };
   const pl = pi.pend.slice(0,5).map(x=>`<li><b>${x.f!=null?fmtS(x.f):''} ${esc(hm(x.h))} · ${esc(x.eq||'')}</b> — ${[!x.resp?'sin responsable':'', x.acta!=='Recibida'?'acta '+(x.acta||'pendiente').toLowerCase():'', x.rev!=='Sí'?'sin revisar':''].filter(Boolean).join(' · ')}</li>`)
     .concat(pi.reinc.slice(0,3).map(o=>`<li><b>${esc(o.op)}</b> — reincidente (${o.dias} días con evento), sin seguimiento con SSOMA</li>`));
-  $('dbPend').innerHTML = `<div class="dch"><h3>Pendientes<small>declaraciones y reincidentes</small></h3><a class="lnk" href="#registro">Ver en Registro →</a></div>` + (pl.length ? `<ul class="dlist">${pl.join('')}</ul>${npend > pl.length ? `<div class="dnota" style="margin-top:6px">… y ${npend - pl.length} más.</div>` : ''}` : '<div class="dvac">Sin seguimientos pendientes.</div>');
+  $('dbPend').innerHTML = `<div class="dch"><h3>Pendientes<small>declaraciones y reincidentes</small></h3><a class="lnk" href="#registro" data-rtab="pend">Ver en Registro →</a></div>` + (pl.length ? `<ul class="dlist">${pl.join('')}</ul>${npend > pl.length ? `<div class="dnota" style="margin-top:6px">… y ${npend - pl.length} más.</div>` : ''}` : '<div class="dvac">Sin seguimientos pendientes.</div>');
   // actividad reciente: últimas alertas registradas en la base (o del periodo si no hay base)
   let act = '';
   if (src==='nube' && REG.bd && REG.bd.length > 1){
@@ -3398,17 +3426,81 @@ function regLeerForm(){
     'Evidencia del acta (enlace)': v('rEvid'), 'Acta revisada (Sí/No)': $('rReit').classList.contains('hidden') ? '' : v('rActaRev'), 'Observación del acta': v('rActaObs')
   };
 }
+/* ===== Registro: pestañas, ayudas de llenado y alertas del turno ===== */
+REG.tab = 'nueva';
+function regTab(t){
+  REG.tab = t; $('regWrap').dataset.tab = t;
+  document.querySelectorAll('#regWrap .rtabs [data-rtab]').forEach(b=>b.setAttribute('aria-selected', b.dataset.rtab===t));
+}
+const horaAhora = () => { const d = new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); };
+// «5», «05», «dt5» o «DT 005» → DT-005
+function regNormEq(){ const v = $('rEquipo').value.trim(), m = v.match(/^(?:dt)?[\s-]*0*(\d{1,3})$/i); if (m && +m[1]>0){ const n = 'DT-'+String(+m[1]).padStart(3,'0'); if (n!==v){ $('rEquipo').value = n; } } }
+const REG_CHIPS_DEF = ['Bostezo','Bostezo frecuente','Conducción con fatiga','Uso de celular','Distracción'];
+function regChips(){
+  const key = REG.bd.length + '|' + $('rTipo').value;
+  if (REG._chips !== key){
+    REG._chips = key;
+    let top = REG._chipsTop;
+    if (!top || REG._chipsN !== REG.bd.length){
+      const ci = findCol(REG.bd[0]||[], 'Tipo de alerta'), c = new Map();
+      if (ci>=0) REG.bd.slice(1).forEach(r=>{ const t = String(r[ci]||'').trim(); if (MATRIZ_DEF[t]) c.set(t,(c.get(t)||0)+1); });
+      top = [...c].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,6);
+      REG_CHIPS_DEF.forEach(t=>{ if (top.length<5 && !top.includes(t) && MATRIZ_DEF[t]) top.push(t); });
+      REG._chipsTop = top; REG._chipsN = REG.bd.length;
+    }
+    const sel = $('rTipo').value;
+    $('rChips').innerHTML = top.map(t=>`<button type="button" class="rchip" data-tipo="${esc(t)}" aria-pressed="${t===sel}"><i style="background:${NIV_COL[MATRIZ_DEF[t]]||'#A5ADBA'}"></i>${esc(t)}</button>`).join('');
+  }
+}
+function regAyudas(){
+  const f = toSerial($('rFecha').value), m = toMinutes($('rHora').value), eq = $('rEquipo').value.trim().toUpperCase();
+  // operador según la asignación
+  let oper = '—';
+  if (f!=null && m!=null && /^DT-\d{3}$/.test(eq)){ const D = REG.base || (REG.base = regBase()), turno = (m>=420 && m<1140) ? 'Día' : 'Noche', fg = m<420 ? f-1 : f, g = D.rol(fg, turno);
+    oper = regAsign(eq, g, fg, turno) || 'SIN ASIGNAR';
+    $('rTurnoInfo').textContent = `Turno ${turno.toLowerCase()} · Guardia ${g} · ${fmtS(fg)}`; $('rTurnoInfo').classList.remove('hidden');
+  } else $('rTurnoInfo').classList.add('hidden');
+  $('rOperVer').textContent = $('rReem').value.trim() ? $('rReem').value.trim() + ' (reemplazo)' : oper; $('rOperVer').title = oper==='SIN ASIGNAR' ? 'Sin operador asignado: revisa la hoja Operadores' : $('rOperVer').textContent;
+  if ($('rReem').value.trim()) $('rReemW').classList.remove('hidden');
+  // tiempo de comunicación (regla: 2 minutos o menos)
+  const mc = toMinutes($('rHcom').value), ind = $('rComInd');
+  if (m!=null && mc!=null){ const d = (mc - m + 1440) % 1440; ind.className = 'pill ' + (d<=2 ? 'ok' : 'warn'); ind.textContent = d<=2 ? `Comunicada en ${d} min ✓` : `Comunicada en ${d} min · la regla es 2 min o menos`; }
+  else { ind.className = ''; ind.textContent = ''; }
+  regChips();
+}
+// alerta repetida: mismo equipo y tipo, misma fecha, con 5 minutos o menos de diferencia
+function regDuplicada(R){
+  const H = REG.bd[0]||[], ci = n => findCol(H, n), f = toSerial(R['Fecha (calendario)']), m = toMinutes(R['Hora de alerta']);
+  if (f==null || m==null) return null;
+  return REG.bd.slice(1).find(r=>String(r[ci('ID')])!==String(REG.editId||'') && toSerial(r[ci('Fecha')])===f && String(r[ci('Equipo')]||'').trim().toUpperCase()===String(R['Equipo']).toUpperCase()
+    && String(r[ci('Tipo de alerta')]||'').trim()===R['Tipo de alerta (E-Mine)'] && Math.abs((toMinutes(r[ci('Hora de alerta')])??-99) - m) <= 5) || null;
+}
+// alertas del turno que se está registrando (o del turno actual)
+function regTurnoPintar(){
+  if (!$('regTurnoTab')) return;
+  const f = toSerial($('rFecha').value), m = toMinutes($('rHora').value);
+  let fg, turno; if (f!=null && m!=null){ turno = (m>=420 && m<1140) ? 'Día' : 'Noche'; fg = m<420 ? f-1 : f; } else { const a = camTurnoActual(); fg = a.f; turno = a.t; }
+  const key = fg+'|'+turno+'|'+REG.bd.length+'|'+(REG._ver||0); if (REG._turnoKey === key) return; REG._turnoKey = key;
+  const it = REG.bd.length>1 ? regItems().filter(x=>x.fg===fg && x.turno===turno).sort((a,b)=>((b.m-420+1440)%1440)-((a.m-420+1440)%1440)) : [];
+  $('regTurnoTit').textContent = `· ${fmtS(fg)} · turno ${turno.toLowerCase()} · ${it.length} alerta${it.length===1?'':'s'}`;
+  $('regTurnoTab').innerHTML = it.length ? `<table class="dtab rtt"><tr><th>Hora</th><th>Equipo</th><th>Operador</th><th>Tipo</th><th>Nivel</th><th class="hm">Acción</th><th></th></tr>${it.slice(0,12).map(x=>`<tr><td><b>${hhmm(x.m)}</b></td><td>${esc(x.eq)}</td><td>${esc(x.oper)}</td><td>${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td class="hm">${esc(x.acc||'')}</td><td><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button></td></tr>`).join('')}</table>${it.length>12?`<div class="reg-msg" style="margin-top:6px">… y ${it.length-12} más en «Alertas registradas».</div>`:''}`
+    : '<div class="reg-msg">Todavía no hay alertas registradas en este turno.</div>';
+}
+document.addEventListener('click', e=>{
+  const t = e.target.closest('[data-rtab]'); if (t && $('regWrap')) regTab(t.dataset.rtab);
+});
 function regCalc(){
+  try { regAyudas(); regTurnoPintar(); } catch(e){ console.error(e); }
   const R = regLeerForm(), box = $('regCalcBody');
   const f = toSerial(R['Fecha (calendario)']), m = toMinutes(R['Hora de alerta']), eq = R['Equipo'], tipo = R['Tipo de alerta (E-Mine)'];
   if (f==null || m==null || !eq || !tipo){ box.className='reg-msg'; box.textContent='Completa fecha, hora, equipo y tipo.'; return null; }
   const D = REG.base || (REG.base = regBase());
   const turno = (m>=420 && m<1140) ? 'Día' : 'Noche', fg = m<420 ? f-1 : f, g = D.rol(fg, turno);
   const oper = R['Operador reemplazo'] || regAsign(String(eq).toUpperCase(), g, fg, turno) || 'SIN ASIGNAR (revisa la hoja Operadores)';
-  const nivel = MATRIZ_DEF[tipo] || '', res = R['Resultado (C / FP / NV)'];
+  const nivel = MATRIZ_DEF[tipo] || '';
   const lst = (SAMPLE.listas||[]).find(r=>r && r[7]===tipo); const com = lst ? lst[9] : '';
-  const fat = FATIGA.includes(tipo) && res==='C' && R['En reporte (Sí/No)']!=='No';
-  const prev = D.recs.filter(x => x.oper===oper && x.fat && x.res!=='NV');
+  const fat = FATIGA.includes(tipo) && R['En reporte (Sí/No)']!=='No';
+  const prev = D.recs.filter(x => x.oper===oper && x.fat);
   const enTurno = prev.filter(x => x.fg===fg && x.turno===turno).length + (fat?1:0);
   const b = D.bloque(fg, g);
   const dias = new Set(prev.filter(x=>x.fg>=b && x.fg<=b+13).map(x=>x.fg).concat(fat?[fg]:[])).size;
@@ -3420,11 +3512,10 @@ function regCalc(){
   $('rReit').classList.toggle('hidden', !reit);
   if (CTRL_INTERNO.includes(tipo)) html += `<div class="aviso r"><b>Primero O1 / SSOMA, después Beijing.</b> Comunica este evento al O1 y a SSOMA y registra la hora de comunicación. Recién después publícalo en el grupo con Beijing.</div>`;
   if (R['En reporte (Sí/No)']==='No') html += `<div class="aviso a">Esta alerta queda guardada en la base pero <b>no se cuenta en los reportes</b> ni para el 2.º evento o la reincidencia. Anota el motivo en Observaciones.</div>`;
-  if (res==='FP') html += `<div class="aviso v">Falso positivo: se guarda en la base pero no cuenta en los reportes. Solo marca FP si el video demuestra que el evento no ocurrió.</div>`;
-  if (res==='NV') html += `<div class="aviso a">No verificable: comunícalo igual, sin descartarlo. No cuenta para el 2.º evento ni para la reincidencia.</div>`;
   if (fat && enTurno>=2) html += `<div class="aviso r"><b>Segundo evento confirmado del operador en el turno.</b> Detención inmediata e informar a la Supervisión: relevo, o equipo detenido y descanso mínimo de 30 min con reevaluación.${tipo==='Conducción con fatiga reiterada'?' Tomar la Declaración de fatiga (Anexo 2).':tipo==='Conducción con fatiga'?' Si es la 2.ª conducción con fatiga del operador, regístrala como «Conducción con fatiga reiterada»: solo esa lleva Declaración (Anexo 2).':' No lleva Declaración (Anexo 2): solo se toma en la conducción con fatiga reiterada.'}</div>`;
   else if (fat) html += `<div class="aviso a">Primer evento: estacionar en zona segura, pausa activa obligatoria de 5 a 10 min. No lleva Declaración (Anexo 2).</div>`;
   if (fat && dias>=3) html += `<div class="aviso r"><b>Reincidencia:</b> eventos de fatiga en ${dias} días distintos de esta guardia. Informar a la Supervisión para su derivación a Salud Ocupacional.</div>`;
+  { const dup = regDuplicada(R); if (dup){ const H = REG.bd[0]; html += `<div class="aviso r"><b>¿Alerta repetida?</b> Ya hay una alerta igual: ${esc(R['Equipo'])} · ${esc(tipo)} · ${hhmm(toMinutes(dup[findCol(H,'Hora de alerta')]))}. Si es la misma, edita esa en vez de guardar otra.</div>`; } }
   box.className=''; box.innerHTML = html;
   return {fg, turno};
 }
@@ -3433,9 +3524,9 @@ function regLimpiar(){
   ['rHora','rEquipo','rReem','rHcom','rHres','rAcc','rObs','rDet'].forEach(id=>$(id).value='');
   ['rPausa','rTipo'].forEach(id=>$(id).value=''); $('rRes').value='C'; $('rRep').value='Sí'; ['rResp','rSegR','rEvid','rActaObs'].forEach(id=>$(id).value=''); $('rDecl').checked = false; $('rEvid').dispatchEvent(new Event('input')); $('rActa').value='Pendiente'; $('rActaRev').value='No';
   if (!$('rFecha').value) $('rFecha').value = new Date(Date.now()-5*3600e3).toISOString().slice(0,10);
-  $('rAsis').value = REG.asis||''; regCalc();
+  $('rAsis').value = REG.asis||''; $('rReemW').classList.add('hidden'); $('rMas').open = false; regCalc();
 }
-REG.colf = {turno:'', g:'', eq:'', oper:'', tipo:'', nivel:'', res:'', decl:'', rep:''};
+REG.colf = {turno:'', g:'', eq:'', oper:'', tipo:'', nivel:'', decl:'', rep:''};
 /* orden por columna y páginas de la tabla de alertas registradas (solo cambia lo que se ve, no los datos) */
 REG.sort = {k:'f', dir:1}; REG.pag = {n:50, p:0, sig:''};
 function regOrdenPagina(items, filtros){
@@ -3485,32 +3576,33 @@ function regTabla(){
   const porFecha = all.filter(x => (a==null || x.fg>=a) && (b==null || x.fg<=b) && (!fT || x.turno===fT));
   const like = (v, q) => !q || norm(v).includes(norm(q));
   const items = porFecha.filter(x => (!F.turno || x.turno===F.turno) && (!F.g || x.g===F.g) && like(x.eq, F.eq) && like(x.oper, F.oper)
-      && (!F.tipo || x.tipo===F.tipo) && (!F.nivel || x.nivel===F.nivel) && (!F.res || x.res===F.res) && (!F.rep || x.rep===F.rep) && (!F.decl || (()=>{ const t = tieneDecl(x.acta, x.acc, x.evid), a = /^https?:/i.test(x.evid||''); return F.decl==='Con declaración' ? t : F.decl==='Sin declaración' ? !t : F.decl==='Con archivo' ? a : (t && !a); })()))
+      && (!F.tipo || x.tipo===F.tipo) && (!F.nivel || x.nivel===F.nivel) && (!F.rep || x.rep===F.rep) && (!F.decl || (()=>{ const t = tieneDecl(x.acta, x.acc, x.evid), a = /^https?:/i.test(x.evid||''); return F.decl==='Con declaración' ? t : F.decl==='Sin declaración' ? !t : F.decl==='Con archivo' ? a : (t && !a); })()))
     .sort((p,q)=> p.fg-q.fg || ((p.m-420+1440)%1440)-((q.m-420+1440)%1440));
   // resumen: cantidad y reparto por nivel (clic para filtrar)
-  const dias = new Set(items.map(x=>x.fg)).size, val = items.filter(x=>x.res!=='FP');
+  const dias = new Set(items.map(x=>x.fg)).size, val = items;
   const rango = a!=null && b!=null ? (a===b ? fmtS(a) : `del ${fmtS(a)} al ${fmtY(b)}`) : 'todas las fechas';
   const niv = ['Crítico','Moderado','Leve','Conducta insegura','Condición del sistema'].map(n=>[n, val.filter(x=>x.nivel===n).length]).filter(x=>x[1] || F.nivel===x[0]);
   $('fResumen').innerHTML = `<span><b style="font-family:var(--font-display);font-size:18px">${items.length}</b> alerta${items.length===1?'':'s'} · ${rango}${fT?` · turno ${fT.toLowerCase()}`:''} · ${dias} día${dias===1?'':'s'} con alertas${items.length!==porFecha.length?` <span class="reg-msg">(de ${porFecha.length} en esas fechas)</span>`:''}</span>`
     + niv.map(([n,c])=>`<button type="button" class="rc" data-niv="${esc(n)}" aria-pressed="${F.nivel===n}"><b>${c}</b>${esc(n)}</button>`).join('')
-    + `<span class="reg-msg">· ${val.filter(x=>FATIGA.includes(x.tipo)&&x.res!=='NV').length} de fatiga · ${items.filter(x=>x.rep==='No').length} fuera de reporte · ${items.filter(x=>x.res==='FP').length} FP · ${items.filter(x=>tieneDecl(x.acta, x.acc, x.evid)).length} con declaración</span>`;
+    + `<span class="reg-msg">· ${val.filter(x=>FATIGA.includes(x.tipo)).length} de fatiga · ${items.filter(x=>x.rep==='No').length} fuera de reporte · ${items.filter(x=>tieneDecl(x.acta, x.acc, x.evid)).length} con declaración</span>`;
   $('fCuenta') && ($('fCuenta').textContent = `${items.length} alertas`);
   // opciones de los filtros de columna (según las fechas elegidas)
   const opts = (arr, cur) => `<option value="">Todos</option>` + [...new Set(arr.concat(cur?[cur]:[]))].filter(Boolean).sort().map(v=>`<option${v===cur?' selected':''}>${esc(v)}</option>`).join('');
   if (!$('regTablaT')){
-    $('regTabla').innerHTML = `<table class="t" id="regTablaT"><thead><tr class="so-h"><th data-sort="f">Fecha</th><th data-sort="f">Hora</th><th data-sort="turno">Turno</th><th data-sort="g">Guardia</th><th data-sort="eq">Equipo</th><th class="l" data-sort="oper">Operador</th><th class="l" data-sort="tipo">Tipo</th><th data-sort="nivel">Nivel</th><th data-sort="res">Res.</th><th data-sort="decl">Declaración</th><th class="l">Acción adoptada</th><th data-sort="rep">En reporte</th><th></th></tr>
-      <tr class="cf"><th></th><th></th><th data-lab="Turno"><select data-cf="turno"></select></th><th data-lab="Guardia"><select data-cf="g"></select></th><th data-lab="Equipo"><input data-cf="eq" placeholder="DT-…"></th><th data-lab="Operador"><input data-cf="oper" placeholder="Buscar"></th><th data-lab="Tipo"><select data-cf="tipo"></select></th><th data-lab="Nivel"><select data-cf="nivel"></select></th><th data-lab="Resultado"><select data-cf="res"></select></th><th data-lab="Declaración"><select data-cf="decl"></select></th><th></th><th data-lab="En reporte"><select data-cf="rep"></select></th><th></th></tr></thead><tbody></tbody></table><div class="reg-msg hidden" id="regTablaVacia" style="padding:10px">No hay alertas para estos filtros.</div><div class="pager" id="regPager"></div>`;
+    $('regTabla').innerHTML = `<table class="t" id="regTablaT"><thead><tr class="so-h"><th data-sort="f">Fecha</th><th data-sort="f">Hora</th><th data-sort="turno">Turno</th><th data-sort="g">Guardia</th><th data-sort="eq">Equipo</th><th class="l" data-sort="oper">Operador</th><th class="l" data-sort="tipo">Tipo</th><th data-sort="nivel">Nivel</th><th data-sort="decl">Declaración</th><th class="l">Acción adoptada</th><th data-sort="rep">En reporte</th><th></th></tr>
+      <tr class="cf"><th></th><th></th><th data-lab="Turno"><select data-cf="turno"></select></th><th data-lab="Guardia"><select data-cf="g"></select></th><th data-lab="Equipo"><input data-cf="eq" placeholder="DT-…"></th><th data-lab="Operador"><input data-cf="oper" placeholder="Buscar"></th><th data-lab="Tipo"><select data-cf="tipo"></select></th><th data-lab="Nivel"><select data-cf="nivel"></select></th><th data-lab="Declaración"><select data-cf="decl"></select></th><th></th><th data-lab="En reporte"><select data-cf="rep"></select></th><th></th></tr></thead><tbody></tbody></table><div class="reg-msg hidden" id="regTablaVacia" style="padding:10px">No hay alertas para estos filtros.</div><div class="pager" id="regPager"></div>`;
   }
   const T = $('regTablaT'), sel = k => T.querySelector(`[data-cf="${k}"]`);
   sel('turno').innerHTML = opts(['Día','Noche'], F.turno); sel('g').innerHTML = opts(['A','B','C'], F.g);
   sel('tipo').innerHTML = opts(porFecha.map(x=>x.tipo), F.tipo); sel('nivel').innerHTML = opts(porFecha.map(x=>x.nivel), F.nivel);
-  sel('res').innerHTML = opts(['C','FP','NV'], F.res); sel('rep').innerHTML = opts(['Sí','No'], F.rep);
+  sel('rep').innerHTML = opts(['Sí','No'], F.rep);
   sel('decl').innerHTML = `<option value="">Todos</option>` + ['Con declaración','Sin declaración','Con archivo','Falta subir archivo'].map(v=>`<option${v===F.decl?' selected':''}>${v}</option>`).join('');
   T.querySelectorAll('[data-cf]').forEach(el=>el.classList.toggle('on', !!F[el.dataset.cf]));
   $('fLimpiar').classList.toggle('hidden', !Object.values(F).some(Boolean));
   $('regTablaVacia').classList.toggle('hidden', items.length>0);
+  REG._ver = (REG._ver||0)+1; REG._turnoKey = null; try { regTurnoPintar(); } catch(e){}
   const vista = regOrdenPagina(items, [a, b, fT, F]);
-  T.querySelector('tbody').innerHTML = vista.map(x=>`<tr${x.res==='FP'?' style="color:#6B7280;text-decoration:line-through"':x.rep==='No'?' style="color:#6B7280;background:#F3F4F6"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td>${esc(x.res)}</td><td>${declIcono(x)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-rep="${esc(x.id)}" ${x.rep==='No'?'':'checked'} style="width:16px;height:16px;accent-color:#1F3E9C">${x.rep}</label></td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('');
+  T.querySelector('tbody').innerHTML = vista.map(x=>`<tr${x.rep==='No'?' style="color:#6B7280;background:#F3F4F6"':''}><td>${fmtS(x.f)}</td><td><b>${hhmm(x.m)}</b></td><td>${x.turno}</td><td>${gChip(x.g)}</td><td>${esc(x.eq)}</td><td class="l">${esc(x.oper)}</td><td class="l">${esc(x.tipo)}</td><td>${x.nivel?nivPill(x.nivel):''}</td><td>${declIcono(x)}</td><td class="l">${x.acc?esc(x.acc):'<i style="color:#C62828">Sin registrar</i>'}</td><td><label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-rep="${esc(x.id)}" ${x.rep==='No'?'':'checked'} style="width:16px;height:16px;accent-color:#1F3E9C">${x.rep}</label></td><td style="white-space:nowrap"><button type="button" class="lnk" data-ed="${esc(x.id)}">Editar</button><button type="button" class="lnk dan" data-del="${esc(x.id)}">Eliminar</button></td></tr>`).join('');
   tablaEtiquetas(T);
   T.querySelectorAll('thead th[data-sort]').forEach(th=>{ th.dataset.dir = th.dataset.sort===REG.sort.k ? (REG.sort.dir>0 ? 'asc' : 'desc') : ''; th.title = 'Ordenar por '+th.textContent; });
 }
@@ -3530,9 +3622,9 @@ function segKey(op, b){ return op + '|' + fmt(b); }
 function regPendientes(){
   const D = REG.base; if (!D || !REG.bd || REG.bd.length<2){ return; }
   const H = REG.bd[0];
-  const reits = REG.bd.slice(1).map(r=>({r, id:r[findCol(H,'ID')], tipo:r[findCol(H,'Tipo de alerta')], res:String(r[findCol(H,'Resultado')]||'C').toUpperCase(), f:toSerial(r[findCol(H,'Fecha')]), h:r[findCol(H,'Hora de alerta')], eq:r[findCol(H,'Equipo')],
+  const reits = REG.bd.slice(1).map(r=>({r, id:r[findCol(H,'ID')], tipo:r[findCol(H,'Tipo de alerta')], res:String(r[findCol(H,'Resultado')]||'C').toUpperCase(), f:toSerial(r[findCol(H,'Fecha')]), h:(m=>m==null?String(r[findCol(H,'Hora de alerta')]??''):hhmm(m))(toMinutes(r[findCol(H,'Hora de alerta')])), eq:r[findCol(H,'Equipo')],
       resp:r[findCol(H,'Responsable de la acción')]||'', acta:r[findCol(H,'Acta de declaración')]||'', rev:r[findCol(H,'Acta revisada')]||'', obs:r[findCol(H,'Observación del acta')]||''}))
-    .filter(x=>(x.tipo==='Conducción con fatiga reiterada' || String(x.acta||'').trim()) && x.res!=='FP');
+    .filter(x=>(x.tipo==='Conducción con fatiga reiterada' || String(x.acta||'').trim()));
   const pend = reits.filter(x=>x.acta!=='Recibida' || x.rev!=='Sí' || !x.resp);
   try { shellPend(pend.length); } catch(e){}
   const alertas = reits.filter(x=>x.obs.trim());
@@ -3555,10 +3647,12 @@ function regEditar(id){
   $('rHora').value = hm(g('Hora de alerta')); $('rEquipo').value = g('Equipo'); $('rReem').value = g('Operador reemplazo');
   $('rTipo').value = g('Tipo de alerta'); $('rHcom').value = hm(g('Hora de comunicación')); $('rHres').value = hm(g('Hora de respuesta'));
   $('rAcc').value = g('Acción adoptada'); $('rAsis').value = g('Asistente'); $('rObs').value = g('Observaciones');
-  $('rPausa').value = g('Pausa activa'); $('rDet').value = g('Tiempo detenido'); $('rRes').value = (g('Resultado')||'C').toUpperCase(); $('rRep').value = /^no$/i.test(String(g('En reporte')).trim()) ? 'No' : 'Sí';
+  $('rPausa').value = g('Pausa activa'); $('rDet').value = g('Tiempo detenido'); $('rRes').value = 'C'; $('rRep').value = /^no$/i.test(String(g('En reporte')).trim()) ? 'No' : 'Sí';
   $('rDecl').checked = !!String(g('Acta de declaración')||'').trim(); $('rResp').value = g('Responsable de la acción'); $('rSegR').value = g('Seguimiento realizado'); $('rActa').value = g('Acta de declaración') || 'Pendiente'; $('rEvid').value = g('Evidencia del acta'); $('rEvid').dispatchEvent(new Event('input')); $('rActaRev').value = g('Acta revisada') || 'No'; $('rActaObs').value = g('Observación del acta');
   REG.editId = id; $('regTitulo').textContent = 'Editar alerta'; $('regGuardar').textContent = 'Guardar cambios';
-  regCalc(); $('regForm').scrollIntoView({behavior:'smooth', block:'start'});
+  if ($('rReem').value) $('rReemW').classList.remove('hidden');
+  $('rMas').open = !!($('rPausa').value || $('rDet').value || $('rObs').value || $('rRep').value==='No');
+  regTab('nueva'); regCalc(); $('regForm').scrollIntoView({behavior:'smooth', block:'start'});
 }
 function regInit(){
   $('rTipo').innerHTML = MATRIZ_DIF.map(x=>x[0]).map(t=>`<option>${esc(t)}</option>`).join('');
@@ -3568,7 +3662,15 @@ function regInit(){
   $('cfgUrl').value = REG.url||''; $('cfgKey').value = REG.key||''; $('cfgAsis').value = REG.asis||'';
   { const ct = camTurnoActual(); $('fDesde').value = $('fHasta').value = toISO(ct.f); $('fTurno').value = ct.t; }
   regLimpiar();
-  ['rFecha','rHora','rEquipo','rReem','rRes','rRep'].forEach(id=>$(id).addEventListener('input', regCalc));
+  ['rFecha','rHora','rEquipo','rReem','rRep','rHcom','rHres'].forEach(id=>$(id).addEventListener('input', regCalc));
+  $('rEquipo').addEventListener('change', ()=>{ regNormEq(); regCalc(); });
+  $('rReemBtn').addEventListener('click', ()=>{ $('rReemW').classList.remove('hidden'); $('rReem').focus(); });
+  $('regForm').addEventListener('click', e=>{
+    const n = e.target.closest('[data-now]'); if (n){ $(n.dataset.now).value = horaAhora(); $(n.dataset.now).dispatchEvent(new Event('input')); return; }
+    const c = e.target.closest('[data-tipo]'); if (c){ $('rTipo').value = c.dataset.tipo; $('rTipo').dispatchEvent(new Event('change')); }
+  });
+  $('regTurnoTab').addEventListener('click', e=>{ const b = e.target.closest('[data-ed]'); if (b) regEditar(b.dataset.ed); });
+  $('rRep').addEventListener('change', ()=>{ if ($('rRep').value==='No') $('rMas').open = true; });
   $('rDecl').addEventListener('change', regCalc); $('rAcc').addEventListener('change', regCalc);
   $('rTipo').addEventListener('change', ()=>{ const k = ACC_SUG[$('rTipo').value], prev = $('rAcc').value; if (k && (!prev || Object.values(ACC_SUG).includes(prev))) $('rAcc').value = k; regCalc(); });
   $('regCfgBtn').addEventListener('click', ()=>{ $('cfgUrl').value=REG.url||''; $('cfgKey').value=REG.key||''; $('cfgAsis').value=REG.asis||''; $('regCfg').classList.remove('hidden'); });
@@ -3657,7 +3759,7 @@ function regInit(){
     }
   });
   $('regForm').addEventListener('submit', async e=>{
-    e.preventDefault(); const msg=$('regMsg');
+    e.preventDefault(); regNormEq(); const msg=$('regMsg');
     if (!regListo()){ msg.className='reg-msg err'; msg.textContent='Primero inicia sesión.'; pedirAcceso(); aviso('Falta la conexión a la base', 'Configúrala para poder guardar.', 'warn'); return; }
     const R = regLeerForm();
     if (!R['Tipo de alerta (E-Mine)']){ msg.className='reg-msg err'; msg.textContent='Elige el tipo de alerta.'; aviso('Falta el tipo de alerta', 'La alerta no se guardó.', 'warn'); return; }
@@ -3691,7 +3793,7 @@ function regInit(){
         const f = toSerial(r[c.f]), t = val(r,'t'); if (f==null || toMinutes(r[c.h])==null || !t) return null;
         return {'Fecha (calendario)': fmt(f), 'Hora de alerta': hm(r[c.h]), 'Equipo': val(r,'e').toUpperCase(), 'Operador reemplazo': val(r,'re'), 'Tipo de alerta (E-Mine)': t,
           'Hora de comunicación': hm(r[c.hc]), 'Hora de respuesta': hm(r[c.hr]), 'Acción adoptada': val(r,'a'), 'Asistente': val(r,'as'), 'Observaciones': val(r,'o'),
-          'Capturas E-Mine (Sí/No)': val(r,'cap'), 'Pausa activa (Voluntaria/Obligatoria)': val(r,'p'), 'Tiempo detenido (min)': val(r,'d'), 'Resultado (C / FP / NV)': (val(r,'r')||'C').toUpperCase(), 'En reporte (Sí/No)': /^no$/i.test(val(r,'rp')) ? 'No' : 'Sí', 'Responsable de la acción': val(r,'rs'), 'Seguimiento realizado': val(r,'sr'), 'Acta de declaración (Anexo 2)': val(r,'ac'), 'Evidencia del acta (enlace)': val(r,'ev'), 'Acta revisada (Sí/No)': val(r,'ar'), 'Observación del acta': val(r,'ao')};
+          'Capturas E-Mine (Sí/No)': val(r,'cap'), 'Pausa activa (Voluntaria/Obligatoria)': val(r,'p'), 'Tiempo detenido (min)': val(r,'d'), 'Resultado (C / FP / NV)': 'C', 'En reporte (Sí/No)': /^no$/i.test(val(r,'rp')) ? 'No' : 'Sí', 'Responsable de la acción': val(r,'rs'), 'Seguimiento realizado': val(r,'sr'), 'Acta de declaración (Anexo 2)': val(r,'ac'), 'Evidencia del acta (enlace)': val(r,'ev'), 'Acta revisada (Sí/No)': val(r,'ar'), 'Observación del acta': val(r,'ao')};
       }).filter(Boolean);
       const op = raw.op||[]; const h = op.findIndex(r => norm(r[0]).startsWith('operador') && r.some(v => norm(v).startsWith('guardia')));
       const ops = h<0 ? [] : op.slice(h+1).filter(r=>String(r[0]??'').trim()).map(r=>[String(r[0]).trim(), String(r[findCol(op[h],'Guardia')]??'').trim().toUpperCase(), String(r[findCol(op[h],'Equipo')]??'').trim().toUpperCase()]);
@@ -3723,6 +3825,7 @@ function regInit(){
     const ins = (row, vals, nivel) => { const x = row.slice(); x.splice(cTi+1, 0, nivel); x.splice(cE+1, 0, ...vals); return x; };
     const salida = [ins(H0, ['Fecha de guardia','Turno','Guardia','Operador'], 'Nivel'),
       ...filas.slice(1).map(r=>ins(r, extra(r), MATRIZ_DEF[String(r[cTi]||'').trim()] || ''))];
+    { const cRes = salida[0].findIndex(h=>/^Resultado/i.test(String(h||''))); if (cRes>=0) salida.forEach(r=>r.splice(cRes,1)); } // ya no se usa el resultado de verificación
     const wsA = XLSX.utils.aoa_to_sheet(salida);
     wsA['!cols'] = salida[0].map(h=>({wch: /operador|acci|observ/i.test(h) ? 34 : /tipo/i.test(h) ? 26 : 13}));
     wsA['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0,c:0}, e:{r:salida.length-1, c:salida[0].length-1}})};

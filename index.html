@@ -449,6 +449,7 @@ table.t tbody tr:last-child td{border-bottom:none}
 .rk i{display:block;font-style:normal;font-size:11.5px;color:#4B5563;line-height:1.3}
 .rk.up{border-top-color:#D64545}.rk.up i{color:#B42318;font-weight:600}.rk.dn{border-top-color:#2E7D32}.rk.dn i{color:#2E7D32;font-weight:600}
 .rk.c{border-top-color:#D64545}.rk.f{border-top-color:#F0A04B}.rk.d{border-top-color:#6B4FBB}
+.rs-tipo2{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.rs-tipo2 .rs-hb{grid-template-columns:minmax(0,160px) 1fr 24px 34px;gap:8px;font-size:12.5px;margin:3px 0}
 .rs-r1{display:grid;grid-template-columns:2fr 1fr;gap:14px}.rs-r2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.rs-r3{display:grid;grid-template-columns:2.2fr 1fr;gap:14px}
 .sheet:not(.pres) .rk{padding:9px 11px}.sheet:not(.pres) .rk b{font-size:28px}.sheet:not(.pres) .rk span{font-size:10.5px}
 .rs-col{display:flex;flex-direction:column;gap:14px}
@@ -2031,7 +2032,7 @@ function rsOpsEstado(d, per){
 function rsConclusiones(d, prev, per, hayPrev){
   const n = d.length, c = [], cs = comStats(d);
   if (!n) return c;
-  if (S.tipo!=='operador') c.push(hayPrev ? (prev.length ? `Se registraron <b>${n}</b> alertas, ${n===prev.length ? 'igual que' : `<b>${Math.abs(Math.round((n-prev.length)/prev.length*100))}% ${n>prev.length?'más':'menos'}</b> que`} ${per.art} ${per.nombre} anterior (${prev.length}).` : `Se registraron <b>${n}</b> alertas; ${per.art} ${per.nombre} anterior no tuvo alertas.`) : `Se registraron <b>${n}</b> alertas (no hay datos del periodo anterior para comparar).`);
+  if (S.tipo!=='operador'){ const ne = new Set(d.map(r=>r.eq).filter(Boolean)).size; c.push(`Se registraron <b>${n}</b> alerta${n===1?'':'s'} en ${ne} equipo${ne===1?'':'s'}.`); }
   const tp = [...groupBy(d,'tipo')].sort((a,b)=>b[1].length-a[1].length)[0]; if (tp) c.push(`El tipo más frecuente fue <b>${esc(tp[0])}</b> (${tp[1].length}, ${pctTxt(tp[1].length, n)}).`);
   const gt = new Map(); d.forEach(r=>{ const kk = r.g+'|'+r.turno; gt.set(kk,(gt.get(kk)||[]).concat(r)); });
   const top = [...gt].sort((a,b)=>b[1].length-a[1].length)[0];
@@ -2042,6 +2043,25 @@ function rsConclusiones(d, prev, per, hayPrev){
   c.push(fat ? `Hubo <b>${fat}</b> evento${fat===1?'':'s'} de fatiga; ${dos.size ? `<b>${dos.size}</b> operador${dos.size===1?'':'es'} llegó a 2 eventos en un mismo turno.` : 'ningún operador llegó a 2 eventos en un mismo turno.'}` : 'No hubo eventos de fatiga.');
   return c.slice(0,5);
 }
+/* tabla de alertas críticas y moderadas (o del operador). fit: en la Hoja 1 de turno/día se recorta lo que no entre en la hoja */
+function rsTablaCM(cm, fit, mx){
+  const op = S.tipo==='operador'; mx = mx || cm.length;
+  const tit = `<h3>${op ? 'Alertas del operador' : 'Alertas críticas y moderadas'} <small>medida aplicada y tiempo de comunicación</small></h3>`;
+  if (!cm.length) return `<div class="box">${tit}<div class="nota">No hubo alertas críticas ni moderadas en el ${fit ? (S.tipo==='guardia' ? 'día' : 'turno') : 'periodo'}.</div></div>`;
+  return `<div class="box${fit?' rs-fitbox':''}">${tit}<table class="t rs-t${fit?' rs-fit':''}"><thead><tr><th>Fecha y hora</th><th>Turno</th><th>Equipo</th>${op?'':'<th class="l">Operador</th>'}<th class="l">Alerta</th><th class="l">Medida aplicada</th><th>Comunicó en</th></tr></thead><tbody>${cm.slice(0,mx).map(r=>`<tr><td style="white-space:nowrap">${fmtC(r.f)} <b>${hhmm(r.m)}</b></td><td style="white-space:nowrap">${r.turno==='Día'?'☀':'☾'} ${gChip(r.g)}</td><td>${esc(r.eq)}</td>${op?'':`<td class="l">${esc(r.oper)}</td>`}<td class="l"><i class="rs-dot" style="background:${NIV_COL[r.nivel]||'#A5ADBA'}"></i>${esc(r.tipo)}</td><td class="l">${esc(r.acc||'—')}</td><td class="${r.minCom!=null&&r.minCom>2?'rs-mal':''}">${r.minCom==null?'—':r.minCom+' min'}</td></tr>`).join('')}</tbody></table>${fit ? `<div class="nota rs-fitnota hidden" data-total="${cm.length}"></div>` : ''}</div>`;
+}
+// quita filas de la tabla de la Hoja 1 hasta que la hoja de presentación quepa en 1060 px (las demás siguen en la hoja «Seguimiento»)
+function rsAjustarTablas(){
+  document.querySelectorAll('#out .sheet.pres').forEach(sh=>{
+    const tb = sh.querySelector('table.rs-fit'); if (!tb || !sh.offsetHeight) return;
+    const nota = sh.querySelector('.rs-fitnota'), tot = +(nota?.dataset.total||0), filas = [...tb.tBodies[0].rows];
+    let k = filas.length;
+    while (sh.offsetHeight > 1060 && k > 1){
+      filas[--k].remove();
+      if (nota){ nota.classList.remove('hidden'); nota.textContent = `Se muestran ${k} de ${tot}. Las demás están en la hoja 2 «Seguimiento».`; }
+    }
+  });
+}
 function rsHoja1(per, P){
   const d = per.d, dias = per.fin - per.ini + 1, prev = per.en(per.ini - dias, per.ini - 1), hayPrev = per.ini - dias >= S.data.min;
   const info = rsInfo(per), n = d.length, cs = comStats(d), cr = count(d,r=>r.nivel==='Crítico');
@@ -2049,7 +2069,8 @@ function rsHoja1(per, P){
   const dif = n - prev.length;
   const tile = (l, v, s, c='') => `<div class="rk ${c}"><span>${l}</span><b>${v}</b><i>${s}</i></div>`;
   const vs = S.tipo==='operador' ? `en ${dias} día${dias===1?'':'s'}` : !hayPrev ? `sin datos ${per.art==='la'?'de la':'del'} ${per.nombre} anterior` : dif===0 ? `igual que ${per.art} ${per.nombre} anterior (${prev.length})` : `${dif>0?'▲':'▼'} ${prev.length ? Math.abs(Math.round(dif/prev.length*100))+'%' : Math.abs(dif)} vs ${per.nombre} anterior (${prev.length})`;
-  const tiles = tile('Alertas', n, vs, S.tipo!=='operador' && hayPrev ? (dif>0?'up':dif<0?'dn':'') : '')
+  const nEq = new Set(d.map(r=>r.eq).filter(Boolean)).size, nOp = new Set(d.map(r=>r.oper).filter(Boolean)).size;
+  const tiles = tile('Alertas', n, S.tipo==='operador' ? vs : n ? `en ${nEq} equipo${nEq===1?'':'s'} · ${nOp} operador${nOp===1?'':'es'}` : 'sin alertas registradas')
     + tile('Críticas', cr, n ? `${pctTxt(cr, n)} del total` : '—', 'c')
     + tile('Eventos de fatiga', count(d,r=>r.fat), 'bostezo frecuente y conducción con fatiga', 'f')
     + tile('Comunicadas ≤ 2 min', pctTxt(cs.ok2, cs.n), cs.n ? `mediana ${minTxt(cs.med)} · prom. ${minTxt(cs.prom)}` : 'sin hora de comunicación')
@@ -2058,11 +2079,12 @@ function rsHoja1(per, P){
   let h = `<section class="sheet${P?' pres':''} rs">${head(info.tit, info.sub, info.chips)}${notaData(per.ini)}<div class="rk-row">${tiles}</div>`;
   if (!n) return h + `<div class="empty">No hay alertas registradas en el periodo.</div></section>`;
   const con = rsConclusiones(d, prev, per, hayPrev);
-  const imp = `<div class="box rs-imp"><h3>Lo más importante</h3><ul>${con.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-  const evo = rsEvoBox(d, per, P ? 930 : 1040, P ? 250 : 220);
+  const imp = `<div class="box rs-imp"><h3>Resumen</h3><ul>${con.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  const corto = P && ['dia','noche','guardia'].includes(S.tipo);
+  const evo = rsEvoBox(d, per, P ? 930 : 1040, corto ? 170 : P ? 250 : 220);
   const tipos = [...groupBy(d,'tipo')].sort((a,b)=>b[1].length-a[1].length), tm = tipos[0][1].length;
   const cero = (S.data.tipos||[]).filter(t=>!S.excl.has(t) && !tipos.some(x=>x[0]===t));
-  const boxTipo = `<div class="box"><h3>Por tipo de alerta</h3>${tipos.map(([t,rs])=>`<div class="rs-hb"><span>${esc(t)}</span><div class="t"><i style="width:${rs.length/tm*100}%;background:${NIV_COL[S.data.matriz[t]]||'#A5ADBA'}"></i></div><b>${rs.length}</b><em>${pctTxt(rs.length,n)}</em></div>`).join('')}${cero.length?`<div class="nota" style="margin-top:6px">Sin alertas: ${cero.map(esc).join(', ')}</div>`:''}</div>`;
+  const boxTipo = `<div class="box"><h3>Por tipo de alerta</h3><div class="${corto && tipos.length>3 ? 'rs-tipo2' : ''}">${tipos.map(([t,rs])=>`<div class="rs-hb"><span>${esc(t)}</span><div class="t"><i style="width:${rs.length/tm*100}%;background:${NIV_COL[S.data.matriz[t]]||'#A5ADBA'}"></i></div><b>${rs.length}</b><em>${pctTxt(rs.length,n)}</em></div>`).join('')}</div>${cero.length?`<div class="nota" style="margin-top:6px">Sin alertas: ${cero.map(esc).join(', ')}</div>`:''}</div>`;
   // guardia y turno (sin combinar turnos)
   const gt = new Map(); d.forEach(r=>{ const kk = r.g+'|'+r.turno; gt.set(kk,(gt.get(kk)||[]).concat(r)); });
   if ((S.tipo==='semanal'||S.tipo==='guardia') ){ const o = rolDe(per.ini); Object.keys(o).forEach(g=>{ const kk = g+'|'+(o[g]==='Descanso'?'Descanso':o[g]); if (o[g]==='Descanso' && ![...gt.keys()].some(x=>x.startsWith(g+'|'))) gt.set(kk, []); }); }
@@ -2071,7 +2093,7 @@ function rsHoja1(per, P){
   const nv = NIVELES.map(x=>[x, count(d,r=>r.nivel===x)]).filter(x=>x[1]);
   const boxN = `<h3 style="margin-top:16px">Por nivel de riesgo</h3><div class="rs-nv">${nv.map(([x,v])=>`<span style="flex:${v};background:${NIV_COL[x]}" title="${esc(x)}">${v/n>=0.05?v:''}</span>`).join('')}</div>${legendHTML(nv.map(([x,v])=>[`${x} ${v}`, NIV_COL[x]]))}`;
   const boxGN = `<div class="box">${boxG}${boxN}</div>`;
-  return h + (P ? `<div class="rs-r1">${evo}${imp}</div><div class="rs-r2">${boxTipo}${boxGN}</div>` : `${evo}<div class="grid2"><div class="rs-col">${imp}${boxGN}</div>${boxTipo}</div>`) + `</section>`;
+  return h + (P ? `<div class="rs-r1">${evo}${imp}</div><div class="rs-r2">${boxTipo}${boxGN}</div>${corto ? rsTablaCM(critMod(d), true) : ''}` : `${evo}<div class="grid2"><div class="rs-col">${imp}${boxGN}</div>${boxTipo}</div>`) + `</section>`;
 }
 function rsHoja2(per, P){
   const d = per.d; if (!d.length) return '';
@@ -2132,6 +2154,7 @@ function render(){
   
   }
   $('out').innerHTML = html;
+  try { rsAjustarTablas(); } catch(e){ console.error(e); }
   ajustarPres();
   try { repBarra(); } catch(e){ console.error(e); }
   $('pdfBtn').textContent = P ? 'Descargar PDF' : 'Descargar PDF detallado';

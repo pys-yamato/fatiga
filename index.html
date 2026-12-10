@@ -396,6 +396,40 @@ table.t tbody tr:last-child td{border-bottom:none}
 .an-con ul{margin:4px 0 0 18px;padding:0;font-size:13px;line-height:1.55;color:#18202E}
 .an-con li{margin-bottom:3px}
 .an-t td,.an-t th{font-size:12px}.an-p{color:#4B5563;font-size:11px}
+
+/* ===== Cámaras: tabla compacta (una fila por camión) ===== */
+.cam-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 10px}
+.cam-kpis div{border:1px solid #E1E5EE;border-radius:10px;padding:8px 12px;background:#fff;border-top:3px solid #1F3E9C}
+.cam-kpis b{display:block;font-size:22px;line-height:1.15;color:#111827}.cam-kpis span{font-size:12px;color:#4B5563}
+.cam-kpis .mal{border-top-color:#C62828}.cam-kpis .bien{border-top-color:#2E7D32}
+#camFiltro{display:inline-flex;grid-template-columns:none;gap:4px}#camFiltro button{text-align:center;padding:7px 10px}
+#camFiltro .cnt{display:inline-block;min-width:20px;border-radius:9px;background:#EEF1F6;color:#374151;font-size:11.5px;padding:0 6px;margin-left:3px}
+#camFiltro button[aria-pressed="true"] .cnt{background:rgba(255,255,255,.25);color:#fff}
+.cam-bus{border:1px solid #C5CCD9;border-radius:8px;padding:7px 10px;width:130px;font:inherit;font-size:13.5px}
+.cam-tabla{display:block!important;overflow-x:auto}
+.ctab{width:100%;border-collapse:collapse;font-size:13.5px}
+.ctab th{background:#F6F8FB;color:#4B5563;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:8px;border-bottom:1px solid #E1E5EE;white-space:nowrap}
+.ctab td{padding:5px 8px;border-bottom:1px solid #EEF1F6;height:44px;vertical-align:middle;white-space:nowrap}
+.ctab td.cq{font-family:var(--font-display);font-size:16px;font-weight:700;border-left:4px solid transparent}
+.ctab tr.falla td{background:#FFFBFB}.ctab tr.caida td{background:#FFF3F3}.ctab tr.caida td.cq{border-left-color:#C62828}
+.ctab tr.mejora td{background:#F1FAF4}.ctab tr.mejora td.cq{border-left-color:#2E8B57}
+.ctab tr.pend td{background:#FFFBEB}.ctab tr.pend td.cq{border-left-color:#E0A100}
+.ctab tr.ss td{color:#6B7280}.ctab .cam-ss{font-weight:600}
+.ctg{display:inline-flex;border:1px solid #CFD6E2;border-radius:8px;overflow:hidden}
+.ctg .cb{border:0;border-radius:0;width:36px;height:30px;margin:0}
+.ctab .csel{min-width:150px;max-width:180px;margin-left:0;padding:5px 6px;font-size:13px}.ctg .cb+.cb{border-left:1px solid #CFD6E2}.ctab .csel.off{background:#FAFBFC;color:#B0B7C3;border-style:dashed}
+.cvs{font-size:12.5px;color:#6B7280}.cvs.up{color:#2E7D32;font-weight:700}.cvs.dn{color:#C62828;font-weight:700}
+@media (max-width:900px){.cam-kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+ .ctab,.ctab tbody{display:block}.ctab thead{display:none}
+ .ctab tr{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;border:1px solid #E1E5EE;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+ .ctab td{display:flex;align-items:center;gap:8px;height:auto;border:0;padding:2px 0;background:none!important;white-space:normal}
+ .ctab td[data-l]:not(.cq)::before{content:attr(data-l);font-size:11px;color:#6B7280;min-width:92px}
+ .ctab td.cq{grid-column:1/2}.ctab td:last-child{grid-column:2/3;justify-content:flex-end;grid-row:1}
+ .ctab td:not(.cq):not(:last-child){grid-column:1/-1}.ctab .csel{flex:1;max-width:none}
+ .cam-bus{width:100%}
+ .ctab td.sinm{display:none}
+}
 </style>
 <style id="shellCss">
 /* ===== Diseño corporativo: menú lateral + barra superior (no se copia a las descargas) ===== */
@@ -741,14 +775,16 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
     <button type="button" class="btn" id="camHoy">Turno actual</button>
     <span id="camEstado" class="cam-est"></span>
    </div>
+   <div class="cam-kpis" id="camKpis"></div>
    <div class="cam-bar">
-    <div class="seg" id="camFiltro" role="group" aria-label="Filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="falla" aria-pressed="false">Sin cámara</button><button type="button" data-f="cambios" aria-pressed="false">Cambios y novedades</button></div>
+    <div class="seg" id="camFiltro" role="group" aria-label="Filtro"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="falla" aria-pressed="false">Sin cámara</button><button type="button" data-f="cambios" aria-pressed="false">Cambios y novedades</button><button type="button" data-f="pend" aria-pressed="false">Sin marcar</button></div>
+    <input type="search" id="camBuscar" class="cam-bus" placeholder="Buscar DT…" aria-label="Buscar camión">
     <button type="button" class="btn" id="camCopiar">Copiar del turno anterior</button>
     <button type="button" class="btn" id="camTodo">Todo ✔</button>
     <label class="btn" for="camTurnoXls" title="Excel «Control del sistema» con hojas ROSTRO, FRONTAL y AUDIO">Cargar Excel del turno…</label><input type="file" id="camTurnoXls" accept=".xlsx,.xlsm,.xls" class="hidden">
     <button type="button" class="btn pri" id="camGuardar">Guardar turno</button>
    </div>
-   <p class="reg-msg" style="margin:4px 0 8px">✔ = disponible / funcionando · ✘ = no disponible. Un turno nuevo se llena solo con lo del turno anterior: corrige solo los camiones que cambiaron y guarda. Verde = mejoró, rojo = cayó frente al turno anterior.</p>
+   <p class="reg-msg" style="margin:4px 0 8px">✔ = funciona · ✘ = no funciona (elige el motivo). Un turno nuevo se llena solo con el turno anterior: corrige solo lo que cambió y guarda. Los motivos en chino salen en el reporte.</p>
    <div id="camTabla" class="cam-tabla"></div>
   </div>
   <div class="box">
@@ -2621,21 +2657,38 @@ function camPintar(){
   else if (CAM.copiadoDe) est = `<span class="cam-st warn">Sin guardar · copiado de ${esc(camLbl(CAM.copiadoDe.f, CAM.copiadoDe.t))}. Corrige solo lo que cambió y guarda.</span>`;
   else est = `<span class="cam-st warn">Sin guardar</span>`;
   $('camEstado').innerHTML = est + ` <span class="reg-msg">${st.marc} de ${st.base} camiones marcados${st.pend?` · <b style="color:#C62828">faltan ${st.pend}</b>`:''}</span>`;
+  // indicadores del turno (los mismos cálculos del reporte: «Sin sistema» no cuenta)
+  const conSis = CAM_EQ.filter(e=>CAM.edit[e].r!==SS), audOk = count(conSis, e=>CAM.edit[e].au==='OPERATIVO');
+  const mej = count(cambios, c=>c.tipo==='Mejora'), cai = cambios.length - mej, pc = v => st.base ? Math.round(v/st.base*100)+'%' : '—';
+  $('camKpis').innerHTML = `<div><b>${pc(st.r)}</b><span>Rostro operativo · ${st.r} de ${st.base}</span></div><div><b>${pc(st.fr)}</b><span>Frontal operativo · ${st.fr} de ${st.base}</span></div>`
+    + `<div><b>${audOk}</b><span>Audio operativo · de ${conSis.length}</span></div>`
+    + `<div class="${cai?'mal':mej?'bien':''}"><b>${cambios.length}</b><span>${prev ? `Cambios vs ${esc(camLbl(prev.f, prev.t))} · ${mej} mejora(s) · ${cai} caída(s)` : 'Cambios vs turno anterior · no hay turno anterior'}</span></div>`;
+  const falla = e => { const x = CAM.edit[e]; return x.r!==SS && (x.r!=='✔' || x.f!=='✔'); };
+  const sinMarcar = e => { const x = CAM.edit[e]; return x.r!==SS && (!x.r || !x.f); };
+  const nF = {todos: CAM_EQ.length, falla: count(CAM_EQ, falla), cambios: count(CAM_EQ, e=>chg.has(e) || CAM.edit[e].nov), pend: count(CAM_EQ, sinMarcar)};
+  document.querySelectorAll('#camFiltro [data-f]').forEach(bt=>{ if (!bt.dataset.lbl) bt.dataset.lbl = bt.textContent; bt.innerHTML = `${bt.dataset.lbl} <span class="cnt">${nF[bt.dataset.f]}</span>`; });
+  const q = norm(CAM.buscar||'');
   const vis = CAM_EQ.filter(e=>{ const x = CAM.edit[e];
-    if (CAM.filtro==='falla') return x.r!==SS && (x.r!=='✔' || x.f!=='✔');
+    if (q && !(/^\d+$/.test(q) ? +e.replace(/\D/g,'')===+q : norm(e).includes(q))) return false; // «3», «03» o «DT-003» encuentran el DT-003
+    if (CAM.filtro==='falla') return falla(e);
     if (CAM.filtro==='cambios') return chg.has(e) || x.nov;
+    if (CAM.filtro==='pend') return sinMarcar(e);
     return true; });
-  const seg = (e,k,v) => { const x = CAM.edit[e][k]; return `<button type="button" class="cb ${v==='✔'?'si':'no'} ${x===v?'on':''}" data-eq="${e}" data-k="${k}" data-v="${v}" aria-pressed="${x===v}" title="${v==='✔'?'Disponible':'No disponible'}">${v}</button>`; };
-  $('camTabla').innerHTML = vis.length ? vis.map(e=>{
+  const tg = (e,k) => { const x = CAM.edit[e][k]; return `<span class="ctg">${['✔','✘'].map(v=>`<button type="button" class="cb ${v==='✔'?'si':'no'} ${x===v?'on':''}" data-eq="${e}" data-k="${k}" data-v="${v}" aria-pressed="${x===v}" title="${k==='r'?'Rostro':'Frontal'}: ${v==='✔'?'funciona':'no funciona'}">${v}</button>`).join('')}</span>`; };
+  const mot = (e,k,falla) => falla
+    ? `<select class="csel mal" data-eq="${e}" data-sel="${k}" title="Motivo (${k==='rm'?'rostro':'frontal'})"><option value="">Elegir motivo…</option>${Object.keys(CAM_MOT).map(m=>`<option value="${m}"${m===CAM.edit[e][k]?' selected':''} title="${esc(CAM_MOT[m])}">${m}</option>`).join('')}</select>`
+    : `<select class="csel off" disabled aria-label="Sin motivo"><option>—</option></select>`;
+  const vs = (e, c, p) => { if (!prev) return '<span class="cvs">—</span>';
+    if (p.r===SS && CAM.edit[e].r!==SS) return '<span class="cvs">antes sin sistema</span>';
+    return c.length ? c.map(z=>`<span class="cvs ${z.tipo==='Mejora'?'up':'dn'}">${z.comp.includes('rostro')?'Rostro':'Frontal'} ${z.tipo==='Mejora'?'▲':'▼'}</span>`).join(' ') : '<span class="cvs">igual</span>'; };
+  $('camTabla').innerHTML = vis.length ? `<table class="ctab"><thead><tr><th>Equipo</th><th>Rostro</th><th>Motivo rostro</th><th>Frontal</th><th>Motivo frontal</th><th>Audio</th><th>Vs. turno anterior</th><th></th></tr></thead><tbody>${vis.map(e=>{
     const x = CAM.edit[e], p = prev ? (prev.eq[e]||{}) : {}, c = chg.get(e)||[];
-    const cls = x.r===SS ? 'ss' : c.some(z=>z.tipo==='Caída') ? 'caida' : c.length ? 'mejora' : (!x.r||!x.f) ? 'pend' : '';
-    const ant = prev ? (p.r===SS ? 'S/S' : `${p.r||'·'} ${p.f||'·'}`) : '';
-    return `<div class="cam-row ${cls}"><b class="cq">${e}</b>
-      ${x.r===SS ? `<span class="cam-ss">Sin sistema</span>` : `<span class="cg"><small>Rostro</small>${seg(e,'r','✔')}${seg(e,'r','✘')}</span><span class="cg"><small>Frontal</small>${seg(e,'f','✔')}${seg(e,'f','✘')}</span>${x.r==='✘'||x.f==='✘'?`<span class="cmots">${x.r==='✘'?`<label>Rostro ${motSel(e,'rm',x.rm)}</label>`:''}${x.f==='✘'?`<label>Frontal ${motSel(e,'fm',x.fm)}</label>`:''}</span>`:''}`}
-      <span class="cg cau"><small>Audio</small><select class="csel${x.au&&x.au!=='OPERATIVO'?' mal':''}" data-eq="${e}" data-sel="au"><option value="">—</option>${CAM_AUD.map(a=>`<option${a===x.au?' selected':''}>${a}</option>`).join('')}</select></span>
-      <span class="cant" title="Turno anterior: rostro y frontal">${ant?`antes ${esc(ant)}`:''}${c.length?` · <b>${c.map(z=>(z.tipo==='Mejora'?'▲ ':'▼ ')+(z.comp.includes('rostro')?'rostro':'frontal')).join(', ')}</b>`:''}</span>
-      
-      <button type="button" class="lnk cssb" data-ss="${e}" title="Marcar o quitar «Sin sistema»">${x.r===SS?'Tiene sistema':'S/S'}</button></div>`; }).join('')
+    const cls = x.r===SS ? 'ss' : c.some(z=>z.tipo==='Caída') ? 'caida' : c.length ? 'mejora' : (!x.r||!x.f) ? 'pend' : (x.r==='✘'||x.f==='✘') ? 'falla' : '';
+    const ss = `<button type="button" class="lnk cssb" data-ss="${e}" title="Marcar o quitar «Sin sistema»">${x.r===SS?'Tiene sistema':'S/S'}</button>`;
+    if (x.r===SS) return `<tr class="ss"><td class="cq" data-l="Equipo">${e}</td><td colspan="6" class="cam-ss">Sin sistema · no cuenta en los porcentajes</td><td>${ss}</td></tr>`;
+    return `<tr class="${cls}"><td class="cq">${e}</td><td data-l="Rostro">${tg(e,'r')}</td><td data-l="Motivo rostro"${x.r==='✘'?'':' class="sinm"'}>${mot(e,'rm',x.r==='✘')}</td><td data-l="Frontal">${tg(e,'f')}</td><td data-l="Motivo frontal"${x.f==='✘'?'':' class="sinm"'}>${mot(e,'fm',x.f==='✘')}</td>`
+      + `<td data-l="Audio"><select class="csel${x.au&&x.au!=='OPERATIVO'?' mal':''}" data-eq="${e}" data-sel="au"><option value="">—</option>${CAM_AUD.map(a=>`<option${a===x.au?' selected':''}>${a}</option>`).join('')}</select></td>`
+      + `<td data-l="Vs. anterior" title="Turno anterior: rostro ${esc(p.r||'·')} · frontal ${esc(p.f||'·')}">${vs(e, c, p)}</td><td>${ss}</td></tr>`; }).join('')}</tbody></table>`
     : `<div class="reg-msg" style="padding:10px">No hay camiones en este filtro.</div>`;
   camReporte();
 }
@@ -2783,6 +2836,7 @@ function camInit(){
   });
   $('camTabla').addEventListener('change', e=>{ if (e.target.dataset.sel){ CAM.edit[e.target.dataset.eq][e.target.dataset.sel] = e.target.value; CAM.guardado = false; CAM.tocado = true; camPintar(); return; }
     if (e.target.dataset.eq && e.target.classList.contains('cnov')){ CAM.edit[e.target.dataset.eq].nov = e.target.value.trim(); CAM.guardado = false; CAM.tocado = true; camPintar(); } });
+  $('camBuscar').addEventListener('input', ()=>{ CAM.buscar = $('camBuscar').value.trim(); camPintar(); });
   document.querySelectorAll('#camFiltro [data-f]').forEach(b=>b.addEventListener('click', ()=>{ CAM.filtro = b.dataset.f; document.querySelectorAll('#camFiltro [data-f]').forEach(x=>x.setAttribute('aria-pressed', x===b)); camPintar(); }));
   $('camTodo').addEventListener('click', ()=>{ CAM_EQ.forEach(e=>{ const x = CAM.edit[e]; if (x.r!==SS){ x.r='✔'; x.f='✔'; } }); CAM.guardado = false; CAM.tocado = true; camPintar(); });
   $('camCopiar').addEventListener('click', ()=>{ const {f,t} = CAM.cur, p = camPrevio(f,t); if (!p){ aviso('No hay turno anterior', 'Todavía no hay turnos guardados antes de este.', 'info'); return; }

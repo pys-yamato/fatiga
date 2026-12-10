@@ -288,7 +288,7 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
 @media (max-width:1000px){.reg-grid{grid-template-columns:1fr}}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
 .fgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#374151}
-.fgrid label.w2{grid-column:span 2}.fgrid label.w4{grid-column:1/-1}
+.fgrid label.w2{grid-column:span 2}.fgrid label.w3{grid-column:span 3}.fgrid label.w4{grid-column:1/-1}
 .fgrid fieldset.w4{grid-column:1/-1;min-width:0}
 .fgrid input,.fgrid select,.reg-cfg input{border:1px solid #C5CCD9;background:#fff;color:#111827;border-radius:8px;padding:8px 10px;font-size:14px;width:100%}
 .fgrid .req{color:#C62828;font-style:normal}
@@ -377,13 +377,114 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
 #mx .f h3{grid-column:1/-1;margin:0 0 2px;color:#1F3E9C;font-size:16px;letter-spacing:.06em}
 #mx .f div::before{content:"▸ ";color:#1F3E9C;font-weight:700}
 </style>
+<style id="shellCss">
+/* ===== Diseño corporativo: menú lateral + barra superior (no se copia a las descargas) ===== */
+:root{--sb:#0F2A5F;--sb2:#16367A;--ui-line:#E3E7EE;--ui-muted:#5B6474;--font-ui:"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{background:#F4F6FA;font-family:var(--font-ui)}
+body{padding-left:240px}
+.topbar{position:fixed;left:0;top:0;bottom:0;width:240px;z-index:40;background:var(--sb);color:#C9D5F0;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:16px 12px;box-shadow:none;overflow-y:auto}
+.topbar .tb-brand{margin:0 0 10px;padding:0 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);gap:10px}
+.topbar .tb-brand img{height:34px;padding:3px 5px}
+.topbar .tb-brand b{font-family:var(--font-ui);font-size:15px;line-height:1.2;color:#fff;letter-spacing:0}
+.topbar .tb-brand b small{display:block;font-weight:400;font-size:11px;color:#9FB2DB;white-space:nowrap}
+.topbar nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:2px}
+.topbar nav .ngrp{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#7F95C6;margin:14px 10px 4px;font-weight:600}
+.topbar nav a{display:flex;align-items:center;gap:10px;color:#D5DEF2;font-weight:500;font-size:13.5px;padding:8px 10px;border-radius:8px}
+.topbar nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.topbar nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.topbar nav a.on{background:var(--sb2);color:#fff;box-shadow:inset 3px 0 0 #5B8CFF}
+.topbar nav a.on svg{opacity:1}
+.nbadge{margin-left:auto;background:#E5484D;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:0 7px;line-height:18px}
+.appbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--ui-line);display:flex;align-items:center;gap:12px;padding:10px 24px;min-height:62px}
+.appbar .ab-t{min-width:0}.appbar .ab-c{color:var(--ui-muted);font-size:12px}.appbar h1{margin:0;font-size:18px;font-weight:700;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .sp{flex:1}
+.abpill{border:1px solid var(--ui-line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ui-muted);background:#fff;white-space:nowrap}
+.abpill.t{background:#EAF0FD;color:#1F4FD1;border-color:#C9D7FA;font-weight:600}
+.abpill.err{background:#FDECEC;color:#C62828;border-color:#F6C9C9}
+.ham{display:none;background:none;border:0;padding:6px;cursor:pointer;color:#101828}
+.ham svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.appbar .uchip{margin-left:4px}
+.appbar .uchip > button{background:#fff;color:#101828;border:1px solid var(--ui-line);padding:4px 12px 4px 4px;gap:8px}
+.appbar .uchip > button span{font-weight:600;font-size:13px}.appbar .uchip small{color:var(--ui-muted);opacity:1}
+.uav{width:28px;height:28px;border-radius:50%;background:#1F4FD1;color:#fff;display:grid;place-items:center;font-weight:700;font-size:11.5px;flex:none}
+.reg-top h2{display:none}
+.reg-top{min-height:0}
+.box{border-color:var(--ui-line)}
+#secRegistro .box,#secOperadores .box,#secCamaras .box,#secDiario .box,#secPpt .box,#secLog .box,#secUsr .box{border-radius:12px}
+.app{padding:20px 24px}.panel{top:82px}
+.mbar,.sb-fondo{display:none}
+#toasts{top:74px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+#secCamaras,#secOperadores,#secDiario,#secPpt,#secLog,#secUsr,#secMatriz,#secRegistro{padding:20px 24px}
+/* Registro en bloques */
+.rblk{border:1px solid var(--ui-line);border-radius:10px;padding:12px 14px 14px;margin:0 0 12px;background:#fff;min-width:0}
+.rblk>h4{margin:0 0 10px;font-size:13px;color:#101828;display:flex;align-items:center;gap:8px}
+.rblk>h4 em{font-style:normal;width:22px;height:22px;border-radius:50%;background:#EAF0FD;color:#1F4FD1;display:grid;place-items:center;font-size:12px;font-weight:700}
+#regForm>h3{margin-bottom:10px}
+/* ===== Inicio (tablero) ===== */
+#home{max-width:1400px;margin:0 auto;padding:20px 24px 40px}
+.dash-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.dash-bar .sp{flex:1}
+.dnav{border:1px solid var(--ui-line);background:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:16px;color:#101828}
+.dnav[disabled]{opacity:.35;cursor:default}
+.dash-src{font-size:12px;color:#8A5A00;background:#FFF4D6;border-radius:999px;padding:4px 10px}
+.dkpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dcard{background:#fff;border:1px solid var(--ui-line);border-radius:12px;padding:16px 18px;min-width:0}
+a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-color:#B9C7E6;box-shadow:0 4px 14px rgba(20,30,60,.07)}
+.dk{border-top:3px solid #1F4FD1}.dk.c{border-top-color:#C62828}.dk.f{border-top-color:#D97706}.dk.d{border-top-color:#6B4FBB}
+.dk .l{color:var(--ui-muted);font-size:12.5px}.dk .v{font-size:28px;font-weight:700;margin:4px 0 2px;color:#101828;font-variant-numeric:tabular-nums}
+.dk .s{font-size:12px;color:var(--ui-muted)}.dk .s.up{color:#C62828}.dk .s.dn{color:#2E7D32}
+.drow{display:grid;gap:14px;margin-top:14px}.drow.r1{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.drow.r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}.drow.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.dcard h3{margin:0 0 12px;font-size:14.5px;color:#101828;font-family:var(--font-ui)}.dcard h3 small{color:var(--ui-muted);font-weight:400;font-size:12px;margin-left:6px}
+.dbars{display:flex;gap:10px;align-items:flex-end;height:180px}
+.dbar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-size:11.5px;color:var(--ui-muted);min-width:0;height:100%}
+.dbar b{color:#101828;font-size:12px}.dstk{width:100%;max-width:42px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;min-height:2px;background:#EEF1F6}
+.dstk span{display:block}.dbar i{font-style:normal;white-space:nowrap}
+.dleg{display:flex;gap:14px;font-size:12px;color:var(--ui-muted);margin-top:10px}.dleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dhb{display:grid;grid-template-columns:minmax(0,140px) 1fr 30px;gap:8px;align-items:center;font-size:12.5px;margin:7px 0}
+.dhb .t{height:9px;background:#EEF1F6;border-radius:5px;overflow:hidden}.dhb .t span{display:block;height:100%;border-radius:5px}.dhb b{text-align:right}
+.dtab{width:100%;border-collapse:collapse;font-size:12.5px}.dtab th{color:var(--ui-muted);font-weight:600;text-align:left;padding:6px 8px;border-bottom:1px solid var(--ui-line);font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+.dtab td{white-space:normal;padding:7px 8px;border-bottom:1px solid #F0F2F6;vertical-align:middle}.dtab small{color:var(--ui-muted)}#dbUlt td:nth-child(-n+2){white-space:nowrap}
+.dtag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.dvac{color:var(--ui-muted);font-size:13px;padding:8px 0}
+.dcam{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dcam div{background:#F6F8FB;border-radius:10px;padding:10px 12px}.dcam b{display:block;font-size:24px;color:#101828}.dcam span{font-size:12px;color:var(--ui-muted)}
+.dturn{display:flex;gap:10px;flex-wrap:wrap}.dturn div{flex:1;min-width:110px;background:#F6F8FB;border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--ui-muted)}.dturn b{display:block;font-size:22px;color:#101828}
+.dnota{font-size:12px;color:var(--ui-muted);margin-top:14px}
+/* ===== Celular / tablet ===== */
+@media (max-width:900px){
+ body{padding-left:0;padding-bottom:66px}
+ .topbar{transform:translateX(-100%);transition:transform .2s;width:260px;box-shadow:0 0 40px rgba(0,0,0,.3)}
+ body.menu-ab .topbar{transform:none}
+ body.menu-ab .sb-fondo{display:block;position:fixed;inset:0;background:rgba(10,20,40,.4);z-index:35}
+ .ham{display:block}
+ .appbar{padding:8px 12px;gap:8px;min-height:54px}.appbar .ab-c,.appbar #abSync,.appbar .uchip > button span,.appbar .uchip > button small{display:none}
+ .appbar .uchip > button{padding:3px}.appbar h1{font-size:16px}.abpill{font-size:11.5px;padding:4px 9px}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--ui-line);justify-content:space-around;padding:6px 0 8px}
+ .mbar a,.mbar button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ui-muted);text-decoration:none;background:none;border:0;font-family:inherit;padding:2px 8px;cursor:pointer}
+ .mbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ .mbar .on{color:#1F4FD1;font-weight:700}
+ #home{padding:12px 12px 24px}.dkpis{grid-template-columns:1fr 1fr;gap:10px}.dkpis .dk:first-child{grid-column:1/-1}.dk .v{font-size:24px}
+ .drow.r1,.drow.r2,.drow.r3{grid-template-columns:1fr}.dcard{padding:14px}
+ .dbars{gap:6px;height:160px}.dbar i{font-size:10.5px}
+ .dtab .hm{display:none}
+ .app{padding:12px}
+ .gate{z-index:990}
+ #toasts{top:62px}
+ #secCamaras,#secOperadores,#secDiario,#secPpt,#secLog,#secUsr,#secMatriz,#secRegistro{padding:12px}
+}
+@media (max-width:700px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid label.w2,.fgrid label.w3{grid-column:1/-1}#regTabla,#secUsr .box,.log-tabla{overflow-x:auto;max-width:100%}}
+</style>
 </head>
 <body>
 <header class="topbar">
-  <div class="tb-brand" onclick="irA('')"><img class="mxlogo" alt="CHEC"><b>Control de Fatiga · CHEC</b></div>
-  <nav><a href="#" data-sec="">Menú</a><a href="#registro" data-sec="registro">Registro</a><a href="#reportes" data-sec="reportes">Reportes</a><a href="#matriz" data-sec="matriz">Matriz de respuesta</a><a href="#operadores" data-sec="operadores">Operadores</a><a href="#camaras" data-sec="camaras">Cámaras</a><a href="#diario" data-sec="diario">Correo diario</a><a href="#presentacion" data-sec="presentacion">Presentación semanal</a><a href="#historial" data-sec="historial">Historial</a><a href="#usuarios" data-sec="usuarios" id="navUsuarios" class="hidden">Usuarios</a></nav>
-  <div class="uchip hidden" id="uChip"><button type="button" id="uBtn"><span id="uNom"></span><small id="uRol"></small></button><div class="umenu hidden" id="uMenu"><button type="button" id="uClave">Cambiar contraseña</button><button type="button" id="uSalir">Cerrar sesión</button></div></div>
+  <div class="tb-brand" onclick="irA('')"><img class="mxlogo" alt="CHEC"><b>Control de Fatiga<small>Zona Minera 2 · Marcona</small></b></div>
+  <nav id="mainNav" aria-label="Módulos"><span class="ngrp">Operación</span><a href="#" data-sec=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Inicio</span></a><a href="#registro" data-sec="registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4M12 17.5v.01"/></svg><span>Registro de alertas</span><b class="nbadge hidden" id="navPend" title="Actas o seguimientos pendientes"></b></a><a href="#operadores" data-sec="operadores"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/></svg><span>Operadores</span></a><a href="#camaras" data-sec="camaras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg><span>Cámaras</span></a><span class="ngrp">Análisis</span><a href="#reportes" data-sec="reportes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg><span>Reportes</span></a><a href="#diario" data-sec="diario"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>Correo diario</span></a><a href="#presentacion" data-sec="presentacion"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4M8 21h8M6 13l3-3 3 2 5-5"/></svg><span>Presentación semanal</span></a><span class="ngrp">Referencia</span><a href="#matriz" data-sec="matriz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg><span>Matriz de respuesta</span></a><span class="ngrp">Administración</span><a href="#historial" data-sec="historial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Historial</span></a><a href="#usuarios" data-sec="usuarios" id="navUsuarios" class="hidden"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Usuarios</span></a></nav>
 </header>
+<div class="sb-fondo" id="sbFondo"></div>
+<div class="appbar" id="appBar"><button type="button" class="ham" id="sbAbrir" aria-label="Abrir menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div class="ab-t"><div class="ab-c" id="abCrumb"></div><h1 id="abTit">Inicio</h1></div><span class="sp"></span><span class="abpill t hidden" id="abTurno"></span><span class="abpill" id="abSync">Sin conexión</span>
+  <div class="uchip hidden" id="uChip"><button type="button" id="uBtn"><i class="uav" id="uAv"></i><span id="uNom"></span><small id="uRol"></small></button><div class="umenu hidden" id="uMenu"><button type="button" id="uClave">Cambiar contraseña</button><button type="button" id="uSalir">Cerrar sesión</button></div></div>
+</div>
+<nav class="mbar" id="mBar" aria-label="Accesos rápidos"><a href="#" data-sec=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Inicio</a><a href="#registro" data-sec="registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9.5 17H2.5z"/><path d="M12 10v4M12 17.5v.01"/></svg>Registro</a><a href="#camaras" data-sec="camaras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>Cámaras</a><a href="#reportes" data-sec="reportes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17v-3M12 17v-5M15 17v-2"/></svg>Reportes</a><button type="button" id="mMas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>Más</button></nav>
 <div class="gate hidden" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTit">
  <form class="gbox" id="gForm" autocomplete="on">
   <img class="mxlogo" alt="CHEC">
@@ -421,18 +522,13 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
  </div>
 </section>
 <section class="sec" id="home">
-  <h2>Control de Fatiga y Somnolencia</h2>
-  <p>Sistema antifatiga E-Mine · Zona Minera 2, Marcona. Elige una sección.</p>
-  <div class="menu-grid">
-    <a class="menu-card" href="#registro"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div><div><h3>Registro de alertas</h3><p>Registra alerta por alerta en la base de datos compartida (Google Sheets). Calcula solo el turno, la guardia, el operador, el nivel y si es segundo evento o reincidencia.</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#reportes"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div><h3>Reportes</h3><p>Toma la base en línea (o un Excel) y genera los reportes por día, turno, semana, mes u operador, en vista de presentación o detallado, con descarga en PDF.</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#matriz"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><div><h3>Matriz de respuesta</h3><p>Qué hacer ante cada alerta de E-Mine: a quién comunicar, la pausa o medida y cómo se reporta. Se puede descargar como imagen.</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#operadores"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/></svg></div><div><h3>Operadores</h3><p>Operador designado a cada camión y excavadora, turno por turno. De aquí salen los nombres para el registro, los reportes y el correo. Genera el Excel de seguimiento para el grupo.</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#camaras"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div><div><h3>Cámaras</h3><p>Marca turno por turno qué camiones tienen la cámara de rostro y la de vía frontal disponibles. Calcula porcentajes, mejoras y caídas, y genera el reporte en PDF o texto para WhatsApp.</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#diario"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div><div><h3>Correo diario</h3><p>Arma el correo del día anterior: fatigas y pausas por turno, protocolo, check list y gráfico del mes. También genera los 2 PDF adjuntos (reporte del día y evidencias de pausas activas).</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#presentacion"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4M8 21h8M6 13l3-3 3 2 5-5"/></svg></div><div><h3>Presentación semanal</h3><p>Genera el PowerPoint «Reporte semanal de control de fatiga» con la plantilla de siempre: portada, alertas, operadores y guardias, críticas y moderadas, eventos de fatiga y cámaras (rostro, frontal y audio).</p><span class="go">Abrir →</span></div></a>
-    <a class="menu-card" href="#historial"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>Historial de acciones</h3><p>Quién hizo qué y cuándo: alertas nuevas, ediciones (con lo que cambió), eliminaciones, importaciones, operadores, cámaras, correo diario, actas subidas y descargas.</p><span class="go">Abrir →</span></div></a>
-  </div>
+ <div class="dash-bar"><button type="button" class="dnav" id="dbPrev" aria-label="Semana anterior">‹</button><span class="abpill" id="dbRango">Semana</span><button type="button" class="dnav" id="dbNext" aria-label="Semana siguiente">›</button>
+  <span class="dash-src hidden" id="dbSrc"></span><span class="sp"></span><button type="button" class="btn" id="dbVerRep">Ver reporte semanal</button><a class="btn pri" href="#registro" id="dbNueva">+ Registrar alerta</a></div>
+ <div class="dkpis" id="dbKpis"></div>
+ <div class="drow r1"><div class="dcard" id="dbDias"></div><div class="dcard" id="dbNiv"></div></div>
+ <div class="drow r2"><div class="dcard" id="dbTipos"></div><div class="dcard" id="dbEqs"></div><div class="dcard" id="dbUlt"></div></div>
+ <div class="drow r3"><a class="dcard" href="#camaras" id="dbCam"></a><div class="dcard" id="dbTurno"></div></div>
+ <p class="dnota" id="dbNota"></p>
 </section>
 <section class="sec" id="secRegistro">
  <div class="reg">
@@ -452,20 +548,25 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
   <div class="reg-grid">
    <form class="box" id="regForm" autocomplete="off">
     <h3 id="regTitulo">Nueva alerta</h3>
-    <div class="fgrid">
+    <div class="rblk"><h4><em>1</em>Evento</h4><div class="fgrid">
      <label><span>Fecha <i class="req">*</i></span><input type="date" id="rFecha" required></label>
      <label><span>Hora de alerta <i class="req">*</i></span><input type="time" id="rHora" required></label>
+     <label class="w2"><span>Resultado <i class="req">*</i></span><select id="rRes"><option value="C">C · Confirmada</option><option value="FP">FP · Falso positivo</option><option value="NV">NV · No verificable</option></select></label>
+    </div></div>
+    <div class="rblk"><h4><em>2</em>Equipo y operador</h4><div class="fgrid">
      <label><span>Equipo <i class="req">*</i></span><input type="text" id="rEquipo" list="eqList" placeholder="DT-0XX" required></label>
-     <label><span>Resultado <i class="req">*</i></span><select id="rRes"><option value="C">C · Confirmada</option><option value="FP">FP · Falso positivo</option><option value="NV">NV · No verificable</option></select></label>
+     <label class="w3">Operador reemplazo (solo si no es el asignado)<input type="text" id="rReem" list="regOpList"></label>
+    </div></div>
+    <div class="rblk"><h4><em>3</em>Clasificación</h4><div class="fgrid">
      <label class="w2"><span>Tipo de alerta (E-Mine) <i class="req">*</i></span><select id="rTipo" required></select></label>
-     <label class="w2">Operador reemplazo (solo si no es el asignado)<input type="text" id="rReem" list="regOpList"></label>
+     <label class="w2">¿Cuenta en el reporte?<select id="rRep"><option value="Sí">Sí, va al reporte</option><option value="No">No, no va al reporte</option></select></label>
+    </div></div>
+    <div class="rblk"><h4><em>4</em>Comunicación y medida</h4><div class="fgrid">
      <label>Hora de comunicación<input type="time" id="rHcom"></label>
      <label>Hora de respuesta<input type="time" id="rHres"></label>
      <label>Pausa activa<select id="rPausa"><option></option><option>Voluntaria</option><option>Obligatoria</option><option>No realizó</option><option>No aplica</option></select></label>
-     <label class="w4">Acción adoptada<input type="text" id="rAcc" list="accList" placeholder="Elige de la lista o escribe lo dispuesto por la Supervisión"></label>
      <label>Tiempo detenido (min)<input type="number" id="rDet" min="0"></label>
-     <label class="w2">Observaciones<input type="text" id="rObs"></label>
-     <label>Asistente<input type="text" id="rAsis"></label>
+     <label class="w4">Acción adoptada<input type="text" id="rAcc" list="accList" placeholder="Elige de la lista o escribe lo dispuesto por la Supervisión"></label>
      <label class="w4 decl-chk hidden" id="rDeclW"><input type="checkbox" id="rDecl"> Se tomó <b>Declaración de fatiga (Anexo 2)</b> por disposición de la Supervisión</label>
      <fieldset class="w4 reit hidden" id="rReit"><legend>Declaración de fatiga (Anexo 2)</legend>
       <div class="fgrid">
@@ -477,8 +578,11 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
        <label class="w4">Observación del acta (lo que hay que alertar al leerla)<input type="text" id="rActaObs"></label>
       </div>
      </fieldset>
-     <label class="w2">¿Cuenta en el reporte?<select id="rRep"><option value="Sí">Sí, va al reporte</option><option value="No">No, no va al reporte</option></select></label>
-    </div>
+    </div></div>
+    <div class="rblk"><h4><em>5</em>Observaciones</h4><div class="fgrid">
+     <label class="w3">Observaciones<input type="text" id="rObs"></label>
+     <label>Asistente<input type="text" id="rAsis"></label>
+    </div></div>
     <div class="reg-actions"><button type="submit" class="btn pri" id="regGuardar">Guardar alerta</button><button type="button" class="btn" id="regNuevo">Limpiar</button><span class="reg-msg" id="regMsg"></span></div>
    </form>
    <div class="box" id="regCalc"><h3>Datos calculados</h3><div id="regCalcBody" class="reg-msg">Completa fecha, hora, equipo y tipo.</div></div>
@@ -2775,6 +2879,7 @@ function mostrarSec(){
   const id = h==='reportes' ? 'secReportes' : h==='matriz' ? 'secMatriz' : h==='camaras' ? 'secCamaras' : h==='operadores' ? 'secOperadores' : h==='diario' ? 'secDiario' : h==='presentacion' ? 'secPpt' : h==='historial' ? 'secLog' : h==='usuarios' ? 'secUsr' : h==='registro' ? 'secRegistro' : 'home';
   document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on', x.id===id));
   document.querySelectorAll('.topbar nav a').forEach(a=>a.classList.toggle('on', a.dataset.sec===h || (!h && a.dataset.sec==='') ));
+  try { shellSec(h); if (id==='home') dashPintar(); } catch(e){ console.error(e); }
   if (id==='secReportes') requestAnimationFrame(()=>{ try{ render(); }catch(e){ try{ ajustarPres(); }catch(_){} } });
   if (id==='secMatriz') requestAnimationFrame(ajustarMatriz);
   if (id==='secCamaras') camMostrar();
@@ -2786,6 +2891,98 @@ function mostrarSec(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', mostrarSec);
+
+/* ===== Diseño: menú lateral, barra superior y tablero de Inicio ===== */
+const SHELL_TIT = {'':['Operación','Inicio'], registro:['Operación','Registro de alertas'], operadores:['Operación','Operadores'], camaras:['Operación','Cámaras'],
+  reportes:['Análisis','Reportes'], diario:['Análisis','Correo diario'], presentacion:['Análisis','Presentación semanal'], matriz:['Referencia','Matriz de respuesta'],
+  historial:['Administración','Historial de acciones'], usuarios:['Administración','Usuarios']};
+const SHELL = { sync: null };
+function shellSec(h){
+  const t = SHELL_TIT[h] || SHELL_TIT[''];
+  $('abCrumb').textContent = t[0]; $('abTit').textContent = t[1];
+  document.querySelectorAll('#mBar a').forEach(a=>a.classList.toggle('on', a.dataset.sec===h));
+  document.body.classList.remove('menu-ab');
+  shellEstado();
+}
+function shellEstado(){
+  try {
+    const a = camTurnoActual(), D = S.full || S.data;
+    const g = D && D.rol ? D.rol(a.f, a.t) : '';
+    $('abTurno').textContent = `Turno ${a.t}${g ? ' · Guardia '+g : ''}`; $('abTurno').classList.remove('hidden');
+  } catch(e){}
+  const ok = REG.ses && REG.ses.token;
+  if (SHELL.sync){ $('abSync').className='abpill'; $('abSync').textContent = 'Actualizado ' + String(SHELL.sync.getHours()).padStart(2,'0')+':'+String(SHELL.sync.getMinutes()).padStart(2,'0'); }
+  else { $('abSync').className = 'abpill'+(ok?'':' err'); $('abSync').textContent = ok ? 'Conectando…' : 'Sin conexión'; }
+  if (REG.ses && REG.ses.nombre){ const p = REG.ses.nombre.trim().split(/\s+/); $('uAv').textContent = ((p[0]||'')[0]||'') + ((p.length>2 ? p[p.length-2] : p[1]||'')[0]||''); }
+}
+function shellCargado(){ SHELL.sync = new Date(); shellEstado(); if (!location.hash || location.hash==='#') dashPintar(); }
+function shellPend(n){ const b = $('navPend'); if (!b) return; b.textContent = n; b.classList.toggle('hidden', !n); }
+$('sbAbrir').addEventListener('click', ()=>document.body.classList.add('menu-ab'));
+$('mMas').addEventListener('click', ()=>document.body.classList.add('menu-ab'));
+$('sbFondo').addEventListener('click', ()=>document.body.classList.remove('menu-ab'));
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') document.body.classList.remove('menu-ab'); });
+
+const DASH = { ini: null };
+function dashBase(){
+  // la base en línea manda; sin conexión se usa lo que esté cargado en Reportes (ejemplo o Excel)
+  if (REG.bd && REG.bd.length > 1){ try { return {D: procesar(regRaw()), src: 'nube'}; } catch(e){} }
+  return {D: S.full || S.data, src: S.fuente};
+}
+function dashPintar(){
+  const {D, src} = dashBase(); if (!D) return;
+  const recs = D.recs.filter(r=>!S.excl.has(r.tipo));
+  const hoy = weekStart(camTurnoActual().f);
+  if (DASH.ini == null) DASH.ini = src==='nube' || !recs.length ? hoy : Math.min(hoy, weekStart(Math.max(...recs.map(r=>r.fg))));
+  const ini = DASH.ini, fin = ini + 6;
+  const w = recs.filter(r=>r.fg>=ini && r.fg<=fin), prev = recs.filter(r=>r.fg>=ini-7 && r.fg<ini);
+  $('dbRango').textContent = `Semana ${fmt(ini)} – ${fmt(fin)}`;
+  $('dbNext').disabled = ini >= hoy;
+  $('dbSrc').classList.toggle('hidden', src==='nube'); $('dbSrc').textContent = src==='ejemplo' ? 'Datos de ejemplo: inicia sesión para ver la base' : 'Datos del Excel cargado en Reportes';
+  const cnt = (a,f)=>{ const o = new Map(); a.forEach(r=>{ const k = f(r); o.set(k,(o.get(k)||0)+1); }); return [...o].sort((x,y)=>y[1]-x[1]); };
+  const n = w.length, crit = w.filter(r=>r.nivel==='Crítico').length, fat = w.filter(r=>r.fat), decl = w.filter(r=>tieneDecl(r.acta, r.acc, r.evid)).length;
+  const dif = n - prev.length, pct = prev.length ? Math.round(Math.abs(dif)/prev.length*100) : null;
+  const gs = cnt(w, r=>r.g).filter(x=>x[0]);
+  const gTop = gs.length ? gs.filter(x=>x[1]===gs[0][1]).map(x=>x[0]).join(' y ') : '–';
+  const k = (c, l, v, sub, cls='') => `<a class="dcard dk ${c}" href="#reportes" data-k="1"><div class="l">${l}</div><div class="v">${v}</div><div class="s ${cls}">${sub}</div></a>`;
+  $('dbKpis').innerHTML =
+    k('', 'Alertas de la semana', n, prev.length || n ? (dif===0 ? `Igual que la semana anterior (${prev.length})` : `${dif>0?'▲':'▼'} ${pct!=null ? pct+'%' : Math.abs(dif)} vs semana anterior (${prev.length})`) : 'Sin alertas', dif>0 ? 'up' : dif<0 ? 'dn' : '')
+   + k('c', 'Nivel crítico', crit, n ? Math.round(crit/n*100)+'% del total' : '—')
+   + k('f', 'Eventos de fatiga', fat.length, 'Bostezo frecuente y conducción con fatiga')
+   + k('d', 'Declaraciones de fatiga', decl, 'con declaración registrada')
+   + k('', 'Guardia con más alertas', gTop, ['A','B','C'].map(g=>g+': '+(w.filter(r=>r.g===g).length)).join(' · '));
+  // por día y turno
+  const dias = []; for (let d=ini; d<=fin; d++) dias.push([d, w.filter(r=>r.fg===d && r.turno==='Día').length, w.filter(r=>r.fg===d && r.turno!=='Día').length]);
+  const mx = Math.max(1, ...dias.map(x=>x[1]+x[2]));
+  $('dbDias').innerHTML = `<h3>Alertas por día y turno<small>${fmtC(ini)} al ${fmtC(fin)}</small></h3><div class="dbars">${dias.map(([d,a,b])=>`<div class="dbar" title="${fmtS(d)}: ${a} día, ${b} noche"><b>${a+b}</b><div class="dstk" style="height:${(a+b)/mx*130}px"><span style="flex:${a};background:#5B8CFF"></span><span style="flex:${b};background:#0F2A5F"></span></div><i>${fmtS(d).split(' ').slice(0,2).join(' ')}</i></div>`).join('')}</div><div class="dleg"><span><i style="background:#5B8CFF"></i>Día</span><span><i style="background:#0F2A5F"></i>Noche</span></div>`;
+  const hb = (lab, v, max, col) => `<div class="dhb"><span>${esc(lab)}</span><div class="t"><span style="width:${max? v/max*100 : 0}%;background:${col}"></span></div><b>${v}</b></div>`;
+  $('dbNiv').innerHTML = `<h3>Por nivel de riesgo</h3>` + (n ? NIVELES.map(v=>hb(v, w.filter(r=>r.nivel===v).length, n, NIV_COL[v])).join('') : '<div class="dvac">Sin alertas en esta semana.</div>');
+  const tp = cnt(w, r=>r.tipo).slice(0,6);
+  $('dbTipos').innerHTML = `<h3>Tipos más frecuentes</h3>` + (tp.length ? tp.map(x=>hb(x[0], x[1], tp[0][1], '#1F4FD1')).join('') : '<div class="dvac">Sin alertas en esta semana.</div>');
+  const eqs = cnt(fat, r=>r.eq).slice(0,5);
+  $('dbEqs').innerHTML = `<h3>Equipos con más eventos de fatiga</h3>` + (eqs.length ? `<table class="dtab"><tr><th>Equipo</th><th>Operador</th><th>Ev.</th></tr>${eqs.map(([eq,c])=>{ const op = cnt(fat.filter(r=>r.eq===eq), r=>r.oper)[0][0]; return `<tr><td><b>${esc(eq)}</b></td><td>${esc(op)}</td><td>${c}</td></tr>`; }).join('')}</table>` : '<div class="dvac">Sin eventos de fatiga en esta semana.</div>');
+  const ult = w.slice(-6).reverse();
+  const tag = v => `<span class="dtag" style="background:${NIV_COL[v]||'#D0D4DC'}22;color:${v==='Condición del sistema'||v==='Sin clasificar'?'#475569':NIV_COL[v]};filter:saturate(1.3) brightness(.8)">${esc(v)}</span>`;
+  $('dbUlt').innerHTML = `<h3>Últimas alertas de la semana</h3>` + (ult.length ? `<table class="dtab"><tr><th>Fecha</th><th>Equipo</th><th>Tipo</th><th class="hm">Nivel</th></tr>${ult.map(r=>`<tr><td>${fmtC(r.fg)} <small>${r.turno}</small></td><td>${esc(r.eq)}</td><td>${esc(r.tipo)}</td><td class="hm">${tag(r.nivel)}</td></tr>`).join('')}</table>` : '<div class="dvac">Sin alertas en esta semana.</div>');
+  // cámaras: último turno guardado
+  let cam = '<h3>Cámaras · último turno guardado</h3>';
+  const ct = (typeof CAM!=='undefined' && CAM.turnos) ? camLista() : [];
+  if (ct.length){ const u = ct[ct.length-1], st = camStats(u.eq), p = x => st.base ? Math.round(x/st.base*100)+'%' : '—';
+    cam = `<h3>Cámaras<small>${fmtS(u.f)} · ${u.t}</small></h3><div class="dcam"><div><b>${p(st.r)}</b><span>Rostro operativo · ${st.r} de ${st.base}</span></div><div><b>${p(st.fr)}</b><span>Vía frontal operativa · ${st.fr} de ${st.base}</span></div></div>${st.pend ? `<div class="dnota" style="margin-top:8px">${st.pend} camiones sin marcar en ese turno.</div>` : ''}`; }
+  else cam += '<div class="dvac">Todavía no hay turnos de cámaras guardados.</div>';
+  $('dbCam').innerHTML = cam;
+  try { const a = camTurnoActual(), gd = D.rol(a.f,'Día'), gn = D.rol(a.f,'Noche'), gx = 'ABC'.replace(gd,'').replace(gn,'');
+    $('dbTurno').innerHTML = `<h3>Guardias de hoy<small>${fmtS(a.f)}</small></h3><div class="dturn"><div>Turno día<b>${gd}</b></div><div>Turno noche<b>${gn}</b></div><div>Descanso<b>${gx}</b></div></div>`;
+  } catch(e){ $('dbTurno').innerHTML = ''; }
+  $('dbNota').textContent = S.excl.size ? `Igual que en Reportes, no se cuentan: ${[...S.excl].join(', ')}.` : '';
+}
+$('dbPrev').addEventListener('click', ()=>{ DASH.ini -= 7; dashPintar(); });
+$('dbNext').addEventListener('click', ()=>{ DASH.ini += 7; dashPintar(); });
+$('dbVerRep').addEventListener('click', ()=>{
+  if (REG.bd && REG.bd.length > 1 && S.fuente!=='nube'){ try { cargarDatos(regRaw(),'nube','Base en línea (Google Sheets)'); } catch(e){} }
+  if (DASH.ini != null){ S.fecha = DASH.ini; $('fecha').value = toISO(DASH.ini); }
+  setTipo('semanal'); irA('reportes');
+});
+$('dbKpis').addEventListener('click', e=>{ if (e.target.closest('[data-k]')){ e.preventDefault(); $('dbVerRep').click(); } });
 document.querySelectorAll('.mxlogo').forEach(i=>i.src=LOGO);
 mostrarSec();
 function ajustarMatriz(){
@@ -2834,8 +3031,8 @@ const regGuardarCfg = () => { try { localStorage.setItem('fatigaCfg', JSON.strin
 try { REG.ses = JSON.parse(localStorage.getItem('fatigaSesion')||'null'); } catch(e){ REG.ses = null; }
 const regListo = () => !!(REG.url && REG.ses && REG.ses.token && REG.ses.exp > Date.now() && !REG.ses.cambiar);
 async function regApiGet(){
-  const r = await fetch(REG.url + (REG.url.includes('?')?'&':'?') + 'token=' + encodeURIComponent(REG.ses ? REG.ses.token : ''));
-  const j = await r.json(); if (!j.ok) return sesionError(j.error); return j;
+  // la lectura va por POST para que la sesión no quede en la dirección (historial del navegador, registros de Google)
+  return regApiPost({action:'leer'});
 }
 async function regApiPost(body){
   const r = await fetch(REG.url, {method:'POST', body: JSON.stringify(Object.assign({token: REG.ses ? REG.ses.token : ''}, body))});
@@ -2870,6 +3067,7 @@ async function regCargar(silencioso){
     $('regEstado').className='reg-msg ok'; $('regEstado').textContent = `Conectado · ${REG.bd.length-1} alertas en la base · ${REG.ops.length-1} operadores`;
     $('regOpList').innerHTML = asigNombres().map(n=>`<option value="${esc(n)}">`).join('');
     regTabla(); regCalc(); regPendientes();
+    try { shellCargado(); } catch(e){}
     if (REG.bd.length > 1){ try { cargarDatos(regRaw(), 'nube', 'Base en línea (Google Sheets)'); } catch(e){} }
     if (location.hash==='#diario') diaMostrar();
     if (location.hash==='#presentacion') pptMostrar();
@@ -2997,6 +3195,7 @@ function regPendientes(){
       resp:r[findCol(H,'Responsable de la acción')]||'', acta:r[findCol(H,'Acta de declaración')]||'', rev:r[findCol(H,'Acta revisada')]||'', obs:r[findCol(H,'Observación del acta')]||''}))
     .filter(x=>(x.tipo==='Conducción con fatiga reiterada' || String(x.acta||'').trim()) && x.res!=='FP');
   const pend = reits.filter(x=>x.acta!=='Recibida' || x.rev!=='Sí' || !x.resp);
+  try { shellPend(pend.length); } catch(e){}
   const alertas = reits.filter(x=>x.obs.trim());
   const reinc = reincidentes(D.recs, D).filter(o=>o.dias>=UMBRAL_DIAS);
   let h = `<h3>Actas y seguimiento</h3>`;

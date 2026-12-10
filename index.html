@@ -565,6 +565,69 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
 @media (max-width:1100px){.fgrid.rf3{grid-template-columns:1fr 1fr}.fgrid.rf3 .w2{grid-column:1/-1}}
 @media (max-width:700px){.fgrid.rf1,.fgrid.rf3{grid-template-columns:minmax(0,1fr)}.fgrid.rf1 .rop{flex-direction:column;align-items:stretch;gap:4px}.tnow input{min-width:0;width:100%}}
 @media (max-width:700px){.rtabs button{padding:9px 10px;font-size:13px}.rtt .hm{display:none}.rtt td{white-space:normal;padding:6px 4px}.rtt td:nth-child(3),.rtt th:nth-child(3){display:none}}
+
+/* ===== Reportes: barra de controles arriba ===== */
+#secReportes .app{display:flex;flex-direction:column;align-items:stretch;gap:14px;max-width:none;padding:16px 24px 30px;min-width:0}
+#secReportes .app>*{min-width:0;max-width:100%}
+.panel.rbar{position:sticky;top:62px;z-index:20;gap:8px;padding:12px 16px;border-radius:12px}
+.rb-top{display:flex;gap:12px;align-items:center}.rb-top .rb-fuente{margin-left:auto;flex:none}
+.rr-row{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:2px;min-width:0}
+.rr-row .rb-l{margin:0 4px 0 0;white-space:nowrap}
+.rbar .step{border-top:0;padding-top:0}
+.rr{border:1px solid var(--ui-line);background:#fff;border-radius:10px;padding:4px 10px;text-align:left;cursor:pointer;font:inherit;line-height:1.2;white-space:nowrap}
+.rr b{display:block;font-size:13px;color:#101828}.rr small{font-size:11.5px;color:var(--ui-muted)}
+.rr:hover{border-color:#B9C7E6;background:#F7F9FD}.rr[aria-pressed="true"]{border-color:#1F3E9C;background:#EAF0FD}.rr[aria-pressed="true"] b{color:#1F3E9C}
+.rb-main{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;border-top:1px solid #EEF1F6;padding-top:10px}
+.rb-main .sp{flex:1}
+.rb-f{display:flex;flex-direction:column;gap:4px}.rb-f.step{gap:4px}.rb-f.hidden{display:none}
+.rb-l{font-size:11px;font-weight:700;color:var(--ui-muted);text-transform:uppercase;letter-spacing:.04em}
+.rb-f .row{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.rb-f input[type=date],.rb-f input[type=text]{height:36px;padding:0 8px;font-size:13.5px}.rb-f input[type=date]{width:150px}
+.rbar .btn{height:36px;padding:0 12px;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center}
+.rb-f label.rb-l{font-size:11px;font-weight:700;color:var(--ui-muted);text-transform:uppercase;letter-spacing:.04em;margin:0}
+.rb-info .rol .pill,.rb-info .rol b{font-size:12.5px}
+.rdd{position:relative}
+.rdd-b{border:1px solid #CFD6E2;background:#fff;border-radius:8px;height:36px;padding:0 12px;font:inherit;font-weight:600;font-size:13.5px;color:#101828;cursor:pointer;white-space:nowrap}
+.rdd-b:hover{border-color:#B9C7E6}.rdd-b.activo{border-color:#D97706;background:#FFF7E6;color:#8A4B00}
+.rdd-b.fuente.ok{color:#2E7D32;border-color:#CBE8D2;background:#F3FAF5}.rdd-b.fuente.ej{color:#8A4B00;border-color:#F3D19A;background:#FFF7E6}.rdd-b.fuente.arch{color:#1F4FD1;border-color:#C9D7FA;background:#EAF0FD}
+#descBtn{height:36px;white-space:nowrap}
+.rdd-p{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:30;background:#fff;border:1px solid #C9D7FA;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,48,.18);padding:12px;min-width:280px}
+.rdd.open .rdd-p{display:block}.rdd-p.der{left:auto;right:0}.rdd-p.izq{left:0!important;right:auto!important}.rdd-p.der2{left:auto;right:0}
+.rb-top .rb-desc{flex:none}
+.rdd-t{display:block;font-size:13px;margin-bottom:6px}
+#ddTipo .rdd-p{width:440px}#ddTipo .seg{grid-template-columns:1fr 1fr}
+#ddFiltro .rdd-p{width:460px}#ddFiltro .chkl{grid-template-columns:1fr 1fr}
+#ddFuente .rdd-p{width:320px}#ddDesc .rdd-p{width:250px;display:none}#ddDesc.open .rdd-p{display:flex;flex-direction:column;gap:8px}
+#vistas{display:inline-flex;grid-template-columns:none;gap:0;border:1px solid #CFD6E2;border-radius:8px;overflow:hidden}
+#vistas button{border:0;border-radius:0;height:34px;padding:0 12px;display:flex;align-items:center}#vistas button small{display:none}
+#vistas button+button{border-left:1px solid #CFD6E2}
+.rb-info{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ui-muted)}
+.rb-info .rol{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:12.5px}.rb-info .rol span{color:var(--ui-muted)}.rb-info .rol b{font-weight:600;color:#101828;margin-right:6px}
+#secReportes .hidden.rb-info,#pFecha.hidden + * {}
+.rb-idx{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px solid #EEF1F6;padding-top:8px}
+.rb-hojas{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rb-hojas button,.rb-zoom button{border:1px solid var(--ui-line);background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:600;color:#374151;cursor:pointer}
+.rb-hojas button:hover{border-color:#B9C7E6;background:#F7F9FD}
+.rb-zoom{display:inline-flex;gap:4px}.rb-zoom button[aria-pressed="true"]{background:#101828;color:#fff;border-color:#101828}
+.rb-idx .sp{flex:1}
+.rbar .rb-mas{display:none}
+#secReportes .out{background:#E9EDF3;border-radius:12px;padding:14px}
+@media (max-width:900px){
+ #secReportes .app{padding:10px}
+ .panel.rbar{position:static}
+ .rbar .rb-mas{display:flex;width:100%}
+ .rbar:not(.abierta) .rb-main,.rbar:not(.abierta) .rb-info{display:none}
+ .rb-top{flex-direction:column;align-items:stretch}.rb-top .rb-fuente{margin-left:0}.rbar:not(.abierta) .rb-fuente{display:none}
+ .rbar:not(.abierta) .rb-main{border-top:0;padding-top:0}
+ .rb-main{flex-direction:column;align-items:stretch}.rb-top .rb-desc{order:-1}
+ #descBtn{width:100%}
+ .rdd-p,.rdd-p.der{position:fixed;left:10px!important;right:10px!important;top:auto;bottom:70px;width:auto!important;max-height:70vh;overflow:auto}
+ #ddTipo .seg,#ddFiltro .chkl{grid-template-columns:1fr 1fr}
+ .rdd-b{width:100%;text-align:left}
+ .rb-f .row{flex-wrap:wrap}
+ .rb-zoom{display:none}
+ #secReportes .out{padding:8px}
+}
 /* ===== Celular / tablet ===== */
 @media (max-width:900px){
  body{padding-left:0;padding-bottom:66px}
@@ -926,22 +989,29 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
 </section>
 <section class="sec" id="secReportes">
 <div class="app">
-  <aside class="panel" aria-label="Controles del reporte">
-    <div class="brand">
-      <img id="logoImg" alt="CHEC">
-      <div><h1>Reportes del sistema antifatiga</h1><p>E-Mine · Control de Fatiga y Somnolencia</p></div>
+  <aside class="panel rbar" aria-label="Controles del reporte">
+    <div class="brand hidden"><img id="logoImg" alt="CHEC"><div><h1>Reportes del sistema antifatiga</h1><p>E-Mine · Control de Fatiga y Somnolencia</p></div></div>
+    <div class="rb-top"><div class="rr-row" id="repRapidos" aria-label="Accesos rápidos"><span class="rb-l">Accesos rápidos</span></div>
+     <div class="rb-f rb-fuente">
+      <div class="rdd" id="ddFuente"><button type="button" class="rdd-b" id="fuenteBtn" aria-haspopup="true">Fuente ▾</button><div class="rdd-p der">
+       <b class="rdd-t">Datos del reporte</b>
+       <div class="status sample" id="status">Mostrando datos de EJEMPLO (no son reales). Conéctate a la base en línea o carga tu Excel antes de descargar un reporte.</div>
+       <button type="button" class="btn" id="cloudBtn" style="width:100%;margin-top:8px">Usar la base en línea</button>
+       <label class="drop" id="drop" for="file" style="margin-top:8px"><strong>Cargar BD_Alertas (.xlsx)</strong><br>o arrastra el archivo aquí</label>
+       <input type="file" id="file" accept=".xlsx,.xlsm,.xls" class="hidden">
+      </div></div></div>
+     <div class="rb-f rb-desc">
+      <div class="rdd" id="ddDesc"><button type="button" class="btn primary" id="descBtn" aria-haspopup="true">⬇ Descargar ▾</button><div class="rdd-p der exports">
+       <b class="rdd-t">Descargar</b>
+       <button type="button" class="btn primary" id="pdfBtn">PDF (para correo)</button>
+       <div class="row"><button type="button" class="btn" id="htmlBtn">HTML</button><button type="button" class="btn" id="csvBtn">Datos (CSV)</button></div>
+       <div class="hint" id="descNombre"></div>
+       <div class="hint" id="expMsg">El PDF sale en A4 horizontal, una hoja por sección.</div>
+      </div></div></div>
     </div>
-
-    <div class="step">
-      <span class="lbl">1 · Base de datos</span>
-      <label class="drop" id="drop" for="file"><strong>Cargar BD_Alertas (.xlsx)</strong><br>o arrastra el archivo aquí</label>
-      <input type="file" id="file" accept=".xlsx,.xlsm,.xls" class="hidden">
-      <button type="button" class="btn" id="cloudBtn" style="width:100%;margin-top:8px">Usar la base en línea</button>
-      <div class="status sample" id="status">Mostrando datos de EJEMPLO (no son reales). Conéctate a la base en línea o carga tu Excel antes de descargar un reporte.</div>
-    </div>
-
-    <div class="step">
-      <span class="lbl">2 · Reporte</span>
+    <div class="rb-main">
+     <div class="rb-f"><span class="rb-l">Reporte</span>
+      <div class="rdd" id="ddTipo"><button type="button" class="rdd-b" id="tipoBtn" aria-haspopup="true">Reporte ▾</button><div class="rdd-p">
       <div class="seg" id="tipos" role="group" aria-label="Tipo de reporte">
         <button type="button" data-t="guardia" aria-pressed="true">Día completo<small>07:00 a 07:00</small></button>
         <button type="button" data-t="dia" aria-pressed="false">Turno Día<small>07:00 a 19:00</small></button>
@@ -953,42 +1023,23 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
         <button type="button" data-t="rango" aria-pressed="false">Por rango de fechas<small>desde – hasta</small></button>
         <button type="button" data-t="operador" aria-pressed="false">Por operador<small>historial en un rango</small></button>
       </div>
-    </div>
-
-    <div class="step">
-      <span class="lbl">Alertas que se cuentan</span>
-      <div class="chkl" id="tiposFiltro"></div>
-      <div class="row" style="margin-top:6px"><button type="button" class="btn" id="fTodas">Todas</button><button type="button" class="btn" id="fSinCtrl">Sin celular, cinturón y fumar</button></div>
-      <div class="hint" id="fHint"></div>
-    </div>
-
-    <div class="step">
-      <span class="lbl">Vista</span>
-      <div class="seg" id="vistas" role="group" aria-label="Vista">
-        <button type="button" data-v="pres" aria-pressed="true">Presentación<small>1 hoja: tarjetas y gráficos</small></button>
-        <button type="button" data-v="det" aria-pressed="false">Detallado<small>completo, para correo</small></button>
-      </div>
-    </div>
-
-    <div class="step" id="pFecha">
-      <label for="fecha" id="lblFecha">3 · Fecha de guardia</label>
+      </div></div></div>
+     <div class="rb-f step" id="pFecha"><label for="fecha" class="rb-l" id="lblFecha">Fecha de guardia</label>
       <div class="row">
         <button type="button" class="btn" id="prev" aria-label="Anterior">◀</button>
         <input type="date" id="fecha">
         <button type="button" class="btn" id="next" aria-label="Siguiente">▶</button>
+        <button type="button" class="btn" id="perHoy">Hoy</button>
+        <span class="row hidden" id="g14Row"><label for="g14" style="align-self:center;font-weight:600">Guardia</label><select id="g14"><option>A</option><option>B</option><option>C</option></select></span>
       </div>
-      <div class="row hidden" id="g14Row"><label for="g14" style="align-self:center;font-weight:600">Guardia</label><select id="g14"><option>A</option><option>B</option><option>C</option></select></div>
-      <div class="hint" id="fechaInfo"></div>
-      <div class="rol" id="rolBox"></div>
-    </div>
-
-    <div class="step hidden" id="pOper">
-      <label for="oper">3 · Operador</label>
+     </div>
+    <div class="rb-f step hidden" id="pOper">
+      <label for="oper" class="rb-l">Operador</label>
       <input type="text" id="oper" list="opList" placeholder="Escribe nombre o camión (ej. B04, DT-004)" autocomplete="off">
       <datalist id="opList"></datalist>
     </div>
-    <div class="step hidden" id="pRango">
-      <label for="desde" id="lblRango">3 · Rango de fechas</label>
+    <div class="rb-f step hidden" id="pRango">
+      <label for="desde" id="lblRango" class="rb-l">Rango de fechas</label>
       <div class="row">
         <label class="mini">Desde<input type="date" id="desde"></label>
         <label class="mini">Hasta<input type="date" id="hasta"></label>
@@ -996,13 +1047,24 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
       <div class="rq"><button type="button" class="lnk" data-rq="7">Últimos 7 días</button><button type="button" class="lnk" data-rq="mes">Este mes</button><button type="button" class="lnk" data-rq="mesant">Mes anterior</button><button type="button" class="lnk" data-rq="todo">Todo</button></div>
       <div class="hint" id="rangoInfo">Rango por fecha de guardia (el turno noche cuenta para el día en que empieza).</div>
     </div>
-
-    <div class="step exports">
-      <span class="lbl">4 · Descargar</span>
-      <button type="button" class="btn primary" id="pdfBtn">Descargar PDF</button>
-      <div class="row"><button type="button" class="btn" id="htmlBtn">Descargar HTML</button><button type="button" class="btn" id="csvBtn">Datos (CSV)</button></div>
-      <div class="hint" id="expMsg">El PDF sale en A4 horizontal, una hoja por sección.</div>
+     <div class="rb-f"><span class="rb-l">Tipos de alerta</span>
+      <div class="rdd" id="ddFiltro"><button type="button" class="rdd-b" id="filtroBtn" aria-haspopup="true">Todas ▾</button><div class="rdd-p">
+       <b class="rdd-t">Tipos de alerta que se cuentan</b>
+       <div class="row" style="margin:6px 0 8px"><button type="button" class="btn" id="fTodas">Todas</button><button type="button" class="btn" id="fSinCtrl">Sin celular, cinturón y fumar</button></div>
+       <div class="chkl" id="tiposFiltro"></div>
+       <div class="hint" id="fHint"></div>
+      </div></div></div>
+     <div class="rb-f"><span class="rb-l">Vista</span>
+      <div class="seg" id="vistas" role="group" aria-label="Vista">
+        <button type="button" data-v="pres" aria-pressed="true">Presentación<small>1 hoja: tarjetas y gráficos</small></button>
+        <button type="button" data-v="det" aria-pressed="false">Detallado<small>completo, para correo</small></button>
+      </div>
+     </div>
+     <span class="sp"></span>
     </div>
+    <div class="rb-info"><span class="hint" id="fechaInfo"></span><div class="rol" id="rolBox"></div></div>
+    <div class="rb-idx"><div class="rb-hojas" id="hojasIdx"></div><span class="sp"></span><span class="rb-zoom"><button type="button" data-zoom="fit" aria-pressed="true">Ajustar al ancho</button><button type="button" data-zoom="100" aria-pressed="false">100%</button></span></div>
+    <button type="button" class="btn rb-mas" id="rbMas" aria-expanded="false">⚙ Ajustes del reporte</button>
   </aside>
 
   <main class="out" id="out" aria-live="polite"></main>
@@ -1880,6 +1942,7 @@ function render(){
   try { html += anaHoja(); } catch(e){ console.error('Análisis', e); }
   $('out').innerHTML = html;
   ajustarPres();
+  try { repBarra(); } catch(e){ console.error(e); }
   $('pdfBtn').textContent = P ? 'Descargar PDF' : 'Descargar PDF detallado';
   $('expMsg').textContent = P ? 'PDF con tarjetas, gráficos y todos los protocolos del periodo, sin cortes.' : 'Reporte completo en A4 horizontal, para enviar por correo.';
   infoFecha();
@@ -1888,7 +1951,7 @@ function ajustarPres(){
   document.querySelectorAll('#out .sheet.pres').forEach(sh=>{
     let w = sh.parentElement.classList.contains('pres-wrap') ? sh.parentElement : null;
     if (!w){ w = document.createElement('div'); w.className='pres-wrap'; sh.parentNode.insertBefore(w, sh); w.appendChild(sh); }
-    const k = Math.min(1, ($('out').clientWidth - 4) / 1500);
+    const k = S.zoom==='100' ? 1 : Math.min(1, ($('out').clientWidth - 4) / 1500);
     sh.style.transform = k<1 ? `scale(${k})` : ''; sh.style.transformOrigin = 'top left';
     w.style.width = (1500*k)+'px'; w.style.height = (sh.offsetHeight*k)+'px';
   });
@@ -1915,10 +1978,10 @@ function setTipo(t){
   S.tipo=t; document.querySelectorAll('#tipos button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.t===t));
   const R = t==='operador' || t==='rango';
   $('pFecha').classList.toggle('hidden', R); $('pOper').classList.toggle('hidden', t!=='operador'); $('pRango').classList.toggle('hidden', !R);
-  $('lblRango').textContent = t==='operador' ? '4 · Rango de fechas' : '3 · Rango de fechas';
+  $('lblRango').textContent = 'Rango de fechas';
   $('g14Row').classList.toggle('hidden', t!=='guardia14');
-  $('lblFecha').textContent = (t==='semanal'||t==='semanalbj') ? '3 · Semana (cualquier día)' : t==='mensual' ? '3 · Mes (cualquier día)' : t==='guardia14' ? '3 · Guardia y un día de su periodo' : '3 · Fecha de guardia';
-  render();
+  $('lblFecha').textContent = (t==='semanal'||t==='semanalbj') ? 'Semana (cualquier día)' : t==='mensual' ? 'Mes (cualquier día)' : t==='guardia14' ? 'Guardia y un día de su periodo' : 'Fecha de guardia';
+  repPref(); render();
 }
 /* filtro de tipos de alerta (control interno): las alertas desmarcadas no se cuentan en ningún reporte */
 const CTRL_INTERNO = ['Uso de celular','Sin uso de cinturón de seguridad','Fumar en cabina'];
@@ -1966,7 +2029,7 @@ const dz=$('drop');
 ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault(); dz.classList.remove('over');}));
 dz.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f) abrirArchivo(f); });
 document.querySelectorAll('#tipos button').forEach(b=>b.addEventListener('click',()=>setTipo(b.dataset.t)));
-document.querySelectorAll('#vistas button').forEach(b=>b.addEventListener('click',()=>{ S.vista=b.dataset.v; document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed', x===b)); render(); }));
+document.querySelectorAll('#vistas button').forEach(b=>b.addEventListener('click',()=>{ S.vista=b.dataset.v; document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed', x===b)); repPref(); render(); }));
 $('fecha').addEventListener('change', e=>{ if(e.target.value){ S.fecha=fromISO(e.target.value); render(); } });
 const paso = d => { if (S.tipo==='mensual'){ const x=dDate(S.fecha); S.fecha=Math.round((Date.UTC(x.getUTCFullYear(), x.getUTCMonth()+d, 1)-EPOCH)/MS); } else S.fecha += ((S.tipo==='semanal'||S.tipo==='semanalbj')?7:S.tipo==='guardia14'?21:1)*d; $('fecha').value=toISO(S.fecha); render(); };
 $('g14').addEventListener('change', e=>{ S.g14=e.target.value; render(); });
@@ -1988,6 +2051,59 @@ document.querySelectorAll('#pRango [data-rq]').forEach(b=>b.addEventListener('cl
   else if (q==='mesant'){ const fm = fin-z.getUTCDate(), zm = dDate(fm); fijarRango(fm-(zm.getUTCDate()-1), fm); }
   else fijarRango(D.min, D.max);
 }));
+
+/* ===== Reportes: barra de controles, accesos rápidos, índice de hojas y zoom ===== */
+const REP_TIT = {guardia:'Día completo', dia:'Turno día', noche:'Turno noche', semanal:'Semanal', mensual:'Mensual', guardia14:'Por guardia (14 días)', semanalbj:'Semanal bilingüe', rango:'Por rango de fechas', operador:'Por operador'};
+const REP_HOY = {guardia:'Hoy', dia:'Turno actual', noche:'Turno actual', semanal:'Esta semana', semanalbj:'Esta semana', mensual:'Este mes', guardia14:'Guardia actual'};
+S.zoom = 'fit';
+function repPref(){ try { localStorage.setItem('fatigaRepPref', JSON.stringify({tipo:S.tipo, vista:S.vista})); } catch(e){} }
+function repBarra(){
+  const sub = S.tipo==='semanal'||S.tipo==='semanalbj' ? (()=>{ const i = weekStart(S.fecha); return ` · ${fmtC(i)} – ${fmtC(i+6)}`; })() : S.tipo==='mensual' ? ' · '+rangoMes(S.fecha).nombre : '';
+  $('tipoBtn').textContent = (REP_TIT[S.tipo]||'Reporte') + ' ▾';
+  $('perHoy').textContent = REP_HOY[S.tipo] || 'Hoy';
+  const tot = $('tiposFiltro').querySelectorAll('input').length, on = tot - S.excl.size;
+  $('filtroBtn').textContent = (S.excl.size ? `${on} de ${tot} tipos` : `Todas (${tot} de ${tot})`) + ' ▾';
+  $('filtroBtn').classList.toggle('activo', S.excl.size>0);
+  const fb = $('fuenteBtn'); fb.className = 'rdd-b fuente ' + (S.fuente==='nube' ? 'ok' : S.fuente==='archivo' ? 'arch' : 'ej');
+  fb.textContent = (S.fuente==='nube' ? '● Base en línea' : S.fuente==='archivo' ? '● Excel cargado' : '● Datos de ejemplo') + ' ▾';
+  try { $('descNombre').textContent = 'Archivo: ' + nombreArchivo('pdf'); } catch(e){}
+  repRapidosPintar(); repHojas();
+}
+function repRapidos(){
+  const a = camTurnoActual(), f = a.f, D = S.data, gNow = D ? D.rol(f, a.t) : 'A', i = weekStart(f);
+  return [
+    {k:'turno', t: a.t==='Día' ? 'dia' : 'noche', f, n:'Fin de turno', s:`${fmtC(f)} · ${a.t.toLowerCase()}`},
+    {k:'dia', t:'guardia', f: f-1, n:'Día completo', s:`${fmtC(f-1)} (ayer)`},
+    {k:'sem', t:'semanal', f, n:'Semanal', s:`${fmtC(i)} – ${fmtC(i+6)}`},
+    {k:'mes', t:'mensual', f, n:'Mensual', s: rangoMes(f).nombre},
+    {k:'g14', t:'guardia14', f, g: gNow, n:'Guardia 14 días', s:`Guardia ${gNow} actual`}];
+}
+function repRapidosPintar(){
+  const box = $('repRapidos'); if (!box || !S.data) return;
+  const act = r => S.tipo===r.t && S.fecha===r.f && (!r.g || S.g14===r.g) || (r.k==='sem' && S.tipo==='semanal' && weekStart(S.fecha)===weekStart(r.f)) || (r.k==='mes' && S.tipo==='mensual' && rangoMes(S.fecha).ini===rangoMes(r.f).ini);
+  box.innerHTML = '<span class="rb-l">Accesos rápidos</span>' + repRapidos().map(r=>`<button type="button" class="rr" data-rr="${r.k}" aria-pressed="${act(r)}"><b>${r.n}</b><small>${esc(r.s)}</small></button>`).join('');
+}
+function repHojas(){
+  const sh = [...document.querySelectorAll('#out .sheet')];
+  const lab = el => { const h = el.querySelector('.sh-head h2, h2'); let t = h ? h.textContent.trim() : 'Hoja'; t = t.split(' · ')[0].toLowerCase(); t = t.charAt(0).toUpperCase()+t.slice(1); return t.length>34 ? t.slice(0,32)+'…' : t; };
+  $('hojasIdx').innerHTML = sh.length>1 ? '<span class="rb-l" style="margin:0">Hojas</span>' + sh.map((el,i)=>`<button type="button" data-hoja="${i}">${i+1} · ${esc(lab(el))}</button>`).join('') : '';
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.rdd-b, #descBtn');
+  document.querySelectorAll('.rdd.open').forEach(d=>{ if (!b || d!==b.parentElement) { if (!e.target.closest('.rdd-p') || !d.contains(e.target)) d.classList.remove('open'); } });
+  if (b){ const d = b.parentElement; d.classList.toggle('open'); const pp = d.querySelector('.rdd-p'); if (pp && d.classList.contains('open') && innerWidth>900){ pp.classList.remove('izq'); const r = pp.getBoundingClientRect(), lim = innerWidth>900 ? 250 : 0; if (r.left < lim) pp.classList.add('izq'); else if (r.right > innerWidth-8) pp.classList.add('der2'); } }
+  if (e.target.closest('#ddDesc .rdd-p button')) setTimeout(()=>$('ddDesc').classList.remove('open'), 0);
+});
+document.addEventListener('keydown', e=>{ if (e.key==='Escape') document.querySelectorAll('.rdd.open').forEach(d=>d.classList.remove('open')); });
+$('repRapidos').addEventListener('click', e=>{
+  const b = e.target.closest('[data-rr]'); if (!b) return; const r = repRapidos().find(x=>x.k===b.dataset.rr); if (!r) return;
+  S.fecha = r.f; $('fecha').value = toISO(r.f); if (r.g){ S.g14 = r.g; $('g14').value = r.g; } setTipo(r.t);
+});
+$('perHoy').addEventListener('click', ()=>{ const a = camTurnoActual(); S.fecha = a.f; $('fecha').value = toISO(a.f); if (S.tipo==='guardia14'){ S.g14 = S.data.rol(a.f, a.t); $('g14').value = S.g14; } if (S.tipo==='dia'||S.tipo==='noche') { setTipo(a.t==='Día'?'dia':'noche'); return; } render(); });
+$('hojasIdx').addEventListener('click', e=>{ const b = e.target.closest('[data-hoja]'); if (b){ const el = document.querySelectorAll('#out .sheet')[+b.dataset.hoja]; if (el) (el.closest('.pres-wrap')||el).scrollIntoView({behavior:'smooth', block:'start'}); } });
+document.querySelectorAll('.rb-zoom [data-zoom]').forEach(b=>b.addEventListener('click', ()=>{ S.zoom = b.dataset.zoom; document.querySelectorAll('.rb-zoom [data-zoom]').forEach(x=>x.setAttribute('aria-pressed', x===b)); ajustarPres(); }));
+$('rbMas').addEventListener('click', ()=>{ const p = document.querySelector('.rbar'); p.classList.toggle('abierta'); $('rbMas').setAttribute('aria-expanded', p.classList.contains('abierta')); });
+document.querySelectorAll('#tipos button').forEach(b=>b.addEventListener('click', ()=>{ $('ddTipo').classList.remove('open'); }));
 
 /* ================= Exportar ================= */
 let downloads = null;
@@ -2081,7 +2197,9 @@ $('csvBtn').addEventListener('click', ()=>{
 });
 
 /* ================= Inicio ================= */
-try { cargarDatos(SAMPLE, 'ejemplo'); setTipo('guardia'); }
+try { cargarDatos(SAMPLE, 'ejemplo'); const pr = (()=>{ try { return JSON.parse(localStorage.getItem('fatigaRepPref')||'{}'); } catch(e){ return {}; } })();
+  if (pr.vista==='det'||pr.vista==='pres'){ S.vista = pr.vista; document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===pr.vista)); }
+  setTipo(REP_TIT[pr.tipo] ? pr.tipo : 'guardia'); }
 catch(e){ $('out').innerHTML = '<section class="sheet"><div class="empty">'+esc(e.message)+'</div></section>'; }
 
 

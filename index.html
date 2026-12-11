@@ -308,6 +308,7 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
 .aviso.r{background:#FDECEC;color:#9C0006;border-left:4px solid #C62828}
 .aviso.a{background:#FFF3E3;color:#8A4B00;border-left:4px solid #E07B00}
 .aviso.v{background:#EAF6EF;color:#1D5E3A;border-left:4px solid #2E8B57}
+.cimg-box{width:min(1200px,96vw);max-height:94vh;display:flex;flex-direction:column;gap:10px}.cimg-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cimg-prev{overflow:auto;border:1px solid #E3E8F0;border-radius:8px;background:#F4F6FA}.cimg-prev img{display:block;width:100%;height:auto}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(16,24,48,.45);display:flex;align-items:center;justify-content:center;padding:20px}
 .modal.hidden{display:none!important}
 .modal .mbox{position:relative;width:min(900px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)}
@@ -942,7 +943,12 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
    <div id="camTabla" class="cam-tabla"></div>
   </div>
   <div class="box">
-   <div class="cam-bar"><h3 style="margin:0;flex:1">Reporte del turno</h3><button type="button" class="btn" id="camTxt">Copiar texto para WhatsApp</button><button type="button" class="btn pri" id="camPdf">Descargar PDF</button></div>
+   <div class="cam-bar"><h3 style="margin:0;flex:1">Reporte del turno</h3><button type="button" class="btn" id="camImg">Imagen simple</button><button type="button" class="btn" id="camTxt">Copiar texto para WhatsApp</button><button type="button" class="btn pri" id="camPdf">Descargar PDF</button></div>
+  <div class="modal hidden" id="camImgModal" role="dialog" aria-modal="true" aria-labelledby="camImgTit"><div class="box mbox cimg-box">
+    <div class="cimg-top"><h3 id="camImgTit" style="margin:0;flex:1">Imagen simple de cámaras</h3><button type="button" class="btn" id="camImgCopiar">Copiar imagen</button><button type="button" class="btn pri" id="camImgBajar">Descargar PNG</button><button type="button" class="btn" id="camImgCerrar" aria-label="Cerrar">✕</button></div>
+    <div class="hint" id="camImgAviso"></div>
+    <div class="cimg-prev"><img id="camImgPrev" alt="Estado de cámaras por equipo"></div>
+  </div></div>
    <div id="camRep"></div>
   </div>
   <div class="box"><h3>Historial</h3><p class="reg-msg">¿Ya tienes el Excel «Historial cámaras»? Súbelo una vez para pasar todos los turnos registrados a la base. Lo de la columna Novedades se guarda en el último turno.</p>
@@ -3175,6 +3181,74 @@ function camReporte(){
     ${novs?`<div class="box"><h3>Novedades</h3><ul class="pend">${novs}</ul></div>`:''}
   </div>`;
 }
+/* Imagen simple (PNG) del estado de cámaras: una tabla como la del Excel, en dos columnas, para enviar por WhatsApp */
+function camImagen(){
+  const {f,t} = CAM.cur, E = CAM.edit, st = camStats(E);
+  const cols = [['CÓDIGO',120],['CÁMARA ROSTRO',200],['CÁMARA VÍA FRONTAL',230]], TW = cols.reduce((a,c)=>a+c[1],0);
+  const RH = 24, HH = 28, GAP = 26, M = 16, TOP = 54, mitad = Math.ceil(CAM_EQ.length/2);
+  const W = M*2 + TW*2 + GAP, H = TOP + HH + mitad*RH + M + 22, k = 2;
+  const cv = document.createElement('canvas'); cv.width = W*k; cv.height = H*k;
+  const c = cv.getContext('2d'); c.scale(k,k);
+  const F = 'Calibri, Carlito, "Segoe UI", Arial, sans-serif';
+  c.fillStyle = '#fff'; c.fillRect(0,0,W,H);
+  // título
+  c.fillStyle = '#1F3E9C'; c.fillRect(0,0,W,TOP-12);
+  c.fillStyle = '#fff'; c.font = `bold 19px ${F}`; c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.fillText(`ESTADO DE CÁMARAS · ${fmtY(f).toUpperCase()} · TURNO ${t.toUpperCase()}`, M, (TOP-12)/2);
+  c.font = `15px ${F}`; c.textAlign = 'right';
+  c.fillText(`Rostro ${st.r}/${st.base} · Vía frontal ${st.fr}/${st.base} · Ambas ${st.amb}/${st.base}`, W-M, (TOP-12)/2);
+  const ok = (x,y) => { c.strokeStyle = '#4E9A6A'; c.lineWidth = 3; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x-7,y+1); c.lineTo(x-2,y+6); c.lineTo(x+8,y-6); c.stroke(); };
+  const no = (x,y) => { c.strokeStyle = '#D9573B'; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath(); c.moveTo(x-6,y-6); c.lineTo(x+6,y+6); c.moveTo(x+6,y-6); c.lineTo(x-6,y+6); c.stroke(); };
+  const bloque = (eqs, x0) => {
+    let x = x0, y = TOP;
+    c.fillStyle = '#1F4E79'; c.fillRect(x0, y, TW, HH);
+    c.fillStyle = '#fff'; c.font = `bold 15px ${F}`; c.textAlign = 'center';
+    cols.forEach(([n,w])=>{ c.fillText(n, x + w/2, y + HH/2 + 1); x += w; });
+    eqs.forEach((e,i)=>{
+      const v = E[e] || {}, yy = TOP + HH + i*RH, cy = yy + RH/2;
+      if (v.r===SS){
+        c.fillStyle = '#FFFF00'; c.fillRect(x0, yy, TW, RH);
+        c.fillStyle = '#101828'; c.font = `15px ${F}`;
+        c.fillText(e, x0 + cols[0][1]/2, cy + 1);
+        c.fillText('NO HAY SISTEMA', x0 + cols[0][1] + cols[1][1]/2, cy + 1); c.fillText('NO HAY SISTEMA', x0 + cols[0][1] + cols[1][1] + cols[2][1]/2, cy + 1);
+      } else {
+        if (v.r==='✔' && v.f==='✔'){ c.fillStyle = '#B7E1A1'; c.fillRect(x0, yy, cols[0][1], RH); }
+        c.fillStyle = '#101828'; c.font = `16px ${F}`; c.fillText(e, x0 + cols[0][1]/2, cy + 1);
+        let xx = x0 + cols[0][1];
+        ['r','f'].forEach((kk,j)=>{ const cx = xx + cols[j+1][1]/2;
+          if (v[kk]==='✔') ok(cx, cy); else if (v[kk]==='✘') no(cx, cy); else { c.fillStyle = '#98A2B3'; c.fillText('—', cx, cy + 1); }
+          xx += cols[j+1][1]; });
+      }
+      c.strokeStyle = '#000'; c.lineWidth = 1; c.strokeRect(x0 + .5, yy + .5, TW - 1, RH);
+      let xl = x0; cols.slice(0,-1).forEach(([,w])=>{ xl += w; c.beginPath(); c.moveTo(xl + .5, yy); c.lineTo(xl + .5, yy + RH); c.stroke(); });
+    });
+    // líneas del encabezado
+    c.strokeStyle = '#fff'; c.lineWidth = 1; let xl = x0; cols.slice(0,-1).forEach(([,w])=>{ xl += w; c.beginPath(); c.moveTo(xl + .5, TOP); c.lineTo(xl + .5, TOP + HH); c.stroke(); });
+  };
+  bloque(CAM_EQ.slice(0, mitad), M);
+  bloque(CAM_EQ.slice(mitad), M + TW + GAP);
+  // leyenda
+  c.textAlign = 'left'; c.font = `13px ${F}`; c.fillStyle = '#475467';
+  const yL = H - 16; let xL = M;
+  c.fillStyle = '#B7E1A1'; c.fillRect(xL, yL-7, 16, 14); c.strokeStyle = '#000'; c.strokeRect(xL+.5, yL-6.5, 15, 13); xL += 22;
+  c.fillStyle = '#475467'; c.fillText('Ambas cámaras operativas', xL, yL + 1); xL += c.measureText('Ambas cámaras operativas').width + 22;
+  ok(xL + 8, yL); xL += 22; c.fillStyle = '#475467'; c.fillText('Operativa', xL, yL + 1); xL += c.measureText('Operativa').width + 22;
+  no(xL + 8, yL); xL += 22; c.fillStyle = '#475467'; c.fillText('No operativa', xL, yL + 1); xL += c.measureText('No operativa').width + 22;
+  if (st.pend){ c.fillText(`—  Sin revisar (${st.pend})`, xL, yL + 1); }
+  return cv;
+}
+function camImgNombre(){ const {f,t} = CAM.cur; return `Camaras_${toISO(f)}_${t==='Día'?'Dia':'Noche'}.png`; }
+function camImgAbrir(){
+  if (!CAM.cur){ aviso('Abre un turno primero', '', 'err'); return; }
+  const cv = camImagen(); $('camImgPrev').src = cv.toDataURL('image/png'); CAM.img = cv;
+  const st = camStats(CAM.edit), av = [];
+  if (!CAM.guardado) av.push('El turno aún no está guardado: la imagen muestra lo que tienes en pantalla.');
+  if (st.pend) av.push(`${st.pend} equipo${st.pend===1?'':'s'} sin revisar (salen con «—»).`);
+  $('camImgAviso').textContent = av.join(' ');
+  $('camImgModal').classList.remove('hidden');
+  logCliente('Imagen simple de cámaras', camLbl(CAM.cur.f, CAM.cur.t));
+}
+function camImgBlob(){ return new Promise(r=>CAM.img.toBlob(r, 'image/png')); }
 function camTexto(){
   const {f,t} = CAM.cur, prev = camPrevio(f,t), st = camStats(CAM.edit), cambios = camCambios(prev, CAM.edit), E = CAM.edit;
   const pc = n => st.base ? (Math.round(n*1000/st.base)/10)+'%' : '0%';
@@ -3295,6 +3369,14 @@ function camInit(){
   $('camCopiar').addEventListener('click', ()=>{ const {f,t} = CAM.cur, p = camPrevio(f,t); if (!p){ aviso('No hay turno anterior', 'Todavía no hay turnos guardados antes de este.', 'info'); return; }
     CAM_EQ.forEach(e=>{ const x = p.eq[e]||{}; CAM.edit[e] = {r:x.r||'', f:x.f||'', nov:CAM.edit[e].nov, rm:x.rm||'', fm:x.fm||'', au:x.au||''}; }); CAM.guardado = false; CAM.tocado = true; CAM.copiadoDe = p; camPintar(); });
   $('camGuardar').addEventListener('click', camGuardar);
+  $('camImg').addEventListener('click', camImgAbrir);
+  $('camImgCerrar').addEventListener('click', ()=>$('camImgModal').classList.add('hidden'));
+  $('camImgModal').addEventListener('click', e=>{ if (e.target===$('camImgModal')) $('camImgModal').classList.add('hidden'); });
+  $('camImgBajar').addEventListener('click', async ()=>{ try { await guardar(camImgNombre(), await camImgBlob()); } catch(e){ aviso('No se pudo descargar la imagen', e.message||'', 'err'); } });
+  $('camImgCopiar').addEventListener('click', async ()=>{
+    try { await navigator.clipboard.write([new ClipboardItem({'image/png': camImgBlob()})]); aviso('Imagen copiada', 'Pégala en WhatsApp.', 'ok'); }
+    catch(e){ aviso('Este navegador no deja copiar imágenes', 'Usa «Descargar PNG» y adjúntala.', 'err'); }
+  });
   $('camTxt').addEventListener('click', async ()=>{ const t = camTexto(); logCliente('Copiar texto de cámaras', camLbl(CAM.cur.f, CAM.cur.t)); try { await navigator.clipboard.writeText(t); aviso('Texto copiado', 'Pégalo en WhatsApp.', 'ok'); } catch(e){ prompt('Copia el texto:', t); } });
   $('camPdf').addEventListener('click', async ()=>{
     const b = $('camPdf'); b.disabled = true; const t = aviso('Generando PDF…', '', 'info');
@@ -3643,7 +3725,7 @@ function shellPend(n){ ['navPend','rtabPend'].forEach(id=>{ const b = $(id); if 
 $('sbAbrir').addEventListener('click', ()=>document.body.classList.add('menu-ab'));
 $('mMas').addEventListener('click', ()=>document.body.classList.add('menu-ab'));
 $('sbFondo').addEventListener('click', ()=>document.body.classList.remove('menu-ab'));
-document.addEventListener('keydown', e=>{ if (e.key==='Escape') document.body.classList.remove('menu-ab'); });
+document.addEventListener('keydown', e=>{ if (e.key==='Escape'){ document.body.classList.remove('menu-ab'); $('camImgModal').classList.add('hidden'); } });
 
 const DASH = { ini: null };
 function dashBase(){
@@ -3745,7 +3827,8 @@ $('dbVerRep').addEventListener('click', ()=>{
 });
 $('dbKpis').addEventListener('click', e=>{ if (e.target.closest('[data-k]')){ e.preventDefault(); $('dbVerRep').click(); } });
 document.querySelectorAll('.mxlogo').forEach(i=>i.src=LOGO);
-mostrarSec();
+// al recargar estando en Cámaras/Operadores/Historial/Usuarios, esos módulos usan funciones definidas más abajo: se reintenta cuando todo cargó
+try { mostrarSec(); } catch(e){ setTimeout(()=>mostrarSec(), 0); }
 function ajustarMatriz(){
   const box = document.querySelector('#secMatriz .mx-scroll'), w = document.querySelector('#mx .w'); if (!box || !w) return;
   w.style.transform = ''; const k = Math.min(1, (box.clientWidth - 2) / 1600);

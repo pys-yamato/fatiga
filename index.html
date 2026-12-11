@@ -2037,7 +2037,8 @@ function rsInfo(per){
   else if (t==='guardia' || t==='semanal'){ const i = per.ini, r = gr(i); sub = `${fmtS(per.ini)} 07:00 → ${fmtY(per.fin+1)} 07:00 · fecha de guardia`; chips = `<span>Turno día ${gChip(r['Día'])}</span><span>Turno noche ${gChip(r['Noche'])}</span><span>Descanso ${gChip(r['Descanso'])}</span>`; }
   else if (t==='guardia14'){ sub = `${fmtS(per.ini)} 07:00 → ${fmtY(per.fin+1)} 07:00 · 7 días de turno día y 7 de turno noche`; chips = `<span>Guardia ${gChip(S.g14)}</span>`; }
   else { sub = `${fmtS(per.ini)} → ${fmtY(per.fin)} · fecha de guardia · ${per.fin-per.ini+1} días`; chips = t==='operador' ? `<span>${esc(resolverOper(S.oper)||'')}</span>` : `<span>Guardias ${gChip('A')} ${gChip('B')} ${gChip('C')}</span>`; }
-  const tit = t==='operador' ? 'ALERTAS DEL OPERADOR' : 'ALERTAS DEL SISTEMA ANTIFATIGA · ' + (RS_TIT[t]||'').toUpperCase() + (t==='guardia14' ? ' '+S.g14 : '');
+  // el periodo ya va en la tarjeta de la izquierda: el título queda solo con el nombre del reporte
+  const tit = t==='operador' ? 'ALERTAS DEL OPERADOR' : 'ALERTAS DEL SISTEMA ANTIFATIGA';
   return {sub, chips, tit};
 }
 // evolución: turnos siempre separados (barra de turno día y barra de turno noche), color = nivel
@@ -2106,7 +2107,7 @@ function rsAjustarTablas(){
     let k = filas.length;
     while (sh.offsetHeight > 1060 && k > 1){
       filas[--k].remove();
-      if (nota){ nota.classList.remove('hidden'); nota.textContent = `Se muestran ${k} de ${tot}. Las demás están en la hoja 2 «Seguimiento».`; }
+      if (nota){ nota.classList.remove('hidden'); nota.textContent = `Se muestran ${k} de ${tot}. ${S.tipo==='guardia' ? 'La lista completa está en la vista Detallado.' : 'Las demás están en la hoja 2 «Seguimiento».'}`; }
     }
   });
 }
@@ -2179,7 +2180,8 @@ function rsDetalle(per){
 }
 function rsReporte(P){
   const per = periodoActual();
-  return rsHoja1(per, P) + rsHoja2(per, P) + (P ? '' : rsDetalle(per));
+  // el Día completo en presentación es de una sola hoja (va en el correo diario)
+  return rsHoja1(per, P) + (P && S.tipo==='guardia' ? '' : rsHoja2(per, P)) + (P ? '' : rsDetalle(per));
 }
 
 function render(){

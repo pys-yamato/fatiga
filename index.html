@@ -249,6 +249,18 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
 .dia-t input{width:80px;border:1px solid #C5CCD9;border-radius:6px;padding:5px 7px;text-align:center;font-size:14px}
 .dia-t input.edit{border-color:#E07B00;background:#FFF6E5}
 .dia-t tr.tot td{background:#EEF2FB}
+.dia-nav{flex-wrap:wrap}.dia-lbl{position:relative;display:inline-flex;align-items:center;justify-content:center;border:1px solid #CFD6E2;border-radius:8px;height:36px;min-width:250px;padding:0 14px;font-weight:700;cursor:pointer;background:#fff}
+.dia-lbl input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.dia-lbl input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.dia-scroll{overflow-x:auto}#secDiario .dia-prev{overflow-x:auto;max-width:100%}
+.dia-lbl{font-size:14px}
+.dia-x{width:100%;max-width:1100px}.dia-x th{background:#1F4E79;color:#fff;font-weight:600}
+.dia-x td{border-bottom:1px solid #E3EAF3}.dia-x tbody tr:nth-child(even) td{background:#F2F6FC}
+.dia-pct{font-size:12.5px;color:#1D6B3A;margin-left:4px}
+.dia-x td.rosa{background:#FFB3EF!important}.dia-x td.cero{color:#98A2B3}.dia-x td.fe{white-space:nowrap}
+.dia-x tbody tr:nth-child(5) td{border-top:2px solid #1F4E79}
+.dia-tot{display:inline-block;min-width:80px;padding:5px 7px;border:1px solid #DCE3EE;border-radius:6px;background:#F1F4F9;font-size:14px}
+.dia-sp{display:inline-flex;gap:6px;align-items:center;white-space:nowrap}.dia-x .dia-sp input{width:56px;padding:3px 5px;font-size:13px}
 .dia-fr{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;margin-top:10px;max-width:1100px}
 .dia-fr input,.dia-dest textarea,.dia-dest input{border:1px solid #C5CCD9;border-radius:8px;padding:7px 9px;font:inherit;font-weight:400}
 .dia-dest{margin:0 0 10px;border:1px solid #E1E5EE;border-radius:8px;padding:8px 12px}.dia-dest summary{cursor:pointer;font-weight:600;color:#1F3E9C}
@@ -264,7 +276,7 @@ body.rol-lectura #regForm,body.rol-lectura .btn.pri:not(#pdfBtn):not(#gBtn),body
 .dia-foto label{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:2px}.dia-foto label.w{grid-column:1/-1}
 .dia-foto input,.dia-foto select{border:1px solid #C5CCD9;border-radius:6px;padding:5px 7px;font-size:13.5px}
 .dia-fb{grid-column:1/-1;display:flex;gap:12px}
-@media (max-width:700px){.dia-fotos{grid-template-columns:1fr}.dia-t td.nota,.dia-t th:last-child{display:none}}
+@media (max-width:700px){.dia-fotos{grid-template-columns:minmax(0,1fr)}.dia-foto{grid-template-columns:90px minmax(0,1fr)}.dia-foto img{width:90px;height:120px}.dia-foto>div{grid-template-columns:minmax(0,1fr) 84px}.dia-foto input,.dia-foto select{min-width:0;width:100%}.dia-lbl{min-width:0;flex:1}.dia-x td.fe,.dia-x th:first-child{display:none}.dia-x .nota{font-size:12px}}
 /* ===== avisos emergentes (toasts) ===== */
 #toasts{position:fixed;top:64px;right:16px;z-index:80;display:flex;flex-direction:column;gap:8px;width:min(380px,calc(100vw - 32px));pointer-events:none}
 .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid #D9DEE8;border-left:5px solid #1F3E9C;border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(16,24,48,.18);font-size:14px;color:#111827;line-height:1.35;animation:tIn .18s ease-out}
@@ -962,17 +974,18 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
   <div class="box hidden" id="diaSinCon"><h3>Conecta la base primero</h3><p class="reg-msg">Abre el enlace de acceso o ve a <a href="#registro">Registro → ⚙ Conexión</a>.</p></div>
   <div id="diaMain" class="hidden" style="display:contents">
   <div class="box">
-   <div class="cam-bar"><label>Día del reporte<input type="date" id="diaFecha"></label><button type="button" class="btn" id="diaAyer">Ayer</button><span id="diaEst" class="cam-est"></span><button type="button" class="btn pri" id="diaGuardar">Guardar datos del día</button></div>
+   <div class="cam-bar dia-nav"><button type="button" class="btn" id="diaPrevD" aria-label="Día anterior">◀</button><label class="dia-lbl"><span id="diaLbl"></span><input type="date" id="diaFecha" aria-label="Día del reporte"></label><button type="button" class="btn" id="diaNextD" aria-label="Día siguiente">▶</button><button type="button" class="btn" id="diaAyer">Ayer</button><span id="diaEst" class="cam-est"></span><span style="flex:1"></span><button type="button" class="btn" id="diaExcel">Copiar filas para Excel</button><button type="button" class="btn pri" id="diaGuardar">Guardar día</button></div>
    <div class="dia-in">
-    <table class="t dia-t"><thead><tr><th class="l">Dato</th><th>Turno día <span id="diaGD"></span></th><th>Turno noche <span id="diaGN"></span></th><th class="l">De dónde sale</th></tr></thead><tbody>
-     <tr><td class="l">Reportes de fatiga</td><td><input type="number" min="0" id="diaFatD"></td><td><input type="number" min="0" id="diaFatN"></td><td class="l nota">Del registro: eventos de fatiga que van en reporte. Puedes corregirlo.</td></tr>
-     <tr><td class="l">Pausas activas de las alertas</td><td><input type="number" min="0" id="diaPauAD"></td><td><input type="number" min="0" id="diaPauAN"></td><td class="l nota">Del registro: alertas con pausa voluntaria u obligatoria.</td></tr>
-     <tr><td class="l">Pausas activas según Seguridad</td><td><input type="number" min="0" id="diaPauSD"></td><td><input type="number" min="0" id="diaPauSN"></td><td class="l nota">Manual: las que reporta Seguridad (sin repetir las de alertas).</td></tr>
-     <tr class="tot"><td class="l"><b>Total pausas activas</b></td><td><b id="diaPauTD">0</b></td><td><b id="diaPauTN">0</b></td><td class="l nota">Alertas + Seguridad.</td></tr>
-     <tr><td class="l">Paradas por neblina</td><td><input type="number" min="0" id="diaNebD"></td><td><input type="number" min="0" id="diaNebN"></td><td class="l nota">Manual.</td></tr>
-     <tr><td class="l">Check list realizados</td><td><input type="number" min="0" id="diaChkD"></td><td><input type="number" min="0" id="diaChkN"></td><td class="l nota">Manual.</td></tr>
-     <tr><td class="l">Cantidad de operadores</td><td><input type="number" min="0" id="diaOpeD"></td><td><input type="number" min="0" id="diaOpeN"></td><td class="l nota">Se repite el último valor del turno.</td></tr>
-    </tbody></table>
+    <div class="dia-scroll"><table class="t dia-t dia-x"><thead><tr><th>Fecha</th><th>Guardia</th><th>Turno</th><th class="l">Tipo de reporte</th><th>Cantidad</th><th>Operadores</th></tr></thead><tbody>
+     <tr class="dt"><td class="fe" data-fe></td><td><span id="diaGD"></span></td><td>DÍA</td><td class="l">Reportes de fatiga</td><td><input type="number" min="0" id="diaFatD" aria-label="Fatiga turno día"></td><td class="cero">0</td></tr>
+     <tr class="dt"><td class="fe" data-fe></td><td data-gt="D"></td><td>DÍA</td><td class="l">Reportes de pausas activas</td><td><input type="number" min="0" id="diaPauTD" aria-label="Pausas activas turno día"><input type="hidden" id="diaPauAD"><input type="hidden" id="diaPauSD"></td><td class="cero">0</td></tr>
+     <tr class="dt"><td class="fe" data-fe></td><td data-gt="D"></td><td>DÍA</td><td class="l">Reportes de parada por neblina</td><td><input type="number" min="0" id="diaNebD" aria-label="Neblina turno día"></td><td class="cero">0</td></tr>
+     <tr class="dt"><td class="fe" data-fe></td><td data-gt="D"></td><td>DÍA</td><td class="l rosa">Check list de autoevaluación</td><td><input type="number" min="0" id="diaChkD" aria-label="Check list realizados turno día"></td><td><input type="number" min="0" id="diaOpeD" aria-label="Operadores turno día"> <b class="dia-pct" id="diaPctD"></b></td></tr>
+     <tr class="dt dn"><td class="fe" data-fe></td><td><span id="diaGN"></span></td><td>NOCHE</td><td class="l">Reportes de fatiga</td><td><input type="number" min="0" id="diaFatN" aria-label="Fatiga turno noche"></td><td class="cero">0</td></tr>
+     <tr class="dt dn"><td class="fe" data-fe></td><td data-gt="N"></td><td>NOCHE</td><td class="l">Reportes de pausas activas</td><td><input type="number" min="0" id="diaPauTN" aria-label="Pausas activas turno noche"><input type="hidden" id="diaPauAN"><input type="hidden" id="diaPauSN"></td><td class="cero">0</td></tr>
+     <tr class="dt dn"><td class="fe" data-fe></td><td data-gt="N"></td><td>NOCHE</td><td class="l">Reportes de parada por neblina</td><td><input type="number" min="0" id="diaNebN" aria-label="Neblina turno noche"></td><td class="cero">0</td></tr>
+     <tr class="dt dn"><td class="fe" data-fe></td><td data-gt="N"></td><td>NOCHE</td><td class="l rosa">Check list de autoevaluación</td><td><input type="number" min="0" id="diaChkN" aria-label="Check list realizados turno noche"></td><td><input type="number" min="0" id="diaOpeN" aria-label="Operadores turno noche"> <b class="dia-pct" id="diaPctN"></b></td></tr>
+    </tbody></table></div>
     <label class="dia-fr">Frase de la hora segura (frase del turno)<input type="text" id="diaFrase"></label>
    </div>
   </div>
@@ -3422,10 +3435,12 @@ function diaAbrir(f){
   DIA.f = f; $('diaFecha').value = toISO(f);
   DIA_T.forEach(t=>{
     const a = diaAuto(f,t), s = DIA.filas.get(diaKey(f,t)), id = t==='Día' ? 'D' : 'N';
-    $('diaG'+id).innerHTML = a.g ? `Guardia ${gChip(a.g)}` : '';
+    $('diaG'+id).innerHTML = a.g ? gChip(a.g) : ''; document.querySelectorAll(`#secDiario [data-gt="${id}"]`).forEach(x=>x.innerHTML = a.g ? gChip(a.g) : '');
     $('diaFat'+id).value = s && s['Fatiga']!=='' ? s['Fatiga'] : a.fat; $('diaFat'+id).dataset.auto = a.fat;
     $('diaPauA'+id).value = s && s['Pausas (alertas)']!=='' && s['Pausas (alertas)']!=null ? s['Pausas (alertas)'] : a.pau; $('diaPauA'+id).dataset.auto = a.pau;
     $('diaPauS'+id).value = s ? (s['Pausas (Seguridad)'] || 0) : 0;
+    // pausas activas en un solo número: lo guardado, o lo que sale del registro de alertas
+    $('diaPauT'+id).value = s && s['Pausas activas']!=='' && s['Pausas activas']!=null ? s['Pausas activas'] : (diaNum($('diaPauA'+id).value)||0) + (diaNum($('diaPauS'+id).value)||0); $('diaPauT'+id).dataset.auto = a.pau;
     $('diaNeb'+id).value = s ? (s['Neblina'] || 0) : 0;
     $('diaChk'+id).value = s ? s['Check list realizados'] : '';
     $('diaOpe'+id).value = s ? s['Check list operadores'] : (diaUltimoTurno('Check list operadores', f, t) || 80);
@@ -3433,35 +3448,59 @@ function diaAbrir(f){
   const sd = DIA.filas.get(diaKey(f,'Día')) || DIA.filas.get(diaKey(f,'Noche'));
   $('diaFrase').value = sd && sd['Frase'] ? sd['Frase'] : (diaUltimo('Frase', f) || 'Se lanzaron tips de seguridad hora a hora escogiendo al azar a los operadores.');
   $('diaPara').value = DIA.correo.para || ''; $('diaCc').value = DIA.correo.cc || ''; $('diaCuenta').value = DIA.correo.cuenta || '';
-  $('diaEst').innerHTML = DIA.filas.has(diaKey(f,'Día')) && DIA.filas.has(diaKey(f,'Noche')) ? '<span class="cam-st ok">Día guardado</span>' : '<span class="cam-st warn">Sin guardar</span>';
+  document.querySelectorAll('#secDiario [data-fe]').forEach(x=>x.textContent = fmt(f));
+  $('diaLbl').textContent = `${fmtY(f)} · Semana ${diaSemana(f)}`;
+  diaEstado();
   diaPintar();
+}
+/* semana del Excel «01 Fatiga»: de sábado a viernes; la semana 1 es la que contiene el 1 de enero (pendiente de confirmar el cambio de año) */
+function diaSemana(f){
+  const y = dDate(f).getUTCFullYear(), e = Math.round((Date.UTC(y,0,1)-EPOCH)/MS), dw = dDate(e).getUTCDay(), ini = e - ((dw + 1) % 7);
+  return Math.floor((f - ini)/7) + 1;
+}
+function diaEstado(){
+  const f = DIA.f; if (f==null) return;
+  $('diaEst').innerHTML = DIA_T.map(t=>{ const ok = DIA.filas.has(diaKey(f,t)), g = diaAuto(f,t).g;
+    return `<span class="cam-st ${ok?'ok':'warn'}">${t==='Día'?'☀':'☾'} ${g?esc(g)+' ':''}${ok?'guardado':'sin guardar'}</span>`; }).join(' ');
+}
+/* filas para pegar en la hoja BD del Excel «01 Fatiga 2026»: MES · SEMANA · FECHA (m/d/aaaa) · GUARDIA · TURNO · Tipo · Cantidad · Operadores */
+function diaFilasExcel(){
+  const f = DIA.f, o = diaLeer(), d = dDate(f), mes = ['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'][d.getUTCMonth()];
+  const fe = `${d.getUTCMonth()+1}/${d.getUTCDate()}/${d.getUTCFullYear()}`, sem = 'SEMANA ' + diaSemana(f), out = [];
+  DIA_T.forEach(t=>{ const v = o[t], tu = t==='Día' ? 'DIA' : 'NOCHE';
+    [['Reportes de fatiga', v.fat, 0], ['Reportes de pausas activas', v.pau, 0], ['Reportes de parada por neblina', v.neb, 0], ['Check list de autoevaluación', v.chk??'', v.ope??'']]
+      .forEach(([ti, c, p])=>out.push([mes, sem, fe, v.g||'', tu, ti, c, p].join('\t'))); });
+  return out.join('\n');
 }
 function diaUltimoTurno(campo, f, t){ let v = ''; [...DIA.filas.values()].filter(x=>x.t===t && x.f<f).sort((a,b)=>a.f-b.f).forEach(x=>{ if (x[campo]) v = x[campo]; }); return v; }
 function diaLeer(){
   const o = {};
   DIA_T.forEach(t=>{ const id = t==='Día' ? 'D' : 'N', n = x => diaNum($(x+id).value) ?? 0;
-    const pa = n('diaPauA'), ps = n('diaPauS');
+    // un solo total; para la base se reparte: primero las de alertas (hasta el total), el resto como Seguridad
+    const tot = n('diaPauT'), pa = Math.min(diaNum($('diaPauT'+id).dataset.auto) ?? 0, tot), ps = tot - pa;
+    $('diaPauA'+id).value = pa; $('diaPauS'+id).value = ps;
     o[t] = {g: diaAuto(DIA.f,t).g, fat: n('diaFat'), pauA: pa, pauS: ps, pau: pa+ps, neb: n('diaNeb'), chk: diaNum($('diaChk'+id).value), ope: diaNum($('diaOpe'+id).value)};
-    $('diaPauT'+id).textContent = pa + ps;
-    ['diaFat','diaPauA'].forEach(k=>{ const el = $(k+id); el.classList.toggle('edit', String(n(k)) !== el.dataset.auto); el.title = 'Del registro: ' + el.dataset.auto; });
+    const ck = diaNum($('diaChk'+id).value), op = diaNum($('diaOpe'+id).value); $('diaPct'+id).textContent = ck!=null && op ? Math.round(ck*100/op)+'%' : '';
+    ['diaFat'].forEach(k=>{ const el = $(k+id); el.classList.toggle('edit', String(n(k)) !== el.dataset.auto); el.title = 'Del registro: ' + el.dataset.auto; });
   });
   return o;
 }
-/* serie del mes: % de cumplimiento del check list por día (realizados / operadores de ambos turnos) */
+/* serie del mes completo (día 1 al último): % de cumplimiento del check list por día (realizados / operadores de ambos turnos).
+   Los días sin datos (o que aún no llegan) salen en 0% y no cuentan en el promedio. */
 function diaSerieMes(f, o){
-  const d0 = dDate(f), ini = f - (d0.getUTCDate()-1), out = [];
-  for (let x = ini; x <= f; x++){
+  const d0 = dDate(f), ini = f - (d0.getUTCDate()-1), ult = ini + new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth()+1, 0)).getUTCDate() - 1, out = [];
+  for (let x = ini; x <= ult; x++){
     let r = 0, p = 0;
     DIA_T.forEach(t=>{ const v = x===f ? o[t] : null, s = DIA.filas.get(diaKey(x,t));
       const rr = v ? v.chk : s ? diaNum(s['Check list realizados']) : null, pp = v ? v.ope : s ? diaNum(s['Check list operadores']) : null;
       if (rr!=null && pp) { r += rr; p += pp; } });
-    if (p) out.push({f:x, v:r/p});
+    out.push(p ? {f:x, v:r/p, dato:true} : {f:x, v:0, dato:false});
   }
   return out;
 }
 function diaGrafico(serie){
   const n = serie.length + 1, W = Math.max(640, 40 + n*30), H = 300, L = 40, R = 10, T = 36, B = 66, bw = (W-L-R)/n;
-  const y = v => T + (1.2 - Math.min(v,1.2)) * (H-T-B) / 1.2, prom = serie.length ? serie.reduce((a,b)=>a+b.v,0)/serie.length : 0;
+  const y = v => T + (1.2 - Math.min(v,1.2)) * (H-T-B) / 1.2, con = serie.filter(p=>p.dato!==false), prom = con.length ? con.reduce((a,b)=>a+b.v,0)/con.length : 0;
   const pct = v => Math.round(v*100)+'%';
   const bars = serie.concat([{lab:'PROMEDIO', v:prom}]).map((p,i)=>{ const x = L + i*bw + bw*0.16, w = bw*0.68, yy = y(p.v);
     return `<rect x="${x}" y="${yy}" width="${w}" height="${H-B-yy}" fill="${p.lab?'#4B5563':'#1F3EF0'}"/><text x="${x+w/2}" y="${yy-4}" text-anchor="middle" font-size="9.5" fill="#111">${pct(p.v)}</text>
@@ -3537,7 +3576,7 @@ async function diaGuardar(silencioso){
   try {
     await regApiPost({action:'diario', asis:REG.asis||'', filas});
     filas.forEach(x=>{ const f = DIA.f; DIA.filas.set(diaKey(f,x['Turno']), Object.assign({}, x, {f, t:x['Turno']})); });
-    $('diaEst').innerHTML = '<span class="cam-st ok">Día guardado</span>';
+    diaEstado();
     if (t) t.set('Día guardado', fe, 'ok'); return true;
   } catch(e){ (t || aviso('', '', 'info')).set('No se guardó el día', e.message, 'err'); return false; }
 }
@@ -3646,6 +3685,13 @@ async function diaImportar(file){
 function diaInit(){
   $('diaEqList').innerHTML = CAM_EQ.map(e=>`<option value="${e}">`).join('');
   $('diaFecha').addEventListener('change', ()=>{ const v = $('diaFecha').value; if (v) diaAbrir(fromISO(v)); });
+  $('diaPrevD').addEventListener('click', ()=>diaAbrir(DIA.f - 1));
+  $('diaNextD').addEventListener('click', ()=>diaAbrir(DIA.f + 1));
+  $('diaExcel').addEventListener('click', async ()=>{
+    const txt = diaFilasExcel();
+    try { await navigator.clipboard.writeText(txt); aviso('8 filas copiadas', 'Pégalas en la hoja BD del Excel con Ctrl+V.' + (DIA_T.every(t=>DIA.filas.has(diaKey(DIA.f,t))) ? '' : ' Ojo: el día aún no está guardado.'), 'ok'); }
+    catch(e){ prompt('Copia estas filas (Ctrl+C):', txt); }
+  });
   $('diaAyer').addEventListener('click', ()=>diaAbrir(camTurnoActual().f - (new Date().getHours()<7 ? 0 : 1)));
   document.querySelectorAll('#secDiario .dia-in input').forEach(i=>i.addEventListener('input', diaPintar));
   $('diaFrase').addEventListener('input', diaPintar);

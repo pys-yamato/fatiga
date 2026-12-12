@@ -490,6 +490,13 @@ table.t tbody tr:last-child td{border-bottom:none}
 .tp-gb i.d,.tp-k.d{background:#F0A04B}.tp-gb i.n,.tp-k.n{background:#3B4CB8}.tp-gr b{text-align:right}
 .tp-k{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
 .tp-sin td{background:#FDF2F2}
+.tp-opb{display:flex;align-items:center;gap:14px;border:1px solid #E1E5EE;border-radius:12px;padding:10px 16px;background:#F7F9FD}
+.tp-opb .tp-pos{width:40px;height:40px;font-size:18px;flex:none}.tp-opb b{display:block;font-size:20px;font-family:var(--font-display);color:#18202E}.tp-opb span:not(.tp-pos){font-size:13px;color:#475467}
+.tp-opb.tp-o{background:#FFF7E0;border-color:#F3D98A}.tp-opb.tp-o .tp-pos{background:#E8B10C;color:#fff}
+.tp-opb.tp-p{background:#F3F5F9}.tp-opb.tp-p .tp-pos{background:#98A2B3;color:#fff}
+.tp-opb.tp-b{background:#FBF1EA;border-color:#EBC9B1}.tp-opb.tp-b .tp-pos{background:#B86B3A;color:#fff}
+.tp-sub{font-size:11.5px;font-weight:700;color:#4B5563;text-transform:uppercase;letter-spacing:.03em;margin:10px 0 5px}.tp-sub:first-of-type{margin-top:2px}
+.sheet.pres table.t.tp-ev2{font-size:12.5px}.sheet.pres table.t.tp-ev2 td{padding:9px 6px}
 .sheet.pres table.t.tp-t{font-size:13.5px}.sheet.pres table.t.tp-t td{padding:12px 7px}.sheet.pres table.t.tp-t th{font-size:12.5px;padding:9px 7px}
 .tp-t td.nw{white-space:nowrap}.sheet.pres .tp-pos{width:30px;height:30px}.sheet.pres .tp-ev b{font-size:20px}
 .sheet.pres .tp-gr{font-size:14px}.sheet.pres .tp-gb{height:20px}.sheet.pres .tp-g{gap:10px}.sheet.pres.tp .rs-imp li{font-size:15px}
@@ -2239,6 +2246,58 @@ function topDatos(per){
   return {ev, idn: idf.length, sin, ops, top: ops.slice(0,10), consid, dup: [...dup.values()].filter(v=>v>1).reduce((a,v)=>a+v-1, 0)};
 }
 const topUlt = o => `${fmt(o.ult.f)} ${hhmm(o.ult.m)} · ${o.ult.turno==='Día'?'turno día':'turno noche'}`;
+/* hoja detallada de un operador del top 10 (mismos eventos y filtros del ranking) */
+function topHojaOp(o, k, per, T, P, sub){
+  const tt = S.topTurno && S.tipo!=='dia' && S.tipo!=='noche' ? S.topTurno : '';
+  const all = per.d.filter(r=>r.oper===o.op && (!tt || r.turno===tt));
+  const ev = T.ev.filter(r=>r.oper===o.op).sort((a,b)=>(a.f*1440+a.m)-(b.f*1440+b.m));
+  const pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—', cs = comStats(ev);
+  const crit = count(all, r=>r.nivel==='Crítico'), decl = count(ev, r=>tieneDecl(r.acta, r.acc, r.evid));
+  const tur = new Map(); ev.forEach(r=>{ const kk = r.fg+'|'+r.turno; tur.set(kk, (tur.get(kk)||0)+1); });
+  const tile = (l, v, sb, c='') => `<div class="rk ${c}"><span>${l}</span><b>${v}</b><i>${sb}</i></div>`;
+  const kp = `<div class="rk-row">`
+    + tile('Eventos de fatiga', o.n, `puesto ${k} de ${T.ops.length} · ${pct(o.n, T.idn)} del total`, 'f')
+    + tile('Alertas en el periodo', all.length, `${all.length - o.n} de otros tipos`)
+    + tile('Críticas', crit, all.length ? `${pct(crit, all.length)} de sus alertas` : '—', 'c')
+    + tile('Turnos con 2+ eventos', o.dobles, `de ${tur.size} turno${tur.size===1?'':'s'} con eventos`)
+    + tile('Comunicadas ≤ 2 min', pct(cs.ok2, cs.n), cs.n ? `mediana ${minTxt(cs.med)} · ${cs.n} con hora` : 'sin hora de comunicación')
+    + tile('Declaraciones de fatiga', decl, `de ${ev.length} evento${ev.length===1?'':'s'}`) + `</div>`;
+  const med = ['o','p','b'][k-1] || '';
+  const banda = `<div class="tp-opb ${med ? 'tp-'+med : ''}"><span class="tp-pos">${k}</span><div><b>${esc(o.op)}</b><span>Guardia ${gChip(o.g)} · equipo más frecuente ${esc(o.eqTxt)} · último evento ${topUlt(o)}</span></div></div>`;
+  // tabla de eventos (los más recientes si no entran todos)
+  const mx = P ? 10 : 16, vis = ev.length > mx ? ev.slice(-mx) : ev;
+  const sino = v => v ? esc(v) : '<span class="nota">—</span>';
+  const tabla = `<div class="box"><h3>Eventos de fatiga (${ev.length}) <small>${ev.length > mx ? `se muestran los ${mx} más recientes` : 'en orden de fecha'}</small></h3>
+    <table class="t tp-t tp-ev2"><thead><tr><th>#</th><th>Fecha y hora</th><th>Turno</th><th>Equipo</th><th class="l">Tipo</th><th>Comunicó en</th><th class="l">Pausa activa</th><th class="l">Medida aplicada</th><th>Declaración</th></tr></thead><tbody>
+    ${vis.map(r=>`<tr><td>${ev.indexOf(r)+1}</td><td class="nw">${fmt(r.f)} <b>${hhmm(r.m)}</b></td><td class="nw">${r.turno==='Día'?'☀':'☾'} ${gChip(r.g)}</td><td class="nw">${esc(r.eq)}</td><td class="l"><i class="rs-dot" style="background:${NIV_COL[r.nivel]||'#A5ADBA'}"></i>${esc(r.tipo)}</td><td class="nw ${r.minCom!=null&&r.minCom>2?'rs-mal':''}">${r.minCom==null?'—':r.minCom+' min'}</td><td class="l">${sino(r.pausa)}</td><td class="l">${sino(r.acc)}</td><td>${tieneDecl(r.acta, r.acc, r.evid) ? '<b style="color:#2E7D32">Sí</b>' : '<span class="nota">—</span>'}</td></tr>`).join('')}</tbody></table></div>`;
+  // distribución
+  const barras = (items) => { const m = Math.max(1, ...items.map(x=>x[1])); return `<div class="tp-g">${items.map(([l,v,c])=>`<div class="tp-gr"><span class="tp-gn">${l}</span><span class="tp-gb"><i class="${c||''}" style="width:${v/m*100}%;${c?'':'background:#F0A04B'}"></i></span><b>${v}</b></div>`).join('')}</div>`; };
+  const franjas = [['07–11 h',420,660,'d'],['11–15 h',660,900,'d'],['15–19 h',900,1140,'d'],['19–23 h',1140,1380,'n'],['23–03 h',1380,180,'n'],['03–07 h',180,420,'n']]
+    .map(([l,a,b,c])=>[l, count(ev, r=> a<b ? (r.m>=a && r.m<b) : (r.m>=a || r.m<b)), c]);
+  const tipos = [...groupBy(ev,'tipo')].map(([t,rs])=>[esc(t), rs.length]).sort((a,b)=>b[1]-a[1]);
+  const eqs = [...groupBy(ev,'eq')].map(([e,rs])=>[esc(e||'—'), rs.length]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  const dist = `<div class="box"><h3>Distribución de sus eventos <small><i class="tp-k d"></i>día <i class="tp-k n"></i>noche</small></h3>
+    <div class="tp-sub">Por turno</div>${barras([['☀ Turno día', o.dia, 'd'], ['☾ Turno noche', o.noche, 'n']])}
+    <div class="tp-sub">Por franja horaria</div>${barras(franjas)}
+    <div class="tp-sub">Por tipo</div>${barras(tipos)}
+    ${eqs.length>1 ? `<div class="tp-sub">Por equipo</div>${barras(eqs)}` : ''}</div>`;
+  // seguimiento (solo hechos de los registros y de las reglas que ya usa el sistema)
+  const sg = [];
+  const dobles = [...tur].filter(([,v])=>v>=2).map(([kk,v])=>{ const [fg,t] = kk.split('|'); return `${fmtC(+fg)} ${t==='Día'?'día':'noche'} (${v})`; });
+  sg.push(dobles.length ? `<b>2 o más eventos en un mismo turno:</b> ${dobles.join(', ')}.` : 'Ningún turno con 2 o más eventos.');
+  try { const rc = reincidentes(S.data.recs, S.data).filter(x=>x.op===o.op && x.dias>=UMBRAL_DIAS && x.b<=per.fin && x.b+13>=per.ini);
+    rc.forEach(x=>{ const sgt = ((REG.seg||{})[segKey(x.op, x.b)]||{}).texto; sg.push(`<b>Reincidente:</b> eventos en ${x.dias} días del bloque de guardia que inicia el ${fmt(x.b)}. ${sgt ? `Seguimiento SSOMA: ${esc(sgt)}` : '<span class="rs-mal">Falta registrar el seguimiento de SSOMA.</span>'}`); });
+    if (!rc.length) sg.push(`No llega a reincidente (${UMBRAL_DIAS} o más días con eventos en un mismo bloque de guardia).`); } catch(e){}
+  const actasP = ev.filter(r=>(r.tipo==='Conducción con fatiga reiterada' || String(r.acta||'').trim()) && r.acta!=='Recibida').length;
+  if (actasP) sg.push(`<b>${actasP}</b> acta${actasP===1?'':'s'} de declaración sin marcar como recibida.`);
+  const obl = count(ev, r=>/obligatoria/i.test(r.pausa||'')), vol = count(ev, r=>/voluntaria/i.test(r.pausa||''));
+  sg.push(`Pausas activas en sus eventos: <b>${obl}</b> obligatoria${obl===1?'':'s'} y <b>${vol}</b> voluntaria${vol===1?'':'s'}${ev.length-obl-vol>0 ? `; ${ev.length-obl-vol} sin pausa registrada` : ''}.`);
+  const otras = [...groupBy(all.filter(r=>!r.fat),'tipo')].map(([t,rs])=>`${esc(t)} (${rs.length})`);
+  sg.push(otras.length ? `Otras alertas del operador: ${otras.join(', ')}.` : 'Sin otras alertas en el periodo.');
+  const segui = `<div class="box rs-imp"><h3>Seguimiento</h3><ul>${sg.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  const cuerpo = P ? `<div class="tp-r">${tabla}<div class="tp-col">${dist}${segui}</div></div>` : `${tabla}<div class="grid2">${dist}${segui}</div>`;
+  return `<section class="sheet${P?' pres':''} rs tp">${head(`DETALLE DEL OPERADOR · PUESTO ${k} DE ${T.top.length}`, sub, `<span>${esc(o.op)}</span>`)}${banda}${kp}${cuerpo}</section>`;
+}
 function topReporte(P){
   const per = periodoActual(), T = topDatos(per), info = rsInfo(per), pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—';
   const tt = S.topTurno && S.tipo!=='dia' && S.tipo!=='noche' ? ` · solo turno ${S.topTurno==='Día'?'día':'noche'}` : '';
@@ -2276,6 +2335,8 @@ function topReporte(P){
   if (T.dup) an.push(`<b>${T.dup}</b> registro${T.dup===1?'':'s'} repetido${T.dup===1?'':'s'} (mismo equipo, fecha, hora y tipo): se cuentan como están en la base; revísalos en Registro.`);
   const ana = `<div class="box rs-imp"><h3>Análisis de reincidencia</h3><ul>${an.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   let h = `<section class="sheet${P?' pres':''} rs tp">${h0}${kp}` + (P ? `<div class="tp-r">${tabla}<div class="tp-col">${graf}${ana}</div></div>` : `${tabla}<div class="grid2">${graf}${ana}</div>`) + `</section>`;
+  // una hoja detallada por cada operador del top 10
+  T.top.forEach((o,i)=>{ h += topHojaOp(o, i+1, per, T, P, sub); });
   if (!P && T.ops.length){
     const lista = T.ops.slice(0, 300).map((o,i)=>`<tr><td>${i+1}</td><td class="l">${esc(o.op)} ${gChip(o.g)}</td><td><b>${o.n}</b></td><td>${pct(o.n, T.idn)}</td><td>${o.dia}</td><td>${o.noche}</td><td>${o.dobles||'—'}</td><td>${fmt(o.ult.f)} ${hhmm(o.ult.m)}</td><td>${esc(o.eqTxt)}</td></tr>`).join('')
       + (T.sin ? `<tr class="tp-sin"><td>—</td><td class="l">SIN ASIGNAR <span class="nota">(no entra al ranking)</span></td><td><b>${T.sin}</b></td><td colspan="6"></td></tr>` : '');

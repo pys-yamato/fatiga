@@ -731,6 +731,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
  #ddOpc{grid-area:opc}#ddDesc{grid-area:desc}#vistas{grid-area:vis;display:grid!important;grid-template-columns:1fr 1fr}#vistas button{justify-content:center}
  #opcBtn,#descBtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .repmodo{display:flex}.repmodo button{flex:1}
+ #topG,#topTurno{display:flex;width:100%}#topG.hidden,#topTurno.hidden{display:none}#topG button,#topTurno button{flex:1;padding:0 6px;font-size:12.5px}
  .ptabs{display:flex;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
  .ptabs button{flex:1;padding:0 10px;font-size:13.5px}
  .rb-acc{margin-left:0;display:grid;gap:6px}
@@ -1163,6 +1164,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
       <div class="seg2 hidden" id="rbG" role="group" aria-label="Guardia"><button type="button" data-g="A">A</button><button type="button" data-g="B">B</button><button type="button" data-g="C">C</button></div>
       <div class="prango hidden" id="pRango"><label class="mini">Desde <input type="date" id="desde"></label><label class="mini">Hasta <input type="date" id="hasta"></label><div class="rq"><button type="button" class="lnk" data-rq="7">Últimos 7 días</button><button type="button" class="lnk" data-rq="mes">Este mes</button><button type="button" class="lnk" data-rq="mesant">Mes anterior</button><button type="button" class="lnk" data-rq="todo">Todo</button></div><span class="hidden" id="rangoInfo"></span></div>
       <div class="seg2 hidden" id="topTurno" role="group" aria-label="Turno del ranking"><button type="button" data-tt="">Ambos turnos</button><button type="button" data-tt="Día">☀ Día</button><button type="button" data-tt="Noche">☾ Noche</button></div>
+      <div class="seg2 hidden" id="topG" role="group" aria-label="Guardia del ranking"><button type="button" data-tg="">Todas las guardias</button><button type="button" data-tg="A">Guardia A</button><button type="button" data-tg="B">Guardia B</button><button type="button" data-tg="C">Guardia C</button></div>
       <button type="button" class="lnk hidden" id="perHoy">↺ Volver al actual</button>
       <span class="sp"></span>
       <span class="rb-aviso" id="rbAviso"></span>
@@ -2224,9 +2226,12 @@ function rsReporte(P){
    Operador = el que ya resuelve el sistema (reemplazo > asignación del camión por guardia > operador automático).
    «SIN ASIGNAR» se cuenta aparte. Desempate: más eventos → último evento más reciente → nombre (A-Z). */
 const TOP_SIN = 'SIN ASIGNAR';
+// guardia elegida para el ranking (no aplica al turno ni al bloque de 14 días, que ya son de una guardia)
+const topGuardia = () => S.topG && !['dia','noche','guardia14'].includes(S.tipo) ? S.topG : '';
 function topDatos(per){
   let ev = per.d.filter(r=>r.fat);
   if (S.topTurno && S.tipo!=='dia' && S.tipo!=='noche') ev = ev.filter(r=>r.turno===S.topTurno);
+  const gF = topGuardia(); if (gF) ev = ev.filter(r=>r.g===gF);
   const sinOp = r => !r.oper || r.oper===TOP_SIN;
   const idf = ev.filter(r=>!sinOp(r)), sin = ev.length - idf.length;
   const cuenta = (a, k) => { const m = new Map(); a.forEach(r=>m.set(r[k], (m.get(r[k])||0)+1)); return [...m].sort((x,y)=>y[1]-x[1] || String(x[0]).localeCompare(String(y[0]))); };
@@ -2242,14 +2247,14 @@ function topDatos(per){
   });
   ops.sort((a,b)=> b.n-a.n || b.uk-a.uk || a.op.localeCompare(b.op));
   const dup = new Map(); ev.forEach(r=>{ const k = [r.eq, r.f, r.m, r.tipo].join('|'); dup.set(k, (dup.get(k)||0)+1); });
-  const consid = new Set(per.d.filter(r=>!sinOp(r) && (!S.topTurno || S.tipo==='dia' || S.tipo==='noche' || r.turno===S.topTurno)).map(r=>r.oper)).size;
+  const consid = new Set(per.d.filter(r=>!sinOp(r) && (!S.topTurno || S.tipo==='dia' || S.tipo==='noche' || r.turno===S.topTurno) && (!gF || r.g===gF)).map(r=>r.oper)).size;
   return {ev, idn: idf.length, sin, ops, top: ops.slice(0,10), consid, dup: [...dup.values()].filter(v=>v>1).reduce((a,v)=>a+v-1, 0)};
 }
 const topUlt = o => `${fmt(o.ult.f)} ${hhmm(o.ult.m)} · ${o.ult.turno==='Día'?'turno día':'turno noche'}`;
 /* hoja detallada de un operador del top 10 (mismos eventos y filtros del ranking) */
 function topHojaOp(o, k, per, T, P, sub){
   const tt = S.topTurno && S.tipo!=='dia' && S.tipo!=='noche' ? S.topTurno : '';
-  const all = per.d.filter(r=>r.oper===o.op && (!tt || r.turno===tt));
+  const gF = topGuardia(), all = per.d.filter(r=>r.oper===o.op && (!tt || r.turno===tt) && (!gF || r.g===gF));
   const ev = T.ev.filter(r=>r.oper===o.op).sort((a,b)=>(a.f*1440+a.m)-(b.f*1440+b.m));
   const pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—', cs = comStats(ev);
   const crit = count(all, r=>r.nivel==='Crítico'), decl = count(ev, r=>tieneDecl(r.acta, r.acc, r.evid));
@@ -2300,7 +2305,7 @@ function topHojaOp(o, k, per, T, P, sub){
 }
 function topReporte(P){
   const per = periodoActual(), T = topDatos(per), info = rsInfo(per), pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—';
-  const tt = S.topTurno && S.tipo!=='dia' && S.tipo!=='noche' ? ` · solo turno ${S.topTurno==='Día'?'día':'noche'}` : '';
+  const tt = (S.topTurno && S.tipo!=='dia' && S.tipo!=='noche' ? ` · solo turno ${S.topTurno==='Día'?'día':'noche'}` : '') + (topGuardia() ? ` · guardia ${topGuardia()}` : '');
   const ahora = new Date(), gen = `${String(ahora.getDate()).padStart(2,'0')}/${String(ahora.getMonth()+1).padStart(2,'0')}/${ahora.getFullYear()} ${String(ahora.getHours()).padStart(2,'0')}:${String(ahora.getMinutes()).padStart(2,'0')}`;
   const fuente = S.fuente==='nube' ? 'base en línea' : S.fuente==='archivo' ? 'Excel cargado' : 'datos de ejemplo';
   const sub = `Ranking acumulado de eventos registrados · ${fmt(per.ini)} al ${fmt(per.fin)}${tt}`;
@@ -2483,7 +2488,7 @@ document.querySelectorAll('#pRango [data-rq]').forEach(b=>b.addEventListener('cl
 const REP_TIT = {anual:'Año', historico:'Histórico', guardia:'Día completo', dia:'Turno día', noche:'Turno noche', semanal:'Semanal', mensual:'Mensual', guardia14:'Por guardia (14 días)', semanalbj:'Semanal bilingüe', rango:'Por rango de fechas', operador:'Por operador'};
 const REP_HOY = {guardia:'Hoy', dia:'Turno actual', noche:'Turno actual', semanal:'Esta semana', semanalbj:'Esta semana', mensual:'Este mes', guardia14:'Guardia actual'};
 S.zoom = 'fit';
-function repPref(){ try { localStorage.setItem('fatigaRepPref', JSON.stringify({tipo: S.tipo==='operador' ? (S.operBase||'rango') : S.tipo, vista:S.vista, top:!!S.top, topTurno:S.topTurno||''})); } catch(e){} }
+function repPref(){ try { localStorage.setItem('fatigaRepPref', JSON.stringify({tipo: S.tipo==='operador' ? (S.operBase||'rango') : S.tipo, vista:S.vista, top:!!S.top, topTurno:S.topTurno||'', topG:S.topG||''})); } catch(e){} }
 function repBarra(){
   try { $('descNombre').textContent = 'Archivo: ' + nombreArchivo('pdf'); } catch(e){}
   try { rbSync(); } catch(e){ console.error('Barra', e); }
@@ -2589,6 +2594,8 @@ function rbSync(){
   document.querySelectorAll('#repModo [data-m]').forEach(x=>x.setAttribute('aria-pressed', (x.dataset.m==='top')===!!S.top));
   $('topTurno').classList.toggle('hidden', !S.top || b==='dia' || b==='noche');
   document.querySelectorAll('#topTurno [data-tt]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.tt===(S.topTurno||'')));
+  $('topG').classList.toggle('hidden', !S.top || ['dia','noche','guardia14'].includes(b));
+  document.querySelectorAll('#topG [data-tg]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.tg===(S.topG||'')));
   $('opOper').classList.toggle('hidden', !!S.top);
   ['prev','next'].forEach(k=>$(k).classList.toggle('hidden', b==='historico'));
   if (S.tipo==='semanal' || S.tipo==='semanalbj') S.bj = S.tipo==='semanalbj';
@@ -2621,7 +2628,7 @@ function rbSync(){
 }
 document.querySelectorAll('#perTabs [data-pt]').forEach(x=>x.addEventListener('click', ()=>rbTab(x.dataset.pt)));
 /* Top 10 operadores con eventos de fatiga: otro tipo de reporte con los mismos periodos (+ año e histórico) */
-S.top = false; S.topTurno = '';
+S.top = false; S.topTurno = ''; S.topG = '';
 function repModo(top){
   S.top = !!top;
   if (S.top){ if (S.tipo==='operador'){ const b = S.operBase || 'rango'; S.operBase = null; S.tipo = b; } if (S.tipo==='semanalbj') S.tipo = 'semanal'; }
@@ -2630,6 +2637,7 @@ function repModo(top){
 }
 document.querySelectorAll('#repModo [data-m]').forEach(x=>x.addEventListener('click', ()=>repModo(x.dataset.m==='top')));
 document.querySelectorAll('#topTurno [data-tt]').forEach(x=>x.addEventListener('click', ()=>{ S.topTurno = x.dataset.tt; repPref(); render(); }));
+document.querySelectorAll('#topG [data-tg]').forEach(x=>x.addEventListener('click', ()=>{ S.topG = x.dataset.tg; repPref(); render(); }));
 document.querySelectorAll('#rbTurno [data-tn]').forEach(x=>x.addEventListener('click', ()=>setTipo(x.dataset.tn)));
 document.querySelectorAll('#rbG [data-g]').forEach(x=>x.addEventListener('click', ()=>{ S.g14 = x.dataset.g; $('g14').value = S.g14; if (S.tipo==='operador') rbOperRango(); render(); }));
 $('perLbl').addEventListener('click', ()=>{ const i = $('fecha'); try { i.showPicker(); } catch(e){ i.classList.add('ver'); i.focus(); } });
@@ -2650,7 +2658,7 @@ let downloads = null;
 function nombreArchivo(ext){
   const t = S.tipo; const f = toISO(S.fecha);
   const base = t==='rango' ? `Reporte_Periodo_${toISO(S.desde)}_al_${toISO(S.hasta)}` : t==='semanalbj' ? `Reporte_Semanal_Bilingue_${toISO(weekStart(S.fecha))}` : t==='guardia14' ? `Reporte_Guardia${S.g14}_${toISO(S.data.bloque(S.fecha,S.g14))}` : t==='mensual' ? `Reporte_Mensual_${toISO(rangoMes(S.fecha).ini).slice(0,7)}` : t==='semanal' ? `Reporte_Semanal_${toISO(weekStart(S.fecha))}` : t==='operador' ? `Reporte_Operador_${(resolverOper(S.oper)||'').replace(/\s+/g,'_')}` : `Reporte_${t==='dia'?'TurnoDia':t==='noche'?'TurnoNoche':'Diario'}_${f}`;
-  if (S.top){ const p = periodoActual(); return `Top10_Fatiga_${S.tipo==='historico' ? 'Historico' : S.tipo==='anual' ? dDate(S.fecha).getUTCFullYear() : p.ini===p.fin ? toISO(p.ini)+(S.tipo==='dia'?'_Dia':S.tipo==='noche'?'_Noche':'') : toISO(p.ini)+'_al_'+toISO(p.fin)}${S.topTurno ? '_'+(S.topTurno==='Día'?'Dia':'Noche') : ''}${S.vista==='pres'?'_Presentacion':'_Detallado'}.${ext}`; }
+  if (S.top){ const p = periodoActual(); return `Top10_Fatiga_${S.tipo==='historico' ? 'Historico' : S.tipo==='anual' ? dDate(S.fecha).getUTCFullYear() : p.ini===p.fin ? toISO(p.ini)+(S.tipo==='dia'?'_Dia':S.tipo==='noche'?'_Noche':'') : toISO(p.ini)+'_al_'+toISO(p.fin)}${topGuardia() ? '_Guardia'+topGuardia() : ''}${S.topTurno ? '_'+(S.topTurno==='Día'?'Dia':'Noche') : ''}${S.vista==='pres'?'_Presentacion':'_Detallado'}.${ext}`; }
   return base+(S.vista==='pres'?'_Presentacion':'_Detallado')+'.'+ext;
 }
 /* deja constancia en el log de acciones que no cambian la base (descargas, copias, correos) */
@@ -2744,7 +2752,7 @@ $('csvBtn').addEventListener('click', ()=>{
 /* ================= Inicio ================= */
 try { cargarDatos(SAMPLE, 'ejemplo'); const pr = (()=>{ try { return JSON.parse(localStorage.getItem('fatigaRepPref')||'{}'); } catch(e){ return {}; } })();
   if (pr.vista==='det'||pr.vista==='pres'){ S.vista = pr.vista; document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===pr.vista)); }
-  S.top = !!pr.top; S.topTurno = pr.top && (pr.topTurno==='Día' || pr.topTurno==='Noche') ? pr.topTurno : '';
+  S.top = !!pr.top; S.topTurno = pr.top && (pr.topTurno==='Día' || pr.topTurno==='Noche') ? pr.topTurno : ''; S.topG = pr.top && /^[ABC]$/.test(pr.topG||'') ? pr.topG : '';
   let t0 = REP_TIT[pr.tipo] ? pr.tipo : 'guardia'; if (!S.top && (t0==='anual' || t0==='historico')) t0 = 'mensual'; if (S.top && t0==='semanalbj') t0 = 'semanal';
   setTipo(t0); }
 catch(e){ $('out').innerHTML = '<section class="sheet"><div class="empty">'+esc(e.message)+'</div></section>'; }

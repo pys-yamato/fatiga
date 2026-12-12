@@ -477,6 +477,22 @@ table.t tbody tr:last-child td{border-bottom:none}
 .sh-head.c .mrow .chip{outline:1.5px solid rgba(255,255,255,.75)}
 .sh-head.c .logo{background:#fff;border:0;border-radius:10px;padding:8px 12px;flex:none}.sh-head.c .logo img{height:36px}
 .rk-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.rk-row.rk4,.sheet:not(.pres) .rk-row.rk4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tp-lid{display:block;font-style:normal;font-size:20px;line-height:1.25;padding:6px 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-r{display:grid;grid-template-columns:1.75fr 1fr;gap:14px;align-items:start}.tp-col{display:flex;flex-direction:column;gap:14px}
+.tp-t td{vertical-align:middle}.tp-pos{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;background:#EEF1F6;color:#344054}
+.tp-t tr.tp-o td{background:#FFF7E0}.tp-t tr.tp-o .tp-pos{background:#E8B10C;color:#fff}
+.tp-t tr.tp-p td{background:#F3F5F9}.tp-t tr.tp-p .tp-pos{background:#98A2B3;color:#fff}
+.tp-t tr.tp-b td{background:#FBF1EA}.tp-t tr.tp-b .tp-pos{background:#B86B3A;color:#fff}
+.tp-ev{display:flex;align-items:center;gap:8px}.tp-ev b{min-width:22px;font-size:16px}.tp-bar{flex:1;height:10px;background:#EEF1F6;border-radius:5px;overflow:hidden;min-width:60px}.tp-bar i{display:block;height:100%;background:#F0A04B;border-radius:5px}
+.tp-g{display:flex;flex-direction:column;gap:7px}.tp-gr{display:grid;grid-template-columns:minmax(0,170px) 1fr 28px;gap:8px;align-items:center;font-size:12.5px}
+.tp-gn{line-height:1.2;overflow-wrap:anywhere}.tp-gb{display:flex;height:16px;background:#F3F5F9;border-radius:4px;overflow:hidden}.tp-gb i{display:block;height:100%}
+.tp-gb i.d,.tp-k.d{background:#F0A04B}.tp-gb i.n,.tp-k.n{background:#3B4CB8}.tp-gr b{text-align:right}
+.tp-k{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+.tp-sin td{background:#FDF2F2}
+.sheet.pres table.t.tp-t{font-size:13.5px}.sheet.pres table.t.tp-t td{padding:12px 7px}.sheet.pres table.t.tp-t th{font-size:12.5px;padding:9px 7px}
+.tp-t td.nw{white-space:nowrap}.sheet.pres .tp-pos{width:30px;height:30px}.sheet.pres .tp-ev b{font-size:20px}
+.sheet.pres .tp-gr{font-size:14px}.sheet.pres .tp-gb{height:20px}.sheet.pres .tp-g{gap:10px}.sheet.pres.tp .rs-imp li{font-size:15px}
 .rk{border:1px solid #E1E5EE;border-radius:12px;padding:11px 14px;border-top:4px solid #1F3E9C;background:#fff;min-width:0}
 .rk span{display:block;font-size:11.5px;font-weight:700;color:#4B5563;text-transform:uppercase;letter-spacing:.03em}
 .rk b{display:block;font-family:var(--font-display);font-size:34px;line-height:1.1;margin:3px 0 2px;color:#18202E}
@@ -642,6 +658,8 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
 .rb2{border-top:1px solid #EEF1F6;padding-top:10px}
 .rb1 .sp,.rb2 .sp{flex:1}
 .rb-acc{display:flex;gap:8px;align-items:center}
+.ptabs button.solo-top{display:none}.rbar.top .ptabs button.solo-top{display:inline-block}
+.repmodo button{font-weight:700}
 .ptabs{display:inline-flex;background:#F1F4F9;border-radius:10px;padding:3px;gap:2px}
 .ptabs button{border:0;background:transparent;border-radius:8px;height:34px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;color:#475467;cursor:pointer;white-space:nowrap}
 .ptabs button:hover{color:#101828}
@@ -705,6 +723,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
  .rb-acc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:'opc desc' 'vis vis'}.rb-acc>*{min-width:0}
  #ddOpc{grid-area:opc}#ddDesc{grid-area:desc}#vistas{grid-area:vis;display:grid!important;grid-template-columns:1fr 1fr}#vistas button{justify-content:center}
  #opcBtn,#descBtn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .repmodo{display:flex}.repmodo button{flex:1}
  .ptabs{display:flex;overflow-x:auto;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}
  .ptabs button{flex:1;padding:0 10px;font-size:13.5px}
  .rb-acc{margin-left:0;display:grid;gap:6px}
@@ -1095,13 +1114,14 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
 <div class="app">
   <aside class="panel rbar" aria-label="Controles del reporte">
     <div class="rb1">
+      <div class="seg2 repmodo" id="repModo" role="group" aria-label="Tipo de reporte"><button type="button" data-m="alertas">Alertas</button><button type="button" data-m="top">Top 10 fatiga</button></div>
       <div class="ptabs" id="perTabs" role="tablist" aria-label="Periodo del reporte">
-        <button type="button" role="tab" data-pt="turno">Turno</button><button type="button" role="tab" data-pt="dia">Día</button><button type="button" role="tab" data-pt="semana">Semana</button><button type="button" role="tab" data-pt="mes">Mes</button><button type="button" role="tab" data-pt="guardia">Guardia</button><button type="button" role="tab" data-pt="rango">Otro rango</button>
+        <button type="button" role="tab" data-pt="turno">Turno</button><button type="button" role="tab" data-pt="dia">Día</button><button type="button" role="tab" data-pt="semana">Semana</button><button type="button" role="tab" data-pt="mes">Mes</button><button type="button" role="tab" data-pt="guardia">Guardia</button><button type="button" role="tab" data-pt="anio" class="solo-top">Año</button><button type="button" role="tab" data-pt="hist" class="solo-top">Histórico</button><button type="button" role="tab" data-pt="rango">Otro rango</button>
       </div>
       <span class="sp"></span>
       <div class="rb-acc">
       <div class="rdd" id="ddOpc"><button type="button" class="rdd-b" id="opcBtn" aria-haspopup="true">⚙ Opciones</button><div class="rdd-p der" id="opcPanel">
-        <div class="op-s"><label for="oper" class="rdd-t">Operador</label>
+        <div class="op-s" id="opOper"><label for="oper" class="rdd-t">Operador</label>
           <div class="row"><input type="text" id="oper" list="opList" placeholder="Todos · escribe nombre o camión" autocomplete="off"><button type="button" class="btn" id="operTodos">Todos</button></div>
           <datalist id="opList"></datalist></div>
         <div class="op-s" id="opBj"><label class="sw"><input type="checkbox" id="rbBj"><span>En chino (bilingüe)</span></label></div>
@@ -1135,6 +1155,7 @@ a.dcard{text-decoration:none;color:inherit;display:block}a.dcard:hover{border-co
       <div class="seg2 hidden" id="rbTurno" role="group" aria-label="Turno"><button type="button" data-tn="dia">☀ Día</button><button type="button" data-tn="noche">☾ Noche</button></div>
       <div class="seg2 hidden" id="rbG" role="group" aria-label="Guardia"><button type="button" data-g="A">A</button><button type="button" data-g="B">B</button><button type="button" data-g="C">C</button></div>
       <div class="prango hidden" id="pRango"><label class="mini">Desde <input type="date" id="desde"></label><label class="mini">Hasta <input type="date" id="hasta"></label><div class="rq"><button type="button" class="lnk" data-rq="7">Últimos 7 días</button><button type="button" class="lnk" data-rq="mes">Este mes</button><button type="button" class="lnk" data-rq="mesant">Mes anterior</button><button type="button" class="lnk" data-rq="todo">Todo</button></div><span class="hidden" id="rangoInfo"></span></div>
+      <div class="seg2 hidden" id="topTurno" role="group" aria-label="Turno del ranking"><button type="button" data-tt="">Ambos turnos</button><button type="button" data-tt="Día">☀ Día</button><button type="button" data-tt="Noche">☾ Noche</button></div>
       <button type="button" class="lnk hidden" id="perHoy">↺ Volver al actual</button>
       <span class="sp"></span>
       <span class="rb-aviso" id="rbAviso"></span>
@@ -1431,6 +1452,8 @@ function fechaCard(){
   else if (t==='mensual'){ const m=rangoMes(S.fecha); top='MES'; big=MES_L[dDate(m.ini).getUTCMonth()].toUpperCase(); bot=String(Y(m.ini)); }
   else if (t==='guardia14'){ const i=S.data.bloque(S.fecha,S.g14); top='GUARDIA '+S.g14; big=rango(i,i+13); bot=String(Y(i+13)); }
   else if (t==='operador'||t==='rango'){ top='PERIODO'; big=rango(S.desde,S.hasta); bot=String(Y(S.hasta)); }
+  else if (t==='anual'){ top='AÑO'; big=String(Y(S.fecha)); bot='ENE – DIC'; }
+  else if (t==='historico'){ const D = S.data; top='HISTÓRICO'; big=Y(D.min)===Y(D.max) ? rango(D.min,D.max) : `${Y(D.min)}–${Y(D.max)}`; bot=`${fmt(D.min)} – ${fmt(D.max)}`; }
   else { const f=S.fecha; top=DIAS[wd(f)].toUpperCase(); big=`${Dn(f)} ${M(f)}`; bot=Y(f)+(t==='dia'?' · TURNO DÍA':t==='noche'?' · TURNO NOCHE':''); }
   return `<div class="fcard"><span>${top}</span><b>${big}</b><i>${bot}</i></div>`;
 }
@@ -1934,6 +1957,8 @@ function periodoActual(){
   else if (t==='guardia14'){ ini = D.bloque(S.fecha, S.g14); fin = ini+13; const g = S.g14; f = r => r.g===g; nombre = 'guardia de 14 días'; }
   else if (t==='operador'){ const n = resolverOper(S.oper); ini = S.desde; fin = S.hasta; f = r => r.oper===n; nombre = 'periodo'; }
   else if (t==='rango'){ ini = S.desde; fin = S.hasta; nombre = 'periodo'; }
+  else if (t==='anual'){ const y = dDate(S.fecha).getUTCFullYear(); ini = Math.round((Date.UTC(y,0,1)-EPOCH)/MS); fin = Math.round((Date.UTC(y,11,31)-EPOCH)/MS); nombre = 'año'; }
+  else if (t==='historico'){ ini = D.min; fin = D.max; nombre = 'histórico'; }
   else { ini = fin = S.fecha; const tu = t==='dia'?'Día':t==='noche'?'Noche':null; f = r => !tu || r.turno===tu; nombre = t==='guardia' ? 'día' : 'turno'; }
   const en = (a, b) => D.recs.filter(r=>r.fg>=a && r.fg<=b && f(r));
   const art = /^(semana|guardia)/.test(nombre) ? 'la' : 'el';
@@ -2028,7 +2053,7 @@ function subPeriodo(per){ return per.ini===per.fin ? `${fmtY(per.ini)}${S.tipo==
 
 /* ================= Reporte: estructura nueva (Hoja 1 Resumen · Hoja 2 Seguimiento · Detalle en la vista detallada) =================
    Usa las mismas alertas, filtros y reglas de siempre (periodoActual); solo cambia cómo se presentan. */
-const RS_TIT = {dia:'Turno día', noche:'Turno noche', guardia:'Día completo', semanal:'Semana', mensual:'Mes', guardia14:'Guardia de 14 días', rango:'Periodo', operador:'Operador'};
+const RS_TIT = {anual:'Año', historico:'Histórico', dia:'Turno día', noche:'Turno noche', guardia:'Día completo', semanal:'Semana', mensual:'Mes', guardia14:'Guardia de 14 días', rango:'Periodo', operador:'Operador'};
 function rsInfo(per){
   const t = S.tipo, D = S.data, f = S.fecha;
   let sub, chips;
@@ -2184,13 +2209,89 @@ function rsReporte(P){
   return rsHoja1(per, P) + (P && S.tipo==='guardia' ? '' : rsHoja2(per, P)) + (P ? '' : rsDetalle(per));
 }
 
+/* ===================== TOP 10 OPERADORES CON EVENTOS DE FATIGA =====================
+   Evento de fatiga = alerta con r.fat (Bostezo frecuente, Conducción con fatiga, Conducción con fatiga reiterada),
+   la misma regla de la tarjeta «Eventos de fatiga». Se usan las alertas del periodo con los mismos filtros del reporte
+   (tipos desmarcados en «Opciones» y alertas marcadas «En reporte = No» no cuentan). Cada registro = 1 evento: la base
+   no tiene un identificador de evento, así que no se juntan registros; los repetidos exactos solo se avisan.
+   Operador = el que ya resuelve el sistema (reemplazo > asignación del camión por guardia > operador automático).
+   «SIN ASIGNAR» se cuenta aparte. Desempate: más eventos → último evento más reciente → nombre (A-Z). */
+const TOP_SIN = 'SIN ASIGNAR';
+function topDatos(per){
+  let ev = per.d.filter(r=>r.fat);
+  if (S.topTurno && S.tipo!=='dia' && S.tipo!=='noche') ev = ev.filter(r=>r.turno===S.topTurno);
+  const sinOp = r => !r.oper || r.oper===TOP_SIN;
+  const idf = ev.filter(r=>!sinOp(r)), sin = ev.length - idf.length;
+  const cuenta = (a, k) => { const m = new Map(); a.forEach(r=>m.set(r[k], (m.get(r[k])||0)+1)); return [...m].sort((x,y)=>y[1]-x[1] || String(x[0]).localeCompare(String(y[0]))); };
+  const ops = [];
+  groupBy(idf, 'oper').forEach((rs, op)=>{
+    const ult = rs.reduce((a,r)=> (r.f*1440+r.m) > (a.f*1440+a.m) ? r : a);
+    const dia = count(rs, r=>r.turno==='Día'), noche = rs.length - dia;
+    const turnoTxt = dia===noche ? `Día y noche (${dia} y ${noche})` : dia>noche ? `Día (${dia} de ${rs.length})` : `Noche (${noche} de ${rs.length})`;
+    const eqs = cuenta(rs, 'eq'), top = eqs.filter(e=>e[1]===eqs[0][1]);
+    const eqTxt = top.length>1 ? `${top.map(e=>e[0]||'—').join(' / ')} (${eqs[0][1]} c/u)` : `${eqs[0][0]||'—'} (${eqs[0][1]})`;
+    const porTurno = cuenta(rs.map(r=>({k:r.fg+'|'+r.turno})), 'k');
+    ops.push({op, n: rs.length, dia, noche, ult, uk: ult.f*1440+ult.m, turnoTxt, eqTxt, eq: eqs[0][0], g: mode(rs.map(r=>r.g)), dobles: porTurno.filter(x=>x[1]>=2).length});
+  });
+  ops.sort((a,b)=> b.n-a.n || b.uk-a.uk || a.op.localeCompare(b.op));
+  const dup = new Map(); ev.forEach(r=>{ const k = [r.eq, r.f, r.m, r.tipo].join('|'); dup.set(k, (dup.get(k)||0)+1); });
+  const consid = new Set(per.d.filter(r=>!sinOp(r) && (!S.topTurno || S.tipo==='dia' || S.tipo==='noche' || r.turno===S.topTurno)).map(r=>r.oper)).size;
+  return {ev, idn: idf.length, sin, ops, top: ops.slice(0,10), consid, dup: [...dup.values()].filter(v=>v>1).reduce((a,v)=>a+v-1, 0)};
+}
+const topUlt = o => `${fmt(o.ult.f)} ${hhmm(o.ult.m)} · ${o.ult.turno==='Día'?'turno día':'turno noche'}`;
+function topReporte(P){
+  const per = periodoActual(), T = topDatos(per), info = rsInfo(per), pct = (a,b) => b ? Math.round(a/b*100)+'%' : '—';
+  const tt = S.topTurno && S.tipo!=='dia' && S.tipo!=='noche' ? ` · solo turno ${S.topTurno==='Día'?'día':'noche'}` : '';
+  const ahora = new Date(), gen = `${String(ahora.getDate()).padStart(2,'0')}/${String(ahora.getMonth()+1).padStart(2,'0')}/${ahora.getFullYear()} ${String(ahora.getHours()).padStart(2,'0')}:${String(ahora.getMinutes()).padStart(2,'0')}`;
+  const fuente = S.fuente==='nube' ? 'base en línea' : S.fuente==='archivo' ? 'Excel cargado' : 'datos de ejemplo';
+  const sub = `Ranking acumulado de eventos registrados · ${fmt(per.ini)} al ${fmt(per.fin)}${tt}`;
+  const chips = `<span>Actualizado ${gen} · ${fuente}</span><span>${T.consid} operador${T.consid===1?'':'es'} considerado${T.consid===1?'':'s'}</span>`;
+  const h0 = head('TOP 10 OPERADORES CON EVENTOS DE FATIGA', sub, chips);
+  if (!T.ev.length) return `<section class="sheet${P?' pres':''} rs tp">${h0}<div class="box"><div class="empty">No hay eventos de fatiga en este periodo${tt}.</div></div></section>`;
+  const top10 = T.top.reduce((a,o)=>a+o.n,0), lider = T.ops[0], emp = T.ops.filter(o=>o.n===lider.n);
+  const tile = (l, v, sb, c='') => `<div class="rk ${c}"><span>${l}</span><b>${v}</b><i>${sb}</i></div>`;
+  const kp = `<div class="rk-row rk4">`
+    + tile('Eventos de fatiga', T.ev.length, T.sin ? `${T.idn} con operador · ${T.sin} sin asignar` : 'bostezo frecuente y conducción con fatiga', 'f')
+    + tile('Operadores con eventos', T.ops.length, `de ${T.consid} con alertas en el periodo`)
+    + tile('Mayor acumulado', `<em class="tp-lid">${emp.length>1 ? `${emp.length} operadores` : esc(lider.op)}</em>`, `${lider.n} evento${lider.n===1?'':'s'}${emp.length>1?' cada uno (empate)':''} · ${pct(lider.n, T.idn)} del total`, 'c')
+    + tile('Concentración top ' + T.top.length, pct(top10, T.idn), `${top10} de ${T.idn} eventos con operador`) + `</div>`;
+  const mx = lider.n, med = ['o','p','b'];
+  const filas = T.top.map((o,i)=>`<tr class="${i<3?'tp-'+med[i]:''}"><td><span class="tp-pos">${i+1}</span></td><td class="l nw"><b>${esc(o.op)}</b> ${gChip(o.g)}</td>
+    <td class="l"><div class="tp-ev"><b>${o.n}</b><span class="tp-bar"><i style="width:${Math.max(4, o.n/mx*100)}%"></i></span></div></td>
+    <td class="nw">${fmt(o.ult.f)} <b>${hhmm(o.ult.m)}</b> ${o.ult.turno==='Día'?'☀':'☾'}</td><td>${o.turnoTxt}</td><td>${esc(o.eqTxt)}</td></tr>`).join('');
+  const quedan = T.ops.slice(10).filter(o=>o.n===T.top[T.top.length-1]?.n).length;
+  const tabla = `<div class="box"><h3>Ranking top ${T.top.length} <small>orden: más eventos → último evento más reciente → nombre</small></h3>
+    <table class="t tp-t"><thead><tr><th>#</th><th class="l">Operador</th><th class="l">Eventos acumulados</th><th>Último evento</th><th>Turno más frecuente</th><th>Equipo más frecuente</th></tr></thead><tbody>${filas}</tbody></table>
+    ${quedan ? `<div class="nota">${quedan} operador${quedan===1?'':'es'} más con ${T.top[T.top.length-1].n} evento${T.top[T.top.length-1].n===1?'':'s'} quedan fuera del top 10 por el desempate (ver vista Detallado).</div>` : ''}</div>`;
+  const W = 100, graf = `<div class="box"><h3>Eventos por operador <small><i class="tp-k d"></i>turno día <i class="tp-k n"></i>turno noche</small></h3><div class="tp-g">${T.top.map(o=>`<div class="tp-gr"><span class="tp-gn">${esc(o.op)}</span><span class="tp-gb"><i class="d" style="width:${o.dia/mx*W}%"></i><i class="n" style="width:${o.noche/mx*W}%"></i></span><b>${o.n}</b></div>`).join('')}</div></div>`;
+  const t3 = T.top.slice(0,3).reduce((a,o)=>a+o.n,0), dos = T.ops.filter(o=>o.n>=2).length, dosTop = T.top.filter(o=>o.n>=2).length;
+  const resto = T.ops.slice(10), rN = resto.reduce((a,o)=>a+o.n,0), prom = (a,b) => b ? (Math.round(a/b*10)/10).toString().replace('.', ',') : '—';
+  const an = [
+    emp.length>1 ? `<b>${emp.length}</b> operadores comparten el mayor acumulado con <b>${lider.n}</b> evento${lider.n===1?'':'s'} cada uno (${emp.map(o=>esc(o.op)).join(', ')}).` : `<b>${esc(lider.op)}</b> tiene el mayor acumulado: <b>${lider.n}</b> evento${lider.n===1?'':'s'} (${pct(lider.n, T.idn)} de los eventos con operador).`,
+    `Los ${Math.min(3, T.top.length)} primeros suman <b>${t3}</b> evento${t3===1?'':'s'}: <b>${pct(t3, T.idn)}</b> del total con operador.`,
+    `<b>${dos}</b> operador${dos===1?'':'es'} tiene${dos===1?'':'n'} 2 o más eventos${dos ? ` (${dosTop} de ell${dos===1?'':'os'} en el top 10)` : ''}.`,
+    resto.length ? `Top ${T.top.length}: <b>${top10}</b> eventos (${pct(top10, T.idn)}), promedio <b>${prom(top10, T.top.length)}</b> por operador. Resto: <b>${rN}</b> eventos (${pct(rN, T.idn)}) entre ${resto.length} operador${resto.length===1?'':'es'}, promedio <b>${prom(rN, resto.length)}</b>.` : `Todos los operadores con eventos (${T.ops.length}) están en el ranking: no hay resto para comparar.`
+  ];
+  if (T.sin) an.push(`<b>${T.sin}</b> evento${T.sin===1?'':'s'} sin operador asignado: se cuentan aparte y no entran al ranking.`);
+  if (T.dup) an.push(`<b>${T.dup}</b> registro${T.dup===1?'':'s'} repetido${T.dup===1?'':'s'} (mismo equipo, fecha, hora y tipo): se cuentan como están en la base; revísalos en Registro.`);
+  const ana = `<div class="box rs-imp"><h3>Análisis de reincidencia</h3><ul>${an.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  let h = `<section class="sheet${P?' pres':''} rs tp">${h0}${kp}` + (P ? `<div class="tp-r">${tabla}<div class="tp-col">${graf}${ana}</div></div>` : `${tabla}<div class="grid2">${graf}${ana}</div>`) + `</section>`;
+  if (!P && T.ops.length){
+    const lista = T.ops.slice(0, 300).map((o,i)=>`<tr><td>${i+1}</td><td class="l">${esc(o.op)} ${gChip(o.g)}</td><td><b>${o.n}</b></td><td>${pct(o.n, T.idn)}</td><td>${o.dia}</td><td>${o.noche}</td><td>${o.dobles||'—'}</td><td>${fmt(o.ult.f)} ${hhmm(o.ult.m)}</td><td>${esc(o.eqTxt)}</td></tr>`).join('')
+      + (T.sin ? `<tr class="tp-sin"><td>—</td><td class="l">SIN ASIGNAR <span class="nota">(no entra al ranking)</span></td><td><b>${T.sin}</b></td><td colspan="6"></td></tr>` : '');
+    h += `<section class="sheet rs tp">${head('LISTA COMPLETA DE OPERADORES CON EVENTOS DE FATIGA', sub, chips)}<div class="box"><h3>Todos los operadores con eventos (${T.ops.length})</h3><table class="t tp-t"><thead><tr><th>#</th><th class="l">Operador</th><th>Eventos</th><th>% del total</th><th>☀ Día</th><th>☾ Noche</th><th>Turnos con 2+</th><th>Último evento</th><th>Equipo más frecuente</th></tr></thead><tbody>${lista}</tbody></table></div></section>`;
+  }
+  return h;
+}
+
 function render(){
   const D = S.data; if (!D) return;
   const P = S.vista==='pres';
   let html='';
   // estructura nueva aprobada: Hoja 1 Resumen · Hoja 2 Seguimiento · (Detallado) Detalle y lista. El bilingüe queda como estaba.
   const nuevo = S.tipo!=='semanalbj' && !(S.tipo==='operador' && !resolverOper(S.oper));
-  if (nuevo){ try { html = rsReporte(P); } catch(e){ console.error('Reporte', e); html = ''; } }
+  if (S.top){ try { html = topReporte(P); } catch(e){ console.error('Top 10', e); html = `<section class="sheet"><div class="empty">No se pudo armar el Top 10: ${esc(e.message)}</div></section>`; } }
+  else if (nuevo){ try { html = rsReporte(P); } catch(e){ console.error('Reporte', e); html = ''; } }
   if (!html){
     if (S.tipo==='semanal') html = P ? presSemanal(S.fecha) : repSemanal(S.fecha);
     else if (S.tipo==='semanalbj') html = repBJ(S.fecha);
@@ -2295,7 +2396,7 @@ dz.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f) abrirArc
 document.querySelectorAll('#tipos button').forEach(b=>b.addEventListener('click',()=>setTipo(b.dataset.t)));
 document.querySelectorAll('#vistas button').forEach(b=>b.addEventListener('click',()=>{ S.vista=b.dataset.v; document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed', x===b)); repPref(); render(); }));
 $('fecha').addEventListener('change', e=>{ if(e.target.value){ S.fecha=fromISO(e.target.value); render(); } });
-const pasoFecha = d => { if (S.tipo==='mensual'){ const x=dDate(S.fecha); S.fecha=Math.round((Date.UTC(x.getUTCFullYear(), x.getUTCMonth()+d, 1)-EPOCH)/MS); } else S.fecha += ((S.tipo==='semanal'||S.tipo==='semanalbj')?7:S.tipo==='guardia14'?21:1)*d; $('fecha').value=toISO(S.fecha); };
+const pasoFecha = d => { if (S.tipo==='historico') return; if (S.tipo==='anual'){ const x=dDate(S.fecha); S.fecha=Math.round((Date.UTC(x.getUTCFullYear()+d, 0, 1)-EPOCH)/MS); $('fecha').value=toISO(S.fecha); return; } if (S.tipo==='mensual'){ const x=dDate(S.fecha); S.fecha=Math.round((Date.UTC(x.getUTCFullYear(), x.getUTCMonth()+d, 1)-EPOCH)/MS); } else S.fecha += ((S.tipo==='semanal'||S.tipo==='semanalbj')?7:S.tipo==='guardia14'?21:1)*d; $('fecha').value=toISO(S.fecha); };
 const paso = d => { pasoFecha(d); render(); };
 $('g14').addEventListener('change', e=>{ S.g14=e.target.value; render(); });
 $('prev').addEventListener('click',()=>rbPaso(-1)); $('next').addEventListener('click',()=>rbPaso(1));
@@ -2318,10 +2419,10 @@ document.querySelectorAll('#pRango [data-rq]').forEach(b=>b.addEventListener('cl
 }));
 
 /* ===== Reportes: barra de controles, accesos rápidos, índice de hojas y zoom ===== */
-const REP_TIT = {guardia:'Día completo', dia:'Turno día', noche:'Turno noche', semanal:'Semanal', mensual:'Mensual', guardia14:'Por guardia (14 días)', semanalbj:'Semanal bilingüe', rango:'Por rango de fechas', operador:'Por operador'};
+const REP_TIT = {anual:'Año', historico:'Histórico', guardia:'Día completo', dia:'Turno día', noche:'Turno noche', semanal:'Semanal', mensual:'Mensual', guardia14:'Por guardia (14 días)', semanalbj:'Semanal bilingüe', rango:'Por rango de fechas', operador:'Por operador'};
 const REP_HOY = {guardia:'Hoy', dia:'Turno actual', noche:'Turno actual', semanal:'Esta semana', semanalbj:'Esta semana', mensual:'Este mes', guardia14:'Guardia actual'};
 S.zoom = 'fit';
-function repPref(){ try { localStorage.setItem('fatigaRepPref', JSON.stringify({tipo: S.tipo==='operador' ? (S.operBase||'rango') : S.tipo, vista:S.vista})); } catch(e){} }
+function repPref(){ try { localStorage.setItem('fatigaRepPref', JSON.stringify({tipo: S.tipo==='operador' ? (S.operBase||'rango') : S.tipo, vista:S.vista, top:!!S.top, topTurno:S.topTurno||''})); } catch(e){} }
 function repBarra(){
   try { $('descNombre').textContent = 'Archivo: ' + nombreArchivo('pdf'); } catch(e){}
   try { rbSync(); } catch(e){ console.error('Barra', e); }
@@ -2365,7 +2466,7 @@ document.querySelectorAll('#tipos button').forEach(b=>b.addEventListener('click'
 
 /* ===== Reportes: barra simple (6 pestañas de periodo + «Opciones») =====
    Las pestañas solo eligen S.tipo con setTipo(); el resto del sistema no cambia. */
-const RB_TAB = {dia:'turno', noche:'turno', guardia:'dia', semanal:'semana', semanalbj:'semana', mensual:'mes', guardia14:'guardia', rango:'rango'};
+const RB_TAB = {anual:'anio', historico:'hist', dia:'turno', noche:'turno', guardia:'dia', semanal:'semana', semanalbj:'semana', mensual:'mes', guardia14:'guardia', rango:'rango'};
 S.operBase = null; S.bj = false;
 function rbBase(){ return S.tipo==='operador' ? (S.operBase || 'rango') : S.tipo; }
 // periodo «actual»: con la base en línea, el turno de ahora; con Excel o ejemplo, el último día con datos
@@ -2377,6 +2478,7 @@ function rbOperRango(){
 }
 function rbTab(pt, mismaGuardia){
   const r = rbRef(), D = S.data, op = S.tipo==='operador';
+  if (pt==='anio' || pt==='hist'){ if (pt==='anio'){ S.fecha = r.f; $('fecha').value = toISO(r.f); } if (op){ S.operBase = null; } setTipo(pt==='anio' ? 'anual' : 'historico'); return; }
   let t = pt==='turno' ? (r.t==='Día' ? 'dia' : 'noche') : pt==='dia' ? 'guardia' : pt==='semana' ? (S.bj && !op ? 'semanalbj' : 'semanal') : pt==='mes' ? 'mensual' : pt==='guardia' ? 'guardia14' : 'rango';
   if (pt!=='rango'){ S.fecha = r.f; $('fecha').value = toISO(r.f); }
   if (pt==='guardia' && D && !mismaGuardia){ S.g14 = D.rol(r.f, r.t); $('g14').value = S.g14; }
@@ -2384,7 +2486,7 @@ function rbTab(pt, mismaGuardia){
 }
 function rbPaso(d){
   const b = rbBase();
-  if (b==='rango') return;
+  if (b==='rango' || b==='historico') return;
   if (S.tipo==='dia' || S.tipo==='noche'){   // turno a turno: día → noche → día siguiente
     const t = S.tipo;
     if (d>0){ if (t==='noche') S.fecha += 1; } else { if (t==='dia') S.fecha -= 1; }
@@ -2406,6 +2508,7 @@ function rbEsActual(){
   if (b==='semanal' || b==='semanalbj') return weekStart(S.fecha)===weekStart(r.f);
   if (b==='mensual') return rangoMes(S.fecha).ini===rangoMes(r.f).ini;
   if (b==='guardia14') return D.bloque(S.fecha, S.g14)===D.bloque(r.f, S.g14);
+  if (b==='anual') return dDate(S.fecha).getUTCFullYear()===dDate(r.f).getUTCFullYear();
   return true;
 }
 function rbEtiqueta(){
@@ -2415,10 +2518,18 @@ function rbEtiqueta(){
   if (b==='semanal' || b==='semanalbj'){ const i = weekStart(f); return `Semana ${fmtS(i)} – ${fmtS(i+6)}`; }
   if (b==='mensual'){ const n = rangoMes(f).nombre.toLowerCase(); return n.charAt(0).toUpperCase()+n.slice(1); }
   if (b==='guardia14' && D){ const i = D.bloque(f, S.g14); return `Guardia ${S.g14} · ${fmtS(i)} – ${fmtS(i+13)}`; }
+  if (b==='anual') return `Año ${dDate(f).getUTCFullYear()}`;
+  if (b==='historico' && D) return `Todo el histórico · ${fmt(D.min)} – ${fmt(D.max)}`;
   return '';
 }
 function rbSync(){
   const b = rbBase(), op = S.tipo==='operador', tab = RB_TAB[b] || 'rango', R = b==='rango';
+  document.querySelector('.panel.rbar').classList.toggle('top', !!S.top);
+  document.querySelectorAll('#repModo [data-m]').forEach(x=>x.setAttribute('aria-pressed', (x.dataset.m==='top')===!!S.top));
+  $('topTurno').classList.toggle('hidden', !S.top || b==='dia' || b==='noche');
+  document.querySelectorAll('#topTurno [data-tt]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.tt===(S.topTurno||'')));
+  $('opOper').classList.toggle('hidden', !!S.top);
+  ['prev','next'].forEach(k=>$(k).classList.toggle('hidden', b==='historico'));
   if (S.tipo==='semanal' || S.tipo==='semanalbj') S.bj = S.tipo==='semanalbj';
   document.querySelectorAll('#perTabs [data-pt]').forEach(x=>x.setAttribute('aria-selected', x.dataset.pt===tab));
   $('pFecha').classList.toggle('hidden', R); $('pRango').classList.toggle('hidden', !R);
@@ -2431,7 +2542,7 @@ function rbSync(){
   $('perHoy').classList.toggle('hidden', rbEsActual());
   $('perHoy').textContent = '↺ ' + ({turno:'Turno actual', dia:'Hoy', semana:'Esta semana', mes:'Este mes', guardia:'Bloque actual'}[tab] || 'Actual');
   // Opciones
-  $('opBj').classList.toggle('hidden', !(b==='semanal' || b==='semanalbj') || op);
+  $('opBj').classList.toggle('hidden', !(b==='semanal' || b==='semanalbj') || op || !!S.top);
   $('rbBj').checked = S.tipo==='semanalbj';
   if (document.activeElement !== $('oper')) $('oper').value = op ? (S.oper||'') : '';
   const tot = $('tiposFiltro').querySelectorAll('input').length, on = tot - S.excl.size;
@@ -2448,6 +2559,16 @@ function rbSync(){
   $('rbAviso').innerHTML = av;
 }
 document.querySelectorAll('#perTabs [data-pt]').forEach(x=>x.addEventListener('click', ()=>rbTab(x.dataset.pt)));
+/* Top 10 operadores con eventos de fatiga: otro tipo de reporte con los mismos periodos (+ año e histórico) */
+S.top = false; S.topTurno = '';
+function repModo(top){
+  S.top = !!top;
+  if (S.top){ if (S.tipo==='operador'){ const b = S.operBase || 'rango'; S.operBase = null; S.tipo = b; } if (S.tipo==='semanalbj') S.tipo = 'semanal'; }
+  else if (S.tipo==='anual' || S.tipo==='historico') S.tipo = 'mensual';
+  setTipo(S.tipo);
+}
+document.querySelectorAll('#repModo [data-m]').forEach(x=>x.addEventListener('click', ()=>repModo(x.dataset.m==='top')));
+document.querySelectorAll('#topTurno [data-tt]').forEach(x=>x.addEventListener('click', ()=>{ S.topTurno = x.dataset.tt; repPref(); render(); }));
 document.querySelectorAll('#rbTurno [data-tn]').forEach(x=>x.addEventListener('click', ()=>setTipo(x.dataset.tn)));
 document.querySelectorAll('#rbG [data-g]').forEach(x=>x.addEventListener('click', ()=>{ S.g14 = x.dataset.g; $('g14').value = S.g14; if (S.tipo==='operador') rbOperRango(); render(); }));
 $('perLbl').addEventListener('click', ()=>{ const i = $('fecha'); try { i.showPicker(); } catch(e){ i.classList.add('ver'); i.focus(); } });
@@ -2468,6 +2589,7 @@ let downloads = null;
 function nombreArchivo(ext){
   const t = S.tipo; const f = toISO(S.fecha);
   const base = t==='rango' ? `Reporte_Periodo_${toISO(S.desde)}_al_${toISO(S.hasta)}` : t==='semanalbj' ? `Reporte_Semanal_Bilingue_${toISO(weekStart(S.fecha))}` : t==='guardia14' ? `Reporte_Guardia${S.g14}_${toISO(S.data.bloque(S.fecha,S.g14))}` : t==='mensual' ? `Reporte_Mensual_${toISO(rangoMes(S.fecha).ini).slice(0,7)}` : t==='semanal' ? `Reporte_Semanal_${toISO(weekStart(S.fecha))}` : t==='operador' ? `Reporte_Operador_${(resolverOper(S.oper)||'').replace(/\s+/g,'_')}` : `Reporte_${t==='dia'?'TurnoDia':t==='noche'?'TurnoNoche':'Diario'}_${f}`;
+  if (S.top){ const p = periodoActual(); return `Top10_Fatiga_${S.tipo==='historico' ? 'Historico' : S.tipo==='anual' ? dDate(S.fecha).getUTCFullYear() : p.ini===p.fin ? toISO(p.ini)+(S.tipo==='dia'?'_Dia':S.tipo==='noche'?'_Noche':'') : toISO(p.ini)+'_al_'+toISO(p.fin)}${S.topTurno ? '_'+(S.topTurno==='Día'?'Dia':'Noche') : ''}${S.vista==='pres'?'_Presentacion':'_Detallado'}.${ext}`; }
   return base+(S.vista==='pres'?'_Presentacion':'_Detallado')+'.'+ext;
 }
 /* deja constancia en el log de acciones que no cambian la base (descargas, copias, correos) */
@@ -2546,6 +2668,11 @@ $('htmlBtn').addEventListener('click', ()=>{
   guardar(nombreArchivo('html'), doc);
 });
 $('csvBtn').addEventListener('click', ()=>{
+  if (S.top){ const T = topDatos(periodoActual()), q = v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const H = ['Posición','Operador','Guardia','Eventos de fatiga','% del total identificado','Eventos turno día','Eventos turno noche','Turnos con 2+ eventos','Último evento','Turno más frecuente','Equipo más frecuente'];
+    const L = T.ops.map((o,i)=>[i+1, o.op, o.g, o.n, String(Math.round(o.n/T.idn*1000)/10).replace('.', ','), o.dia, o.noche, o.dobles, topUlt(o), o.turnoTxt, o.eqTxt]);
+    if (T.sin) L.push(['', 'SIN ASIGNAR (no entra al ranking)', '', T.sin, '', '', '', '', '', '', '']);
+    guardar(nombreArchivo('csv'), '\uFEFF'+[H, ...L].map(r=>r.map(q).join(';')).join('\r\n')); return; }
   const d = periodoActual().d; // mismas alertas del reporte (antes este filtro estaba repetido aquí)
   const H=['Fecha guardia','Fecha','Hora','Turno','Guardia','Equipo','Operador','Tipo de alerta','Nivel','Evento fatiga','Comunicado a','Min a comunicar','Pausa activa','Acción adoptada','Observaciones','Declaración de fatiga'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
@@ -2556,7 +2683,9 @@ $('csvBtn').addEventListener('click', ()=>{
 /* ================= Inicio ================= */
 try { cargarDatos(SAMPLE, 'ejemplo'); const pr = (()=>{ try { return JSON.parse(localStorage.getItem('fatigaRepPref')||'{}'); } catch(e){ return {}; } })();
   if (pr.vista==='det'||pr.vista==='pres'){ S.vista = pr.vista; document.querySelectorAll('#vistas button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===pr.vista)); }
-  setTipo(REP_TIT[pr.tipo] ? pr.tipo : 'guardia'); }
+  S.top = !!pr.top; S.topTurno = pr.top && (pr.topTurno==='Día' || pr.topTurno==='Noche') ? pr.topTurno : '';
+  let t0 = REP_TIT[pr.tipo] ? pr.tipo : 'guardia'; if (!S.top && (t0==='anual' || t0==='historico')) t0 = 'mensual'; if (S.top && t0==='semanalbj') t0 = 'semanal';
+  setTipo(t0); }
 catch(e){ $('out').innerHTML = '<section class="sheet"><div class="empty">'+esc(e.message)+'</div></section>'; }
 
 
